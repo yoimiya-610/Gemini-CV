@@ -1,0 +1,1717 @@
+{
+  "schema_version": "1.0",
+  "sample": "02_Synthetic_Data_OVERLAPPED.txt",
+  "source_path": "data/02_Synthetic_Data_OVERLAPPED.txt",
+  "E_red_first": null,
+  "E_ox_first": null,
+  "E_red_sustained": null,
+  "E_ox_sustained": null,
+  "ESW_first": null,
+  "ESW_sustained": null,
+  "status": "REVIEW",
+  "confidence_score": {
+    "score": 78.94736842105263,
+    "components": [
+      {
+        "name": "signal_to_noise",
+        "fraction": 1.0,
+        "max_points": 21.05263157894737,
+        "points": 21.05263157894737,
+        "reason": null
+      },
+      {
+        "name": "background_fit",
+        "fraction": 1.0,
+        "max_points": 21.05263157894737,
+        "points": 21.05263157894737,
+        "reason": null
+      },
+      {
+        "name": "method_agreement",
+        "fraction": 1.0,
+        "max_points": 15.789473684210526,
+        "points": 15.789473684210526,
+        "reason": null
+      },
+      {
+        "name": "observation",
+        "fraction": 1.0,
+        "max_points": 15.789473684210526,
+        "points": 15.789473684210526,
+        "reason": null
+      },
+      {
+        "name": "classification",
+        "fraction": 0.2,
+        "max_points": 26.31578947368421,
+        "points": 5.2631578947368425,
+        "reason": "shoulder and envelope evidence indicate a peak overlapping sustained reaction"
+      }
+    ],
+    "deductions": [
+      "shoulder and envelope evidence indicate a peak overlapping sustained reaction"
+    ],
+    "basis": "heuristic"
+  },
+  "first_window": {
+    "reduction": null,
+    "oxidation": {
+      "status": "REVIEW",
+      "potential_v": null,
+      "candidate_v": 1.5011110477764484,
+      "limit": null,
+      "reason": "a local peak overlaps the terminal reaction wall",
+      "event_index": 0,
+      "confidence_score": {
+        "score": 78.94736842105263,
+        "components": [
+          {
+            "name": "signal_to_noise",
+            "fraction": 1.0,
+            "max_points": 21.05263157894737,
+            "points": 21.05263157894737,
+            "reason": null
+          },
+          {
+            "name": "background_fit",
+            "fraction": 1.0,
+            "max_points": 21.05263157894737,
+            "points": 21.05263157894737,
+            "reason": null
+          },
+          {
+            "name": "method_agreement",
+            "fraction": 1.0,
+            "max_points": 15.789473684210526,
+            "points": 15.789473684210526,
+            "reason": null
+          },
+          {
+            "name": "observation",
+            "fraction": 1.0,
+            "max_points": 15.789473684210526,
+            "points": 15.789473684210526,
+            "reason": null
+          },
+          {
+            "name": "classification",
+            "fraction": 0.2,
+            "max_points": 26.31578947368421,
+            "points": 5.2631578947368425,
+            "reason": "shoulder and envelope evidence indicate a peak overlapping sustained reaction"
+          }
+        ],
+        "deductions": [
+          "shoulder and envelope evidence indicate a peak overlapping sustained reaction"
+        ],
+        "basis": "heuristic"
+      }
+    },
+    "width_v": null,
+    "reason": "the cycle has only one measured scan direction"
+  },
+  "sustained_window": {
+    "reduction": null,
+    "oxidation": {
+      "status": "REVIEW",
+      "potential_v": null,
+      "candidate_v": 1.5011110477764484,
+      "limit": null,
+      "reason": "a local peak overlaps the terminal reaction wall",
+      "event_index": 0,
+      "confidence_score": {
+        "score": 78.94736842105263,
+        "components": [
+          {
+            "name": "signal_to_noise",
+            "fraction": 1.0,
+            "max_points": 21.05263157894737,
+            "points": 21.05263157894737,
+            "reason": null
+          },
+          {
+            "name": "background_fit",
+            "fraction": 1.0,
+            "max_points": 21.05263157894737,
+            "points": 21.05263157894737,
+            "reason": null
+          },
+          {
+            "name": "method_agreement",
+            "fraction": 1.0,
+            "max_points": 15.789473684210526,
+            "points": 15.789473684210526,
+            "reason": null
+          },
+          {
+            "name": "observation",
+            "fraction": 1.0,
+            "max_points": 15.789473684210526,
+            "points": 15.789473684210526,
+            "reason": null
+          },
+          {
+            "name": "classification",
+            "fraction": 0.2,
+            "max_points": 26.31578947368421,
+            "points": 5.2631578947368425,
+            "reason": "shoulder and envelope evidence indicate a peak overlapping sustained reaction"
+          }
+        ],
+        "deductions": [
+          "shoulder and envelope evidence indicate a peak overlapping sustained reaction"
+        ],
+        "basis": "heuristic"
+      }
+    },
+    "width_v": null,
+    "reason": "the cycle has only one measured scan direction"
+  },
+  "method_results": {
+    "oxidation": {
+      "A": {
+        "method": "A",
+        "status": "AVAILABLE",
+        "potential_v": 1.5011110477764484,
+        "reason": null,
+        "candidates": [
+          {
+            "potential_v": 1.5011110477764484,
+            "extent": {
+              "start_v": 1.5011110477764484,
+              "end_v": 2.1
+            },
+            "meets_width": true
+          }
+        ],
+        "absolute_threshold": 0.1,
+        "effective_threshold": 0.1,
+        "threshold_unit": "mA/cm²",
+        "derivative_at_onset": null,
+        "derivative_peak": null,
+        "derivative_background_median": null,
+        "derivative_background_sigma": null,
+        "tangent": null
+      },
+      "B": {
+        "method": "B",
+        "status": "AVAILABLE",
+        "potential_v": 1.4843590128118476,
+        "reason": null,
+        "candidates": [
+          {
+            "potential_v": 1.4843590128118476,
+            "extent": {
+              "start_v": 1.4843590128118476,
+              "end_v": 2.1
+            },
+            "meets_width": true
+          }
+        ],
+        "absolute_threshold": null,
+        "effective_threshold": 0.10000000000000066,
+        "threshold_unit": "mA/cm²/V",
+        "derivative_at_onset": 0.09999999999997773,
+        "derivative_peak": 15.979528135556706,
+        "derivative_background_median": 6.505213034913019e-16,
+        "derivative_background_sigma": 9.644628845562042e-16,
+        "tangent": null
+      },
+      "C": {
+        "method": "C",
+        "status": "AVAILABLE",
+        "potential_v": 1.4901484054764496,
+        "reason": null,
+        "candidates": [],
+        "absolute_threshold": null,
+        "effective_threshold": null,
+        "threshold_unit": null,
+        "derivative_at_onset": null,
+        "derivative_peak": null,
+        "derivative_background_median": null,
+        "derivative_background_sigma": null,
+        "tangent": {
+          "background_fit": {
+            "slope": 0.05499999999999999,
+            "intercept": -0.036,
+            "r_squared": 1.0,
+            "rmse": 3.4121313244257414e-18,
+            "residual_sigma": 3.2148762818540175e-18,
+            "n_points": 81
+          },
+          "background_span": {
+            "start_v": 0.8240000000000002,
+            "end_v": 0.984
+          },
+          "growth_fit": {
+            "slope": 9.11514359857239,
+            "intercept": -13.536958536800308,
+            "r_squared": 0.9999763440625934,
+            "rmse": 0.0005881594331798367,
+            "residual_sigma": 0.0006279388385132067,
+            "n_points": 23
+          },
+          "growth_span": {
+            "start_v": 1.4980000000000002,
+            "end_v": 1.542
+          },
+          "corrected_growth_r_squared": 0.9999760559889185,
+          "intersection_v": 1.4901484054764496
+        }
+      }
+    }
+  },
+  "warnings": [
+    "METADATA_COLUMN_EMPTY: ocp has no supplied values in the file.",
+    "METADATA_COLUMN_EMPTY: uncompensated_resistance has no supplied values in the file.",
+    "METADATA_COLUMN_EMPTY: ir_compensation_status has no supplied values in the file.",
+    "AUTO_BACKGROUND: the stable interval was selected from early scan coverage.",
+    "OVERLAPPED: curvature, envelope, and peak shape suggest overlap with terminal reaction.",
+    "FIRST_BOUNDARY_REVIEW: a local peak overlaps the terminal reaction wall.",
+    "SUSTAINED_BOUNDARY_REVIEW: a local peak overlaps the terminal reaction wall.",
+    "WINDOW_CONDITIONS: the cycle has only one measured scan direction."
+  ],
+  "recommended_action": "Review the candidate boundaries, background fit, and available scan coverage.",
+  "reference_electrode": "Li/Li+ (synthetic reference)",
+  "analysis_config": {
+    "mode": "current_density",
+    "metadata": {
+      "scan_rate_v_s": null,
+      "electrode_area_cm2": null,
+      "reference_electrode": null,
+      "ocp_v": null,
+      "uncompensated_resistance_ohm": null,
+      "ir_compensation_status": null
+    },
+    "preprocess": {
+      "scan": {
+        "reversal_width_v": 0.012,
+        "reversal_confirm_samples": 2
+      },
+      "smoothing_width_v": 0.02,
+      "smoothing_polyorder": 2,
+      "spacing_tolerance": 0.05,
+      "min_branch_points": 25,
+      "min_branch_span_v": 0.12,
+      "max_sampling_gap_v": 0.045,
+      "max_grid_points": 50001,
+      "max_discarded_fraction": 0.25,
+      "oxidation_stable_range_v": null,
+      "reduction_stable_range_v": null,
+      "auto_stable_skip_v": 0.024,
+      "auto_stable_width_v": 0.16,
+      "auto_stable_end_fraction": 0.28,
+      "min_background_width_v": 0.04,
+      "min_background_points": 9,
+      "huber_delta": 1.5,
+      "huber_max_iterations": 30,
+      "background_systematic_fraction": 0.45,
+      "background_prediction_sigma_fraction": 0.45
+    },
+    "threshold": {
+      "density_threshold_ma_cm2": 0.1,
+      "current_threshold_a": null,
+      "noise_multiplier": 5.0,
+      "min_width_v": 0.03,
+      "sensitivity_density_ma_cm2": [
+        0.01,
+        0.05,
+        0.1,
+        0.5
+      ],
+      "sensitivity_current_a": []
+    },
+    "derivative": {
+      "noise_multiplier": 5.0,
+      "min_width_v": 0.012,
+      "floor_fraction": 0.03
+    },
+    "tangent": {
+      "fit_widths_v": [
+        0.045,
+        0.07,
+        0.1
+      ],
+      "min_points": 8,
+      "min_r_squared": 0.96,
+      "min_rise_fraction": 0.35,
+      "max_rmse_to_rise": 0.12,
+      "max_extrapolation_v": 0.14,
+      "fit_refine_span_v": 0.075,
+      "search_stride_v": 0.008,
+      "max_starts": 200,
+      "max_fit_points": 256
+    },
+    "events": {
+      "recovery_fraction": 0.25,
+      "recovery_noise_multiplier": 2.0,
+      "min_recovery_width_v": 0.055,
+      "sustained_tail_width_v": 0.12,
+      "min_tail_above_threshold_fraction": 0.65,
+      "min_tail_above_recovery_fraction": 0.86,
+      "max_bridged_dip_v": 0.022,
+      "peak_prominence_fraction": 0.45,
+      "peak_noise_multiplier": 3.0,
+      "peak_fit_top_fraction": 0.9,
+      "peak_fit_radius_v": 0.026,
+      "peak_width_rel_height": 0.9,
+      "decline_width_v": 0.055,
+      "decline_peak_drop_fraction": 0.22,
+      "decline_step_fraction": 0.8,
+      "late_peak_drop_fraction": 0.1,
+      "trend_width_v": 0.1,
+      "trend_change_fraction": 0.25,
+      "overlap_half_widths_v": [
+        0.028,
+        0.042,
+        0.06
+      ],
+      "overlap_lookback_v": 0.095,
+      "overlap_curvature_noise_multiplier": 3.0,
+      "overlap_curvature_floor_fraction": 0.02,
+      "overlap_curvature_rebound_fraction": 0.12,
+      "overlap_height_fraction": 0.55,
+      "overlap_flank_fit_ratio": 3.0,
+      "overlap_flank_inner_fraction": 0.65,
+      "overlap_min_flank_slope_fraction": 0.45,
+      "overlap_context_width_v": 0.085,
+      "overlap_context_rise_fraction": 0.3,
+      "overlap_context_noise_multiplier": 2.0,
+      "overlap_envelope_quantile": 0.35,
+      "overlap_segment_gain": 0.3,
+      "overlap_max_candidates": 16
+    },
+    "cycles": {
+      "report_cycle": null,
+      "max_scan_rate_relative_difference": 0.2,
+      "peak_match_tolerance_v": 0.075,
+      "decay_fraction": 0.3,
+      "onset_shift_v": 0.05,
+      "history_lookahead_v": 0.12,
+      "history_signal_factor": 1.0
+    },
+    "quality": {
+      "pass_score": 0.75,
+      "snr_target": 10.0,
+      "method_disagreement_v": 0.1,
+      "crosscheck_growth_v": 0.19,
+      "weights": {
+        "signal_to_noise": 20.0,
+        "background_fit": 20.0,
+        "method_agreement": 15.0,
+        "observation": 15.0,
+        "classification": 25.0,
+        "repeatability": 10.0
+      }
+    },
+    "input": {
+      "columns": {
+        "time": null,
+        "potential": null,
+        "current": null,
+        "cycle": null,
+        "scan_rate": null,
+        "electrode_area": null,
+        "reference_electrode": null,
+        "ocp": null,
+        "uncompensated_resistance": null,
+        "ir_compensation_status": null
+      },
+      "units": {
+        "time": null,
+        "potential": null,
+        "current": null,
+        "cycle": null,
+        "scan_rate": null,
+        "electrode_area": null,
+        "ocp": null,
+        "uncompensated_resistance": null
+      },
+      "delimiter": null,
+      "encoding": null,
+      "decimal": ".",
+      "skip_rows": 0,
+      "sheet": 0,
+      "missing_policy": "error",
+      "max_missing_fraction": 0.05
+    },
+    "plotting": {
+      "enabled": true,
+      "export_individual_plots": false,
+      "formats": [
+        "png"
+      ],
+      "dpi": 180,
+      "summary_derivative_clip_ratio": 4.0
+    }
+  },
+  "metadata": {
+    "scan_rate_v_s": 0.1,
+    "electrode_area_cm2": 0.37,
+    "reference_electrode": "Li/Li+ (synthetic reference)",
+    "ocp_v": null,
+    "uncompensated_resistance_ohm": null,
+    "ir_compensation_status": null
+  },
+  "mode": "current_density",
+  "signal_unit": "mA/cm²",
+  "charge_unit": "mC/cm²",
+  "report_cycle": 1,
+  "cycle_comparisons": [],
+  "input_report": {
+    "source_path": "data/02_Synthetic_Data_OVERLAPPED.txt",
+    "file_format": "txt",
+    "columns": {
+      "time": "Elapsed time (ms)",
+      "potential": "Ewe/mV",
+      "current": "<I>/µA",
+      "scan_rate": "Scan rate (mV s⁻¹)",
+      "electrode_area": "Electrode area [mm²]",
+      "reference_electrode": "Reference electrode",
+      "ocp": "OCP/mV",
+      "uncompensated_resistance": "Ru [kΩ]",
+      "ir_compensation_status": "iR compensation status"
+    },
+    "source_units": {
+      "time": "ms",
+      "potential": "mV",
+      "current": "μA",
+      "scan_rate": "mV s−1",
+      "electrode_area": "mm2",
+      "ocp": "mV",
+      "uncompensated_resistance": "kΩ"
+    },
+    "input_rows": 651,
+    "dropped_source_rows": [],
+    "delimiter": ";",
+    "encoding": "utf-16",
+    "sheet": null,
+    "warnings": [
+      "METADATA_COLUMN_EMPTY: ocp has no supplied values in the file.",
+      "METADATA_COLUMN_EMPTY: uncompensated_resistance has no supplied values in the file.",
+      "METADATA_COLUMN_EMPTY: ir_compensation_status has no supplied values in the file."
+    ],
+    "rows_retained": 651
+  },
+  "local_peaks": [
+    {
+      "index": 0,
+      "branch_index": 0,
+      "cycle": 1,
+      "direction": "oxidation",
+      "classification": "OVERLAPPED",
+      "span": {
+        "start_v": 1.5011110477764484,
+        "end_v": 2.1
+      },
+      "threshold_intervals": [
+        {
+          "start_v": 1.5011110477764484,
+          "end_v": 2.1
+        }
+      ],
+      "above_threshold_width_v": 0.5988889522235518,
+      "onset_v": 1.5011110477764484,
+      "wall_onset_candidate_v": 1.5011110477764484,
+      "starts_above_threshold": false,
+      "peaks": [
+        {
+          "potential_v": 1.5965786753983888,
+          "signal_at_peak": 1.178725090229038,
+          "raw_index": 398,
+          "grid_index": 398,
+          "discrete_potential_v": 1.596,
+          "discrete_signal": 1.1736221116484984,
+          "prominence": 0.19890540523713407,
+          "fwhm_v": 0.041821131224134334,
+          "width_v": 0.06999518346547462,
+          "shape_left_v": 1.5610449047606365,
+          "shape_right_v": 1.6310400882261114,
+          "fit_r_squared": 0.9999125724700376,
+          "charge": 0.0754650080128342,
+          "refinement_reason": null,
+          "envelope_excess": 0.1876458641303455,
+          "source_row": 400
+        }
+      ],
+      "max_directional_signal": 5.489999999999999,
+      "charge": 16.843721543456958,
+      "signal_unit": "mA/cm²",
+      "charge_unit": "mC/cm²",
+      "recovery_fraction": 0.0,
+      "recovery_interval": null,
+      "post_peak_observation_v": 0.504,
+      "post_event_trend": "RISING",
+      "post_event_slope_per_v": 8.999999999999943,
+      "terminal_above_threshold_fraction": 1.0,
+      "terminal_above_recovery_fraction": 1.0,
+      "overlaps": [
+        {
+          "peak": {
+            "potential_v": 1.5965786753983888,
+            "signal_at_peak": 1.178725090229038,
+            "raw_index": 398,
+            "grid_index": 398,
+            "discrete_potential_v": 1.596,
+            "discrete_signal": 1.1736221116484984,
+            "prominence": 0.19890540523713407,
+            "fwhm_v": 0.041821131224134334,
+            "width_v": 0.06999518346547462,
+            "shape_left_v": 1.5610449047606365,
+            "shape_right_v": 1.6310400882261114,
+            "fit_r_squared": 0.9999125724700376,
+            "charge": 0.0754650080128342,
+            "refinement_reason": null,
+            "envelope_excess": 0.1876458641303455,
+            "source_row": 400
+          },
+          "wall_onset_candidate_v": null,
+          "flank_span": {
+            "start_v": 1.554,
+            "end_v": 1.6380000000000001
+          },
+          "curvature_at_shoulder": -598.4851964701925,
+          "curvature_background_sigma": 6.429752563708021e-13,
+          "envelope_height": 0.18760654352691197,
+          "segmented_fit_gain": 0.9770866103621284
+        }
+      ],
+      "peak_shapes_overlap": false,
+      "reasons": [
+        "curvature, robust envelope and segmented fits support a local peak on terminal growth"
+      ],
+      "overlapping_event_indices": []
+    }
+  ],
+  "cycles": [
+    {
+      "cycle": 1,
+      "oxidation_branch_index": 0,
+      "reduction_branch_index": null,
+      "first_window": {
+        "reduction": null,
+        "oxidation": {
+          "status": "REVIEW",
+          "potential_v": null,
+          "candidate_v": 1.5011110477764484,
+          "limit": null,
+          "reason": "a local peak overlaps the terminal reaction wall",
+          "event_index": 0,
+          "confidence_score": {
+            "score": 78.94736842105263,
+            "components": [
+              {
+                "name": "signal_to_noise",
+                "fraction": 1.0,
+                "max_points": 21.05263157894737,
+                "points": 21.05263157894737,
+                "reason": null
+              },
+              {
+                "name": "background_fit",
+                "fraction": 1.0,
+                "max_points": 21.05263157894737,
+                "points": 21.05263157894737,
+                "reason": null
+              },
+              {
+                "name": "method_agreement",
+                "fraction": 1.0,
+                "max_points": 15.789473684210526,
+                "points": 15.789473684210526,
+                "reason": null
+              },
+              {
+                "name": "observation",
+                "fraction": 1.0,
+                "max_points": 15.789473684210526,
+                "points": 15.789473684210526,
+                "reason": null
+              },
+              {
+                "name": "classification",
+                "fraction": 0.2,
+                "max_points": 26.31578947368421,
+                "points": 5.2631578947368425,
+                "reason": "shoulder and envelope evidence indicate a peak overlapping sustained reaction"
+              }
+            ],
+            "deductions": [
+              "shoulder and envelope evidence indicate a peak overlapping sustained reaction"
+            ],
+            "basis": "heuristic"
+          }
+        },
+        "width_v": null,
+        "reason": "the cycle has only one measured scan direction"
+      },
+      "sustained_window": {
+        "reduction": null,
+        "oxidation": {
+          "status": "REVIEW",
+          "potential_v": null,
+          "candidate_v": 1.5011110477764484,
+          "limit": null,
+          "reason": "a local peak overlaps the terminal reaction wall",
+          "event_index": 0,
+          "confidence_score": {
+            "score": 78.94736842105263,
+            "components": [
+              {
+                "name": "signal_to_noise",
+                "fraction": 1.0,
+                "max_points": 21.05263157894737,
+                "points": 21.05263157894737,
+                "reason": null
+              },
+              {
+                "name": "background_fit",
+                "fraction": 1.0,
+                "max_points": 21.05263157894737,
+                "points": 21.05263157894737,
+                "reason": null
+              },
+              {
+                "name": "method_agreement",
+                "fraction": 1.0,
+                "max_points": 15.789473684210526,
+                "points": 15.789473684210526,
+                "reason": null
+              },
+              {
+                "name": "observation",
+                "fraction": 1.0,
+                "max_points": 15.789473684210526,
+                "points": 15.789473684210526,
+                "reason": null
+              },
+              {
+                "name": "classification",
+                "fraction": 0.2,
+                "max_points": 26.31578947368421,
+                "points": 5.2631578947368425,
+                "reason": "shoulder and envelope evidence indicate a peak overlapping sustained reaction"
+              }
+            ],
+            "deductions": [
+              "shoulder and envelope evidence indicate a peak overlapping sustained reaction"
+            ],
+            "basis": "heuristic"
+          }
+        },
+        "width_v": null,
+        "reason": "the cycle has only one measured scan direction"
+      },
+      "warnings": [
+        "WINDOW_CONDITIONS: the cycle has only one measured scan direction."
+      ],
+      "branches": [
+        {
+          "branch_index": 0,
+          "cycle": 1,
+          "direction": "oxidation",
+          "index_in_cycle": 0,
+          "cycle_inferred": true,
+          "raw_sample_count": 651,
+          "raw_start_index": 0,
+          "raw_end_index": 650,
+          "potential_start_v": 0.8,
+          "potential_end_v": 2.1,
+          "preprocessing": {
+            "resampled": false,
+            "smoothing_points": 11,
+            "smoothing_width_v": 0.020000000000000018,
+            "max_sampling_gap_v": 0.002000000000000668,
+            "discarded_fraction": 0.0,
+            "measured_scan_rate_v_s": 0.1,
+            "background_fit": {
+              "fit": {
+                "slope": 0.05499999999999999,
+                "intercept": -0.036,
+                "r_squared": 1.0,
+                "rmse": 3.4121313244257414e-18,
+                "residual_sigma": 3.2148762818540175e-18,
+                "n_points": 81
+              },
+              "potential_span": {
+                "start_v": 0.8240000000000002,
+                "end_v": 0.984
+              },
+              "auto_selected": true,
+              "shifted_after_reversal": false,
+              "noise_sigma": 5.143802050966428e-18,
+              "systematic_error": 3.469446951953614e-18,
+              "endpoint_prediction_sigma": 1.462895564462338e-17,
+              "reliable": true
+            },
+            "grid_points": 651
+          },
+          "status": "REVIEW",
+          "warnings": [
+            "AUTO_BACKGROUND: the stable interval was selected from early scan coverage.",
+            "OVERLAPPED: curvature, envelope, and peak shape suggest overlap with terminal reaction.",
+            "FIRST_BOUNDARY_REVIEW: a local peak overlaps the terminal reaction wall.",
+            "SUSTAINED_BOUNDARY_REVIEW: a local peak overlaps the terminal reaction wall."
+          ],
+          "first": {
+            "status": "REVIEW",
+            "potential_v": null,
+            "candidate_v": 1.5011110477764484,
+            "limit": null,
+            "reason": "a local peak overlaps the terminal reaction wall",
+            "event_index": 0,
+            "confidence_score": {
+              "score": 78.94736842105263,
+              "components": [
+                {
+                  "name": "signal_to_noise",
+                  "fraction": 1.0,
+                  "max_points": 21.05263157894737,
+                  "points": 21.05263157894737,
+                  "reason": null
+                },
+                {
+                  "name": "background_fit",
+                  "fraction": 1.0,
+                  "max_points": 21.05263157894737,
+                  "points": 21.05263157894737,
+                  "reason": null
+                },
+                {
+                  "name": "method_agreement",
+                  "fraction": 1.0,
+                  "max_points": 15.789473684210526,
+                  "points": 15.789473684210526,
+                  "reason": null
+                },
+                {
+                  "name": "observation",
+                  "fraction": 1.0,
+                  "max_points": 15.789473684210526,
+                  "points": 15.789473684210526,
+                  "reason": null
+                },
+                {
+                  "name": "classification",
+                  "fraction": 0.2,
+                  "max_points": 26.31578947368421,
+                  "points": 5.2631578947368425,
+                  "reason": "shoulder and envelope evidence indicate a peak overlapping sustained reaction"
+                }
+              ],
+              "deductions": [
+                "shoulder and envelope evidence indicate a peak overlapping sustained reaction"
+              ],
+              "basis": "heuristic"
+            }
+          },
+          "sustained": {
+            "status": "REVIEW",
+            "potential_v": null,
+            "candidate_v": 1.5011110477764484,
+            "limit": null,
+            "reason": "a local peak overlaps the terminal reaction wall",
+            "event_index": 0,
+            "confidence_score": {
+              "score": 78.94736842105263,
+              "components": [
+                {
+                  "name": "signal_to_noise",
+                  "fraction": 1.0,
+                  "max_points": 21.05263157894737,
+                  "points": 21.05263157894737,
+                  "reason": null
+                },
+                {
+                  "name": "background_fit",
+                  "fraction": 1.0,
+                  "max_points": 21.05263157894737,
+                  "points": 21.05263157894737,
+                  "reason": null
+                },
+                {
+                  "name": "method_agreement",
+                  "fraction": 1.0,
+                  "max_points": 15.789473684210526,
+                  "points": 15.789473684210526,
+                  "reason": null
+                },
+                {
+                  "name": "observation",
+                  "fraction": 1.0,
+                  "max_points": 15.789473684210526,
+                  "points": 15.789473684210526,
+                  "reason": null
+                },
+                {
+                  "name": "classification",
+                  "fraction": 0.2,
+                  "max_points": 26.31578947368421,
+                  "points": 5.2631578947368425,
+                  "reason": "shoulder and envelope evidence indicate a peak overlapping sustained reaction"
+                }
+              ],
+              "deductions": [
+                "shoulder and envelope evidence indicate a peak overlapping sustained reaction"
+              ],
+              "basis": "heuristic"
+            }
+          },
+          "method_results": {
+            "A": {
+              "method": "A",
+              "status": "AVAILABLE",
+              "potential_v": 1.5011110477764484,
+              "reason": null,
+              "candidates": [
+                {
+                  "potential_v": 1.5011110477764484,
+                  "extent": {
+                    "start_v": 1.5011110477764484,
+                    "end_v": 2.1
+                  },
+                  "meets_width": true
+                }
+              ],
+              "absolute_threshold": 0.1,
+              "effective_threshold": 0.1,
+              "threshold_unit": "mA/cm²",
+              "derivative_at_onset": null,
+              "derivative_peak": null,
+              "derivative_background_median": null,
+              "derivative_background_sigma": null,
+              "tangent": null
+            },
+            "B": {
+              "method": "B",
+              "status": "AVAILABLE",
+              "potential_v": 1.4843590128118476,
+              "reason": null,
+              "candidates": [
+                {
+                  "potential_v": 1.4843590128118476,
+                  "extent": {
+                    "start_v": 1.4843590128118476,
+                    "end_v": 2.1
+                  },
+                  "meets_width": true
+                }
+              ],
+              "absolute_threshold": null,
+              "effective_threshold": 0.10000000000000066,
+              "threshold_unit": "mA/cm²/V",
+              "derivative_at_onset": 0.09999999999997773,
+              "derivative_peak": 15.979528135556706,
+              "derivative_background_median": 6.505213034913019e-16,
+              "derivative_background_sigma": 9.644628845562042e-16,
+              "tangent": null
+            },
+            "C": {
+              "method": "C",
+              "status": "AVAILABLE",
+              "potential_v": 1.4901484054764496,
+              "reason": null,
+              "candidates": [],
+              "absolute_threshold": null,
+              "effective_threshold": null,
+              "threshold_unit": null,
+              "derivative_at_onset": null,
+              "derivative_peak": null,
+              "derivative_background_median": null,
+              "derivative_background_sigma": null,
+              "tangent": {
+                "background_fit": {
+                  "slope": 0.05499999999999999,
+                  "intercept": -0.036,
+                  "r_squared": 1.0,
+                  "rmse": 3.4121313244257414e-18,
+                  "residual_sigma": 3.2148762818540175e-18,
+                  "n_points": 81
+                },
+                "background_span": {
+                  "start_v": 0.8240000000000002,
+                  "end_v": 0.984
+                },
+                "growth_fit": {
+                  "slope": 9.11514359857239,
+                  "intercept": -13.536958536800308,
+                  "r_squared": 0.9999763440625934,
+                  "rmse": 0.0005881594331798367,
+                  "residual_sigma": 0.0006279388385132067,
+                  "n_points": 23
+                },
+                "growth_span": {
+                  "start_v": 1.4980000000000002,
+                  "end_v": 1.542
+                },
+                "corrected_growth_r_squared": 0.9999760559889185,
+                "intersection_v": 1.4901484054764496
+              }
+            }
+          },
+          "first_method_results": {
+            "A": {
+              "method": "A",
+              "status": "AVAILABLE",
+              "potential_v": 1.5011110477764484,
+              "reason": null,
+              "candidates": [
+                {
+                  "potential_v": 1.5011110477764484,
+                  "extent": {
+                    "start_v": 1.5011110477764484,
+                    "end_v": 2.1
+                  },
+                  "meets_width": true
+                }
+              ],
+              "absolute_threshold": 0.1,
+              "effective_threshold": 0.1,
+              "threshold_unit": "mA/cm²",
+              "derivative_at_onset": null,
+              "derivative_peak": null,
+              "derivative_background_median": null,
+              "derivative_background_sigma": null,
+              "tangent": null
+            },
+            "B": {
+              "method": "B",
+              "status": "AVAILABLE",
+              "potential_v": 1.4843590128118476,
+              "reason": null,
+              "candidates": [
+                {
+                  "potential_v": 1.4843590128118476,
+                  "extent": {
+                    "start_v": 1.4843590128118476,
+                    "end_v": 1.6911110477764484
+                  },
+                  "meets_width": true
+                }
+              ],
+              "absolute_threshold": null,
+              "effective_threshold": 0.10000000000000066,
+              "threshold_unit": "mA/cm²/V",
+              "derivative_at_onset": 0.09999999999997773,
+              "derivative_peak": 15.979528135556706,
+              "derivative_background_median": 6.505213034913019e-16,
+              "derivative_background_sigma": 9.644628845562042e-16,
+              "tangent": null
+            },
+            "C": {
+              "method": "C",
+              "status": "AVAILABLE",
+              "potential_v": 1.4901484054764496,
+              "reason": null,
+              "candidates": [],
+              "absolute_threshold": null,
+              "effective_threshold": null,
+              "threshold_unit": null,
+              "derivative_at_onset": null,
+              "derivative_peak": null,
+              "derivative_background_median": null,
+              "derivative_background_sigma": null,
+              "tangent": {
+                "background_fit": {
+                  "slope": 0.05499999999999999,
+                  "intercept": -0.036,
+                  "r_squared": 1.0,
+                  "rmse": 3.4121313244257414e-18,
+                  "residual_sigma": 3.2148762818540175e-18,
+                  "n_points": 81
+                },
+                "background_span": {
+                  "start_v": 0.8240000000000002,
+                  "end_v": 0.984
+                },
+                "growth_fit": {
+                  "slope": 9.11514359857239,
+                  "intercept": -13.536958536800308,
+                  "r_squared": 0.9999763440625934,
+                  "rmse": 0.0005881594331798367,
+                  "residual_sigma": 0.0006279388385132067,
+                  "n_points": 23
+                },
+                "growth_span": {
+                  "start_v": 1.4980000000000002,
+                  "end_v": 1.542
+                },
+                "corrected_growth_r_squared": 0.9999760559889185,
+                "intersection_v": 1.4901484054764496
+              }
+            }
+          },
+          "sustained_method_results": {
+            "A": {
+              "method": "A",
+              "status": "AVAILABLE",
+              "potential_v": 1.5011110477764484,
+              "reason": null,
+              "candidates": [
+                {
+                  "potential_v": 1.5011110477764484,
+                  "extent": {
+                    "start_v": 1.5011110477764484,
+                    "end_v": 2.1
+                  },
+                  "meets_width": true
+                }
+              ],
+              "absolute_threshold": 0.1,
+              "effective_threshold": 0.1,
+              "threshold_unit": "mA/cm²",
+              "derivative_at_onset": null,
+              "derivative_peak": null,
+              "derivative_background_median": null,
+              "derivative_background_sigma": null,
+              "tangent": null
+            },
+            "B": {
+              "method": "B",
+              "status": "AVAILABLE",
+              "potential_v": 1.4843590128118476,
+              "reason": null,
+              "candidates": [
+                {
+                  "potential_v": 1.4843590128118476,
+                  "extent": {
+                    "start_v": 1.4843590128118476,
+                    "end_v": 1.6911110477764484
+                  },
+                  "meets_width": true
+                }
+              ],
+              "absolute_threshold": null,
+              "effective_threshold": 0.10000000000000066,
+              "threshold_unit": "mA/cm²/V",
+              "derivative_at_onset": 0.09999999999997773,
+              "derivative_peak": 15.979528135556706,
+              "derivative_background_median": 6.505213034913019e-16,
+              "derivative_background_sigma": 9.644628845562042e-16,
+              "tangent": null
+            },
+            "C": {
+              "method": "C",
+              "status": "AVAILABLE",
+              "potential_v": 1.4901484054764496,
+              "reason": null,
+              "candidates": [],
+              "absolute_threshold": null,
+              "effective_threshold": null,
+              "threshold_unit": null,
+              "derivative_at_onset": null,
+              "derivative_peak": null,
+              "derivative_background_median": null,
+              "derivative_background_sigma": null,
+              "tangent": {
+                "background_fit": {
+                  "slope": 0.05499999999999999,
+                  "intercept": -0.036,
+                  "r_squared": 1.0,
+                  "rmse": 3.4121313244257414e-18,
+                  "residual_sigma": 3.2148762818540175e-18,
+                  "n_points": 81
+                },
+                "background_span": {
+                  "start_v": 0.8240000000000002,
+                  "end_v": 0.984
+                },
+                "growth_fit": {
+                  "slope": 9.11514359857239,
+                  "intercept": -13.536958536800308,
+                  "r_squared": 0.9999763440625934,
+                  "rmse": 0.0005881594331798367,
+                  "residual_sigma": 0.0006279388385132067,
+                  "n_points": 23
+                },
+                "growth_span": {
+                  "start_v": 1.4980000000000002,
+                  "end_v": 1.542
+                },
+                "corrected_growth_r_squared": 0.9999760559889185,
+                "intersection_v": 1.4901484054764496
+              }
+            }
+          },
+          "sensitivity": [
+            {
+              "threshold": 0.01,
+              "unit": "mA/cm²",
+              "method_a": {
+                "method": "A",
+                "status": "AVAILABLE",
+                "potential_v": 1.4902187863198857,
+                "reason": null,
+                "candidates": [
+                  {
+                    "potential_v": 1.4902187863198857,
+                    "extent": {
+                      "start_v": 1.4902187863198857,
+                      "end_v": 2.1
+                    },
+                    "meets_width": true
+                  }
+                ],
+                "absolute_threshold": 0.01,
+                "effective_threshold": 0.01,
+                "threshold_unit": "mA/cm²",
+                "derivative_at_onset": null,
+                "derivative_peak": null,
+                "derivative_background_median": null,
+                "derivative_background_sigma": null,
+                "tangent": null
+              },
+              "first": {
+                "status": "REVIEW",
+                "potential_v": null,
+                "candidate_v": 1.4902187863198857,
+                "limit": null,
+                "reason": "a local peak overlaps the terminal reaction wall",
+                "event_index": 0,
+                "confidence_score": {
+                  "score": 75.0,
+                  "components": [
+                    {
+                      "name": "signal_to_noise",
+                      "fraction": 1.0,
+                      "max_points": 25.0,
+                      "points": 25.0,
+                      "reason": null
+                    },
+                    {
+                      "name": "background_fit",
+                      "fraction": 1.0,
+                      "max_points": 25.0,
+                      "points": 25.0,
+                      "reason": null
+                    },
+                    {
+                      "name": "observation",
+                      "fraction": 1.0,
+                      "max_points": 18.75,
+                      "points": 18.75,
+                      "reason": null
+                    },
+                    {
+                      "name": "classification",
+                      "fraction": 0.2,
+                      "max_points": 31.25,
+                      "points": 6.25,
+                      "reason": "shoulder and envelope evidence indicate a peak overlapping sustained reaction"
+                    }
+                  ],
+                  "deductions": [
+                    "shoulder and envelope evidence indicate a peak overlapping sustained reaction"
+                  ],
+                  "basis": "heuristic"
+                }
+              },
+              "sustained": {
+                "status": "REVIEW",
+                "potential_v": null,
+                "candidate_v": 1.4902187863198857,
+                "limit": null,
+                "reason": "a local peak overlaps the terminal reaction wall",
+                "event_index": 0,
+                "confidence_score": {
+                  "score": 75.0,
+                  "components": [
+                    {
+                      "name": "signal_to_noise",
+                      "fraction": 1.0,
+                      "max_points": 25.0,
+                      "points": 25.0,
+                      "reason": null
+                    },
+                    {
+                      "name": "background_fit",
+                      "fraction": 1.0,
+                      "max_points": 25.0,
+                      "points": 25.0,
+                      "reason": null
+                    },
+                    {
+                      "name": "observation",
+                      "fraction": 1.0,
+                      "max_points": 18.75,
+                      "points": 18.75,
+                      "reason": null
+                    },
+                    {
+                      "name": "classification",
+                      "fraction": 0.2,
+                      "max_points": 31.25,
+                      "points": 6.25,
+                      "reason": "shoulder and envelope evidence indicate a peak overlapping sustained reaction"
+                    }
+                  ],
+                  "deductions": [
+                    "shoulder and envelope evidence indicate a peak overlapping sustained reaction"
+                  ],
+                  "basis": "heuristic"
+                }
+              }
+            },
+            {
+              "threshold": 0.05,
+              "unit": "mA/cm²",
+              "method_a": {
+                "method": "A",
+                "status": "AVAILABLE",
+                "potential_v": 1.495843028085115,
+                "reason": null,
+                "candidates": [
+                  {
+                    "potential_v": 1.495843028085115,
+                    "extent": {
+                      "start_v": 1.495843028085115,
+                      "end_v": 2.1
+                    },
+                    "meets_width": true
+                  }
+                ],
+                "absolute_threshold": 0.05,
+                "effective_threshold": 0.05,
+                "threshold_unit": "mA/cm²",
+                "derivative_at_onset": null,
+                "derivative_peak": null,
+                "derivative_background_median": null,
+                "derivative_background_sigma": null,
+                "tangent": null
+              },
+              "first": {
+                "status": "REVIEW",
+                "potential_v": null,
+                "candidate_v": 1.495843028085115,
+                "limit": null,
+                "reason": "a local peak overlaps the terminal reaction wall",
+                "event_index": 0,
+                "confidence_score": {
+                  "score": 75.0,
+                  "components": [
+                    {
+                      "name": "signal_to_noise",
+                      "fraction": 1.0,
+                      "max_points": 25.0,
+                      "points": 25.0,
+                      "reason": null
+                    },
+                    {
+                      "name": "background_fit",
+                      "fraction": 1.0,
+                      "max_points": 25.0,
+                      "points": 25.0,
+                      "reason": null
+                    },
+                    {
+                      "name": "observation",
+                      "fraction": 1.0,
+                      "max_points": 18.75,
+                      "points": 18.75,
+                      "reason": null
+                    },
+                    {
+                      "name": "classification",
+                      "fraction": 0.2,
+                      "max_points": 31.25,
+                      "points": 6.25,
+                      "reason": "shoulder and envelope evidence indicate a peak overlapping sustained reaction"
+                    }
+                  ],
+                  "deductions": [
+                    "shoulder and envelope evidence indicate a peak overlapping sustained reaction"
+                  ],
+                  "basis": "heuristic"
+                }
+              },
+              "sustained": {
+                "status": "REVIEW",
+                "potential_v": null,
+                "candidate_v": 1.495843028085115,
+                "limit": null,
+                "reason": "a local peak overlaps the terminal reaction wall",
+                "event_index": 0,
+                "confidence_score": {
+                  "score": 75.0,
+                  "components": [
+                    {
+                      "name": "signal_to_noise",
+                      "fraction": 1.0,
+                      "max_points": 25.0,
+                      "points": 25.0,
+                      "reason": null
+                    },
+                    {
+                      "name": "background_fit",
+                      "fraction": 1.0,
+                      "max_points": 25.0,
+                      "points": 25.0,
+                      "reason": null
+                    },
+                    {
+                      "name": "observation",
+                      "fraction": 1.0,
+                      "max_points": 18.75,
+                      "points": 18.75,
+                      "reason": null
+                    },
+                    {
+                      "name": "classification",
+                      "fraction": 0.2,
+                      "max_points": 31.25,
+                      "points": 6.25,
+                      "reason": "shoulder and envelope evidence indicate a peak overlapping sustained reaction"
+                    }
+                  ],
+                  "deductions": [
+                    "shoulder and envelope evidence indicate a peak overlapping sustained reaction"
+                  ],
+                  "basis": "heuristic"
+                }
+              }
+            },
+            {
+              "threshold": 0.1,
+              "unit": "mA/cm²",
+              "method_a": {
+                "method": "A",
+                "status": "AVAILABLE",
+                "potential_v": 1.5011110477764484,
+                "reason": null,
+                "candidates": [
+                  {
+                    "potential_v": 1.5011110477764484,
+                    "extent": {
+                      "start_v": 1.5011110477764484,
+                      "end_v": 2.1
+                    },
+                    "meets_width": true
+                  }
+                ],
+                "absolute_threshold": 0.1,
+                "effective_threshold": 0.1,
+                "threshold_unit": "mA/cm²",
+                "derivative_at_onset": null,
+                "derivative_peak": null,
+                "derivative_background_median": null,
+                "derivative_background_sigma": null,
+                "tangent": null
+              },
+              "first": {
+                "status": "REVIEW",
+                "potential_v": null,
+                "candidate_v": 1.5011110477764484,
+                "limit": null,
+                "reason": "a local peak overlaps the terminal reaction wall",
+                "event_index": 0,
+                "confidence_score": {
+                  "score": 78.94736842105263,
+                  "components": [
+                    {
+                      "name": "signal_to_noise",
+                      "fraction": 1.0,
+                      "max_points": 21.05263157894737,
+                      "points": 21.05263157894737,
+                      "reason": null
+                    },
+                    {
+                      "name": "background_fit",
+                      "fraction": 1.0,
+                      "max_points": 21.05263157894737,
+                      "points": 21.05263157894737,
+                      "reason": null
+                    },
+                    {
+                      "name": "method_agreement",
+                      "fraction": 1.0,
+                      "max_points": 15.789473684210526,
+                      "points": 15.789473684210526,
+                      "reason": null
+                    },
+                    {
+                      "name": "observation",
+                      "fraction": 1.0,
+                      "max_points": 15.789473684210526,
+                      "points": 15.789473684210526,
+                      "reason": null
+                    },
+                    {
+                      "name": "classification",
+                      "fraction": 0.2,
+                      "max_points": 26.31578947368421,
+                      "points": 5.2631578947368425,
+                      "reason": "shoulder and envelope evidence indicate a peak overlapping sustained reaction"
+                    }
+                  ],
+                  "deductions": [
+                    "shoulder and envelope evidence indicate a peak overlapping sustained reaction"
+                  ],
+                  "basis": "heuristic"
+                }
+              },
+              "sustained": {
+                "status": "REVIEW",
+                "potential_v": null,
+                "candidate_v": 1.5011110477764484,
+                "limit": null,
+                "reason": "a local peak overlaps the terminal reaction wall",
+                "event_index": 0,
+                "confidence_score": {
+                  "score": 78.94736842105263,
+                  "components": [
+                    {
+                      "name": "signal_to_noise",
+                      "fraction": 1.0,
+                      "max_points": 21.05263157894737,
+                      "points": 21.05263157894737,
+                      "reason": null
+                    },
+                    {
+                      "name": "background_fit",
+                      "fraction": 1.0,
+                      "max_points": 21.05263157894737,
+                      "points": 21.05263157894737,
+                      "reason": null
+                    },
+                    {
+                      "name": "method_agreement",
+                      "fraction": 1.0,
+                      "max_points": 15.789473684210526,
+                      "points": 15.789473684210526,
+                      "reason": null
+                    },
+                    {
+                      "name": "observation",
+                      "fraction": 1.0,
+                      "max_points": 15.789473684210526,
+                      "points": 15.789473684210526,
+                      "reason": null
+                    },
+                    {
+                      "name": "classification",
+                      "fraction": 0.2,
+                      "max_points": 26.31578947368421,
+                      "points": 5.2631578947368425,
+                      "reason": "shoulder and envelope evidence indicate a peak overlapping sustained reaction"
+                    }
+                  ],
+                  "deductions": [
+                    "shoulder and envelope evidence indicate a peak overlapping sustained reaction"
+                  ],
+                  "basis": "heuristic"
+                }
+              }
+            },
+            {
+              "threshold": 0.5,
+              "unit": "mA/cm²",
+              "method_a": {
+                "method": "A",
+                "status": "AVAILABLE",
+                "potential_v": 1.544953796034177,
+                "reason": null,
+                "candidates": [
+                  {
+                    "potential_v": 1.544953796034177,
+                    "extent": {
+                      "start_v": 1.544953796034177,
+                      "end_v": 2.1
+                    },
+                    "meets_width": true
+                  }
+                ],
+                "absolute_threshold": 0.5,
+                "effective_threshold": 0.5,
+                "threshold_unit": "mA/cm²",
+                "derivative_at_onset": null,
+                "derivative_peak": null,
+                "derivative_background_median": null,
+                "derivative_background_sigma": null,
+                "tangent": null
+              },
+              "first": {
+                "status": "PASS",
+                "potential_v": 1.544953796034177,
+                "candidate_v": 1.544953796034177,
+                "limit": null,
+                "reason": null,
+                "event_index": 0,
+                "confidence_score": {
+                  "score": 100.0,
+                  "components": [
+                    {
+                      "name": "signal_to_noise",
+                      "fraction": 1.0,
+                      "max_points": 25.0,
+                      "points": 25.0,
+                      "reason": null
+                    },
+                    {
+                      "name": "background_fit",
+                      "fraction": 1.0,
+                      "max_points": 25.0,
+                      "points": 25.0,
+                      "reason": null
+                    },
+                    {
+                      "name": "observation",
+                      "fraction": 1.0,
+                      "max_points": 18.75,
+                      "points": 18.75,
+                      "reason": null
+                    },
+                    {
+                      "name": "classification",
+                      "fraction": 1.0,
+                      "max_points": 31.25,
+                      "points": 31.25,
+                      "reason": null
+                    }
+                  ],
+                  "deductions": [],
+                  "basis": "heuristic"
+                }
+              },
+              "sustained": {
+                "status": "PASS",
+                "potential_v": 1.544953796034177,
+                "candidate_v": 1.544953796034177,
+                "limit": null,
+                "reason": null,
+                "event_index": 0,
+                "confidence_score": {
+                  "score": 100.0,
+                  "components": [
+                    {
+                      "name": "signal_to_noise",
+                      "fraction": 1.0,
+                      "max_points": 25.0,
+                      "points": 25.0,
+                      "reason": null
+                    },
+                    {
+                      "name": "background_fit",
+                      "fraction": 1.0,
+                      "max_points": 25.0,
+                      "points": 25.0,
+                      "reason": null
+                    },
+                    {
+                      "name": "observation",
+                      "fraction": 1.0,
+                      "max_points": 18.75,
+                      "points": 18.75,
+                      "reason": null
+                    },
+                    {
+                      "name": "classification",
+                      "fraction": 1.0,
+                      "max_points": 31.25,
+                      "points": 31.25,
+                      "reason": null
+                    }
+                  ],
+                  "deductions": [],
+                  "basis": "heuristic"
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "index": 0,
+              "branch_index": 0,
+              "cycle": 1,
+              "direction": "oxidation",
+              "classification": "OVERLAPPED",
+              "span": {
+                "start_v": 1.5011110477764484,
+                "end_v": 2.1
+              },
+              "threshold_intervals": [
+                {
+                  "start_v": 1.5011110477764484,
+                  "end_v": 2.1
+                }
+              ],
+              "above_threshold_width_v": 0.5988889522235518,
+              "onset_v": 1.5011110477764484,
+              "wall_onset_candidate_v": 1.5011110477764484,
+              "starts_above_threshold": false,
+              "peaks": [
+                {
+                  "potential_v": 1.5965786753983888,
+                  "signal_at_peak": 1.178725090229038,
+                  "raw_index": 398,
+                  "grid_index": 398,
+                  "discrete_potential_v": 1.596,
+                  "discrete_signal": 1.1736221116484984,
+                  "prominence": 0.19890540523713407,
+                  "fwhm_v": 0.041821131224134334,
+                  "width_v": 0.06999518346547462,
+                  "shape_left_v": 1.5610449047606365,
+                  "shape_right_v": 1.6310400882261114,
+                  "fit_r_squared": 0.9999125724700376,
+                  "charge": 0.0754650080128342,
+                  "refinement_reason": null,
+                  "envelope_excess": 0.1876458641303455,
+                  "source_row": 400
+                }
+              ],
+              "max_directional_signal": 5.489999999999999,
+              "charge": 16.843721543456958,
+              "signal_unit": "mA/cm²",
+              "charge_unit": "mC/cm²",
+              "recovery_fraction": 0.0,
+              "recovery_interval": null,
+              "post_peak_observation_v": 0.504,
+              "post_event_trend": "RISING",
+              "post_event_slope_per_v": 8.999999999999943,
+              "terminal_above_threshold_fraction": 1.0,
+              "terminal_above_recovery_fraction": 1.0,
+              "overlaps": [
+                {
+                  "peak": {
+                    "potential_v": 1.5965786753983888,
+                    "signal_at_peak": 1.178725090229038,
+                    "raw_index": 398,
+                    "grid_index": 398,
+                    "discrete_potential_v": 1.596,
+                    "discrete_signal": 1.1736221116484984,
+                    "prominence": 0.19890540523713407,
+                    "fwhm_v": 0.041821131224134334,
+                    "width_v": 0.06999518346547462,
+                    "shape_left_v": 1.5610449047606365,
+                    "shape_right_v": 1.6310400882261114,
+                    "fit_r_squared": 0.9999125724700376,
+                    "charge": 0.0754650080128342,
+                    "refinement_reason": null,
+                    "envelope_excess": 0.1876458641303455,
+                    "source_row": 400
+                  },
+                  "wall_onset_candidate_v": null,
+                  "flank_span": {
+                    "start_v": 1.554,
+                    "end_v": 1.6380000000000001
+                  },
+                  "curvature_at_shoulder": -598.4851964701925,
+                  "curvature_background_sigma": 6.429752563708021e-13,
+                  "envelope_height": 0.18760654352691197,
+                  "segmented_fit_gain": 0.9770866103621284
+                }
+              ],
+              "peak_shapes_overlap": false,
+              "reasons": [
+                "curvature, robust envelope and segmented fits support a local peak on terminal growth"
+              ],
+              "overlapping_event_indices": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "figures": [
+    "figures/summary.png"
+  ]
+}

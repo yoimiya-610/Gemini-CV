@@ -1,0 +1,4 @@
+preprocess:
+  oxidation_stable_range_v:
+  - 0.83
+  - 1.28

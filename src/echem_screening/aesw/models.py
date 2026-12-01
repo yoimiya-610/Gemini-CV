@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 from enum import StrEnum
 
-from ..io import ExperimentMetadata, InputReport
+from ..io import ElectrochemData, ExperimentMetadata, InputReport
 from ..io.models import FloatArray, IndexArray
 from ..preprocess import ScanBranch, ScanDirection
 from ..preprocess.signals import LinearFit
@@ -337,6 +337,7 @@ class AESWResult:
     cycles: tuple[CycleResult, ...]
     cycle_comparisons: tuple[CycleComparison, ...]
     input_report: InputReport | None = None
+    raw_data: ElectrochemData | None = None
 
     @property
     def E_red_first(self) -> float | None:

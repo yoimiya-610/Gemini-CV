@@ -1,0 +1,5299 @@
+{
+  "schema_version": "1.0",
+  "sample": "01_Synthetic_Data_CV.csv",
+  "source_path": "data/01_Synthetic_Data_CV.csv",
+  "E_red_first": 0.8422222222222224,
+  "E_ox_first": 0.9322876248923173,
+  "E_red_sustained": 0.8422222222222224,
+  "E_ox_sustained": 1.275,
+  "ESW_first": 0.09006540267009489,
+  "ESW_sustained": 0.4327777777777775,
+  "status": "PASS",
+  "confidence_score": {
+    "score": 97.5342777929638,
+    "components": [
+      {
+        "name": "signal_to_noise",
+        "fraction": 1.0,
+        "max_points": 19.047619047619047,
+        "points": 19.047619047619047,
+        "reason": null
+      },
+      {
+        "name": "background_fit",
+        "fraction": 1.0,
+        "max_points": 19.047619047619047,
+        "points": 19.047619047619047,
+        "reason": null
+      },
+      {
+        "name": "method_agreement",
+        "fraction": 1.0,
+        "max_points": 14.285714285714286,
+        "points": 14.285714285714286,
+        "reason": null
+      },
+      {
+        "name": "observation",
+        "fraction": 1.0,
+        "max_points": 14.285714285714286,
+        "points": 14.285714285714286,
+        "reason": null
+      },
+      {
+        "name": "classification",
+        "fraction": 1.0,
+        "max_points": 23.80952380952381,
+        "points": 23.80952380952381,
+        "reason": null
+      },
+      {
+        "name": "repeatability",
+        "fraction": 0.7410991682611994,
+        "max_points": 9.523809523809524,
+        "points": 7.058087316773327,
+        "reason": "changes between comparable cycles"
+      }
+    ],
+    "deductions": [
+      "changes between comparable cycles"
+    ],
+    "basis": "heuristic"
+  },
+  "first_window": {
+    "reduction": {
+      "status": "PASS",
+      "potential_v": 0.8422222222222224,
+      "candidate_v": 0.8422222222222224,
+      "limit": null,
+      "reason": null,
+      "event_index": 0,
+      "confidence_score": {
+        "score": 100.0,
+        "components": [
+          {
+            "name": "signal_to_noise",
+            "fraction": 1.0,
+            "max_points": 21.05263157894737,
+            "points": 21.05263157894737,
+            "reason": null
+          },
+          {
+            "name": "background_fit",
+            "fraction": 1.0,
+            "max_points": 21.05263157894737,
+            "points": 21.05263157894737,
+            "reason": null
+          },
+          {
+            "name": "method_agreement",
+            "fraction": 1.0,
+            "max_points": 15.789473684210526,
+            "points": 15.789473684210526,
+            "reason": null
+          },
+          {
+            "name": "observation",
+            "fraction": 1.0,
+            "max_points": 15.789473684210526,
+            "points": 15.789473684210526,
+            "reason": null
+          },
+          {
+            "name": "classification",
+            "fraction": 1.0,
+            "max_points": 26.31578947368421,
+            "points": 26.31578947368421,
+            "reason": null
+          }
+        ],
+        "deductions": [],
+        "basis": "heuristic"
+      }
+    },
+    "oxidation": {
+      "status": "PASS",
+      "potential_v": 0.9322876248923173,
+      "candidate_v": 0.9322876248923173,
+      "limit": null,
+      "reason": null,
+      "event_index": 0,
+      "confidence_score": {
+        "score": 100.0,
+        "components": [
+          {
+            "name": "signal_to_noise",
+            "fraction": 1.0,
+            "max_points": 21.05263157894737,
+            "points": 21.05263157894737,
+            "reason": null
+          },
+          {
+            "name": "background_fit",
+            "fraction": 1.0,
+            "max_points": 21.05263157894737,
+            "points": 21.05263157894737,
+            "reason": null
+          },
+          {
+            "name": "method_agreement",
+            "fraction": 1.0,
+            "max_points": 15.789473684210526,
+            "points": 15.789473684210526,
+            "reason": null
+          },
+          {
+            "name": "observation",
+            "fraction": 1.0,
+            "max_points": 15.789473684210526,
+            "points": 15.789473684210526,
+            "reason": null
+          },
+          {
+            "name": "classification",
+            "fraction": 1.0,
+            "max_points": 26.31578947368421,
+            "points": 26.31578947368421,
+            "reason": null
+          }
+        ],
+        "deductions": [],
+        "basis": "heuristic"
+      }
+    },
+    "width_v": 0.09006540267009489,
+    "reason": null
+  },
+  "sustained_window": {
+    "reduction": {
+      "status": "PASS",
+      "potential_v": 0.8422222222222224,
+      "candidate_v": 0.8422222222222224,
+      "limit": null,
+      "reason": null,
+      "event_index": 0,
+      "confidence_score": {
+        "score": 100.0,
+        "components": [
+          {
+            "name": "signal_to_noise",
+            "fraction": 1.0,
+            "max_points": 21.05263157894737,
+            "points": 21.05263157894737,
+            "reason": null
+          },
+          {
+            "name": "background_fit",
+            "fraction": 1.0,
+            "max_points": 21.05263157894737,
+            "points": 21.05263157894737,
+            "reason": null
+          },
+          {
+            "name": "method_agreement",
+            "fraction": 1.0,
+            "max_points": 15.789473684210526,
+            "points": 15.789473684210526,
+            "reason": null
+          },
+          {
+            "name": "observation",
+            "fraction": 1.0,
+            "max_points": 15.789473684210526,
+            "points": 15.789473684210526,
+            "reason": null
+          },
+          {
+            "name": "classification",
+            "fraction": 1.0,
+            "max_points": 26.31578947368421,
+            "points": 26.31578947368421,
+            "reason": null
+          }
+        ],
+        "deductions": [],
+        "basis": "heuristic"
+      }
+    },
+    "oxidation": {
+      "status": "PASS",
+      "potential_v": 1.275,
+      "candidate_v": 1.275,
+      "limit": null,
+      "reason": null,
+      "event_index": 1,
+      "confidence_score": {
+        "score": 100.0,
+        "components": [
+          {
+            "name": "signal_to_noise",
+            "fraction": 1.0,
+            "max_points": 21.05263157894737,
+            "points": 21.05263157894737,
+            "reason": null
+          },
+          {
+            "name": "background_fit",
+            "fraction": 1.0,
+            "max_points": 21.05263157894737,
+            "points": 21.05263157894737,
+            "reason": null
+          },
+          {
+            "name": "method_agreement",
+            "fraction": 1.0,
+            "max_points": 15.789473684210526,
+            "points": 15.789473684210526,
+            "reason": null
+          },
+          {
+            "name": "observation",
+            "fraction": 1.0,
+            "max_points": 15.789473684210526,
+            "points": 15.789473684210526,
+            "reason": null
+          },
+          {
+            "name": "classification",
+            "fraction": 1.0,
+            "max_points": 26.31578947368421,
+            "points": 26.31578947368421,
+            "reason": null
+          }
+        ],
+        "deductions": [],
+        "basis": "heuristic"
+      }
+    },
+    "width_v": 0.4327777777777775,
+    "reason": null
+  },
+  "method_results": {
+    "oxidation": {
+      "A": {
+        "method": "A",
+        "status": "AVAILABLE",
+        "potential_v": 0.9322876248923173,
+        "reason": null,
+        "candidates": [
+          {
+            "potential_v": 0.9322876248923173,
+            "extent": {
+              "start_v": 0.9322876248923173,
+              "end_v": 1.0277123751076827
+            },
+            "meets_width": true
+          },
+          {
+            "potential_v": 1.275,
+            "extent": {
+              "start_v": 1.275,
+              "end_v": 1.9000000000000004
+            },
+            "meets_width": true
+          }
+        ],
+        "absolute_threshold": 0.1,
+        "effective_threshold": 0.1,
+        "threshold_unit": "mA/cm²",
+        "derivative_at_onset": null,
+        "derivative_peak": null,
+        "derivative_background_median": null,
+        "derivative_background_sigma": null,
+        "tangent": null
+      },
+      "B": {
+        "method": "B",
+        "status": "AVAILABLE",
+        "potential_v": 0.8900198631395311,
+        "reason": null,
+        "candidates": [
+          {
+            "potential_v": 0.8900198631395311,
+            "extent": {
+              "start_v": 0.8900198631395311,
+              "end_v": 0.9799192782013217
+            },
+            "meets_width": true
+          },
+          {
+            "potential_v": 1.2447874630016287,
+            "extent": {
+              "start_v": 1.2447874630016287,
+              "end_v": 1.9000000000000004
+            },
+            "meets_width": true
+          }
+        ],
+        "absolute_threshold": null,
+        "effective_threshold": 0.1,
+        "threshold_unit": "mA/cm²/V",
+        "derivative_at_onset": 0.0999999999999998,
+        "derivative_peak": 18.138492617408104,
+        "derivative_background_median": 0.0,
+        "derivative_background_sigma": 1.285950512741607e-15,
+        "tangent": null
+      },
+      "C": {
+        "method": "C",
+        "status": "AVAILABLE",
+        "potential_v": 0.9275405398491329,
+        "reason": null,
+        "candidates": [],
+        "absolute_threshold": null,
+        "effective_threshold": null,
+        "threshold_unit": null,
+        "derivative_at_onset": null,
+        "derivative_peak": null,
+        "derivative_background_median": null,
+        "derivative_background_sigma": null,
+        "tangent": {
+          "background_fit": {
+            "slope": 0.02699999999999999,
+            "intercept": 0.018000000000000002,
+            "r_squared": 1.0,
+            "rmse": 3.6602371727938364e-18,
+            "residual_sigma": 3.255062235377193e-18,
+            "n_points": 81
+          },
+          "background_span": {
+            "start_v": 0.324,
+            "end_v": 0.484
+          },
+          "growth_fit": {
+            "slope": 15.191643563984108,
+            "intercept": -14.047821677957499,
+            "r_squared": 0.9923540962456302,
+            "rmse": 0.01769058424863944,
+            "residual_sigma": 0.01981446399141795,
+            "n_points": 23
+          },
+          "growth_span": {
+            "start_v": 0.9339999999999999,
+            "end_v": 0.978
+          },
+          "corrected_growth_r_squared": 0.9923270546906588,
+          "intersection_v": 0.9275405398491329
+        }
+      }
+    },
+    "reduction": {
+      "A": {
+        "method": "A",
+        "status": "AVAILABLE",
+        "potential_v": 0.8422222222222224,
+        "reason": null,
+        "candidates": [
+          {
+            "potential_v": 0.8422222222222224,
+            "extent": {
+              "start_v": 0.8422222222222224,
+              "end_v": 0.30000000000000004
+            },
+            "meets_width": true
+          }
+        ],
+        "absolute_threshold": 0.1,
+        "effective_threshold": 0.1,
+        "threshold_unit": "mA/cm²",
+        "derivative_at_onset": null,
+        "derivative_peak": null,
+        "derivative_background_median": null,
+        "derivative_background_sigma": null,
+        "tangent": null
+      },
+      "B": {
+        "method": "B",
+        "status": "AVAILABLE",
+        "potential_v": 0.8751501374340689,
+        "reason": null,
+        "candidates": [
+          {
+            "potential_v": 0.8751501374340689,
+            "extent": {
+              "start_v": 0.8751501374340689,
+              "end_v": 0.30000000000000004
+            },
+            "meets_width": true
+          }
+        ],
+        "absolute_threshold": null,
+        "effective_threshold": 0.1,
+        "threshold_unit": "mA/cm²/V",
+        "derivative_at_onset": 0.09999999999999958,
+        "derivative_peak": 3.864335664335674,
+        "derivative_background_median": 0.0,
+        "derivative_background_sigma": 0.0,
+        "tangent": null
+      },
+      "C": {
+        "method": "C",
+        "status": "AVAILABLE",
+        "potential_v": 0.8700000000000002,
+        "reason": null,
+        "candidates": [],
+        "absolute_threshold": null,
+        "effective_threshold": null,
+        "threshold_unit": null,
+        "derivative_at_onset": null,
+        "derivative_peak": null,
+        "derivative_background_median": null,
+        "derivative_background_sigma": null,
+        "tangent": {
+          "background_fit": {
+            "slope": 0.02700000000000001,
+            "intercept": -0.01600000000000002,
+            "r_squared": 1.0,
+            "rmse": 4.402764598500273e-18,
+            "residual_sigma": 4.11906023612546e-18,
+            "n_points": 81
+          },
+          "background_span": {
+            "start_v": 1.8760000000000001,
+            "end_v": 1.7160000000000002
+          },
+          "growth_fit": {
+            "slope": 3.6270000000000073,
+            "intercept": -3.1480000000000072,
+            "r_squared": 1.0,
+            "rmse": 2.3952130740923264e-16,
+            "residual_sigma": 1.0801984307029499e-16,
+            "n_points": 51
+          },
+          "growth_span": {
+            "start_v": 0.8580000000000001,
+            "end_v": 0.758
+          },
+          "corrected_growth_r_squared": 1.0,
+          "intersection_v": 0.8700000000000002
+        }
+      }
+    }
+  },
+  "warnings": [
+    "METADATA_COLUMN_EMPTY: ocp has no supplied values in the file.",
+    "METADATA_COLUMN_EMPTY: uncompensated_resistance has no supplied values in the file.",
+    "METADATA_COLUMN_EMPTY: ir_compensation_status has no supplied values in the file.",
+    "AUTO_BACKGROUND: the stable interval was selected from early scan coverage.",
+    "SCAN_HISTORY: the branch follows a reactive reversal or contains an opposite-sign transient. Interpret the directions separately.",
+    "FIRST_CYCLE_PEAK_DECAY: cycle 9, oxidation; interpretation is phenomenological.",
+    "PERSISTENT_SUSTAINED_RESPONSE: cycle 9, oxidation; interpretation is phenomenological.",
+    "POSSIBLE_PASSIVATION: cycle 9, oxidation; interpretation is phenomenological.",
+    "PERSISTENT_SUSTAINED_RESPONSE: cycle 9, reduction; interpretation is phenomenological."
+  ],
+  "recommended_action": "Use the operational boundaries with their reported conditions and diagnostic evidence.",
+  "reference_electrode": "Li/Li+ (synthetic reference)",
+  "analysis_config": {
+    "mode": "current_density",
+    "metadata": {
+      "scan_rate_v_s": null,
+      "electrode_area_cm2": null,
+      "reference_electrode": null,
+      "ocp_v": null,
+      "uncompensated_resistance_ohm": null,
+      "ir_compensation_status": null
+    },
+    "preprocess": {
+      "scan": {
+        "reversal_width_v": 0.012,
+        "reversal_confirm_samples": 2
+      },
+      "smoothing_width_v": 0.02,
+      "smoothing_polyorder": 2,
+      "spacing_tolerance": 0.05,
+      "min_branch_points": 25,
+      "min_branch_span_v": 0.12,
+      "max_sampling_gap_v": 0.045,
+      "max_grid_points": 50001,
+      "max_discarded_fraction": 0.25,
+      "oxidation_stable_range_v": null,
+      "reduction_stable_range_v": null,
+      "auto_stable_skip_v": 0.024,
+      "auto_stable_width_v": 0.16,
+      "auto_stable_end_fraction": 0.28,
+      "min_background_width_v": 0.04,
+      "min_background_points": 9,
+      "huber_delta": 1.5,
+      "huber_max_iterations": 30,
+      "background_systematic_fraction": 0.45,
+      "background_prediction_sigma_fraction": 0.45
+    },
+    "threshold": {
+      "density_threshold_ma_cm2": 0.1,
+      "current_threshold_a": null,
+      "noise_multiplier": 5.0,
+      "min_width_v": 0.03,
+      "sensitivity_density_ma_cm2": [
+        0.01,
+        0.05,
+        0.1,
+        0.5
+      ],
+      "sensitivity_current_a": []
+    },
+    "derivative": {
+      "noise_multiplier": 5.0,
+      "min_width_v": 0.012,
+      "floor_fraction": 0.03
+    },
+    "tangent": {
+      "fit_widths_v": [
+        0.045,
+        0.07,
+        0.1
+      ],
+      "min_points": 8,
+      "min_r_squared": 0.96,
+      "min_rise_fraction": 0.35,
+      "max_rmse_to_rise": 0.12,
+      "max_extrapolation_v": 0.14,
+      "fit_refine_span_v": 0.075,
+      "search_stride_v": 0.008,
+      "max_starts": 200,
+      "max_fit_points": 256
+    },
+    "events": {
+      "recovery_fraction": 0.25,
+      "recovery_noise_multiplier": 2.0,
+      "min_recovery_width_v": 0.055,
+      "sustained_tail_width_v": 0.12,
+      "min_tail_above_threshold_fraction": 0.65,
+      "min_tail_above_recovery_fraction": 0.86,
+      "max_bridged_dip_v": 0.022,
+      "peak_prominence_fraction": 0.45,
+      "peak_noise_multiplier": 3.0,
+      "peak_fit_top_fraction": 0.9,
+      "peak_fit_radius_v": 0.026,
+      "peak_width_rel_height": 0.9,
+      "decline_width_v": 0.055,
+      "decline_peak_drop_fraction": 0.22,
+      "decline_step_fraction": 0.8,
+      "late_peak_drop_fraction": 0.1,
+      "trend_width_v": 0.1,
+      "trend_change_fraction": 0.25,
+      "overlap_half_widths_v": [
+        0.028,
+        0.042,
+        0.06
+      ],
+      "overlap_lookback_v": 0.095,
+      "overlap_curvature_noise_multiplier": 3.0,
+      "overlap_curvature_floor_fraction": 0.02,
+      "overlap_curvature_rebound_fraction": 0.12,
+      "overlap_height_fraction": 0.55,
+      "overlap_flank_fit_ratio": 3.0,
+      "overlap_flank_inner_fraction": 0.65,
+      "overlap_min_flank_slope_fraction": 0.45,
+      "overlap_context_width_v": 0.085,
+      "overlap_context_rise_fraction": 0.3,
+      "overlap_context_noise_multiplier": 2.0,
+      "overlap_envelope_quantile": 0.35,
+      "overlap_segment_gain": 0.3,
+      "overlap_max_candidates": 16
+    },
+    "cycles": {
+      "report_cycle": null,
+      "max_scan_rate_relative_difference": 0.2,
+      "peak_match_tolerance_v": 0.075,
+      "decay_fraction": 0.3,
+      "onset_shift_v": 0.05,
+      "history_lookahead_v": 0.12,
+      "history_signal_factor": 1.0
+    },
+    "quality": {
+      "pass_score": 0.75,
+      "snr_target": 10.0,
+      "method_disagreement_v": 0.1,
+      "crosscheck_growth_v": 0.19,
+      "weights": {
+        "signal_to_noise": 20.0,
+        "background_fit": 20.0,
+        "method_agreement": 15.0,
+        "observation": 15.0,
+        "classification": 25.0,
+        "repeatability": 10.0
+      }
+    },
+    "input": {
+      "columns": {
+        "time": null,
+        "potential": null,
+        "current": null,
+        "cycle": null,
+        "scan_rate": null,
+        "electrode_area": null,
+        "reference_electrode": null,
+        "ocp": null,
+        "uncompensated_resistance": null,
+        "ir_compensation_status": null
+      },
+      "units": {
+        "time": null,
+        "potential": null,
+        "current": null,
+        "cycle": null,
+        "scan_rate": null,
+        "electrode_area": null,
+        "ocp": null,
+        "uncompensated_resistance": null
+      },
+      "delimiter": null,
+      "encoding": null,
+      "decimal": ".",
+      "skip_rows": 0,
+      "sheet": 0,
+      "missing_policy": "error",
+      "max_missing_fraction": 0.05
+    },
+    "plotting": {
+      "enabled": true,
+      "export_individual_plots": false,
+      "formats": [
+        "png"
+      ],
+      "dpi": 180,
+      "summary_derivative_clip_ratio": 4.0
+    }
+  },
+  "metadata": {
+    "scan_rate_v_s": 0.1,
+    "electrode_area_cm2": 0.37,
+    "reference_electrode": "Li/Li+ (synthetic reference)",
+    "ocp_v": null,
+    "uncompensated_resistance_ohm": null,
+    "ir_compensation_status": null
+  },
+  "mode": "current_density",
+  "signal_unit": "mA/cm²",
+  "charge_unit": "mC/cm²",
+  "report_cycle": 7,
+  "cycle_comparisons": [
+    {
+      "initial_cycle": 7,
+      "later_cycle": 9,
+      "directions": [
+        {
+          "direction": "oxidation",
+          "comparable": true,
+          "reason": null,
+          "peak_changes": [
+            {
+              "initial_event_index": 0,
+              "later_event_index": 0,
+              "initial_peak": {
+                "potential_v": 0.98,
+                "signal_at_peak": 0.7193987699475552,
+                "raw_index": 340,
+                "grid_index": 340,
+                "discrete_potential_v": 0.98,
+                "discrete_signal": 0.7196986905721137,
+                "prominence": 0.7196986905721137,
+                "fwhm_v": 0.056559078768880444,
+                "width_v": 0.1030777883188615,
+                "shape_left_v": 0.9284611058405692,
+                "shape_right_v": 1.0315388941594308,
+                "fit_r_squared": 0.999856205991168,
+                "charge": 0.41934764557661225,
+                "refinement_reason": null,
+                "envelope_excess": null
+              },
+              "later_peak": {
+                "potential_v": 0.9899999999999998,
+                "signal_at_peak": 0.2797661883129382,
+                "raw_index": 1946,
+                "grid_index": 345,
+                "discrete_potential_v": 0.99,
+                "discrete_signal": 0.2798828241113776,
+                "prominence": 0.2798828241113776,
+                "fwhm_v": 0.056559078768880666,
+                "width_v": 0.10307778831886127,
+                "shape_left_v": 0.9384611058405694,
+                "shape_right_v": 1.0415388941594306,
+                "fit_r_squared": 0.999856205991168,
+                "charge": 0.16307963994646016,
+                "refinement_reason": null,
+                "envelope_excess": null
+              },
+              "potential_change_v": 0.009999999999999787,
+              "signal_magnitude_ratio": 0.38888888888888895,
+              "charge_magnitude_ratio": 0.3888888888888885
+            }
+          ],
+          "unmatched_initial_peaks": 0,
+          "unmatched_later_peaks": 0,
+          "sustained_onset_change_v": 0.07999999999999985,
+          "sustained_signal_ratio": 0.5561440677966102,
+          "behaviors": [
+            "FIRST_CYCLE_PEAK_DECAY",
+            "PERSISTENT_SUSTAINED_RESPONSE",
+            "POSSIBLE_PASSIVATION"
+          ],
+          "consistency": 0.48219833652239874
+        },
+        {
+          "direction": "reduction",
+          "comparable": true,
+          "reason": null,
+          "peak_changes": [],
+          "unmatched_initial_peaks": 0,
+          "unmatched_later_peaks": 0,
+          "sustained_onset_change_v": 0.0,
+          "sustained_signal_ratio": 1.0,
+          "behaviors": [
+            "PERSISTENT_SUSTAINED_RESPONSE"
+          ],
+          "consistency": 1.0
+        }
+      ],
+      "first_width_change_v": 0.023249155568202395,
+      "sustained_width_change_v": 0.07999999999999985
+    }
+  ],
+  "input_report": {
+    "source_path": "data/01_Synthetic_Data_CV.csv",
+    "file_format": "csv",
+    "columns": {
+      "time": "Elapsed time (ms)",
+      "potential": "Ewe/mV",
+      "current": "<I>/µA",
+      "cycle": "cycle number",
+      "scan_rate": "Scan rate (mV s⁻¹)",
+      "electrode_area": "Electrode area [mm²]",
+      "reference_electrode": "Reference electrode",
+      "ocp": "OCP/mV",
+      "uncompensated_resistance": "Ru [kΩ]",
+      "ir_compensation_status": "iR compensation status"
+    },
+    "source_units": {
+      "time": "ms",
+      "potential": "mV",
+      "current": "μA",
+      "cycle": "1",
+      "scan_rate": "mV s−1",
+      "electrode_area": "mm2",
+      "ocp": "mV",
+      "uncompensated_resistance": "kΩ"
+    },
+    "input_rows": 3202,
+    "dropped_source_rows": [],
+    "delimiter": ",",
+    "encoding": "utf-8-sig",
+    "sheet": null,
+    "warnings": [
+      "METADATA_COLUMN_EMPTY: ocp has no supplied values in the file.",
+      "METADATA_COLUMN_EMPTY: uncompensated_resistance has no supplied values in the file.",
+      "METADATA_COLUMN_EMPTY: ir_compensation_status has no supplied values in the file."
+    ],
+    "rows_retained": 3202
+  },
+  "local_peaks": [
+    {
+      "index": 0,
+      "branch_index": 0,
+      "cycle": 7,
+      "direction": "oxidation",
+      "classification": "LOCAL_PEAK",
+      "span": {
+        "start_v": 0.9322876248923173,
+        "end_v": 1.0277123751076827
+      },
+      "threshold_intervals": [
+        {
+          "start_v": 0.9322876248923173,
+          "end_v": 1.0277123751076827
+        }
+      ],
+      "above_threshold_width_v": 0.09542475021536545,
+      "onset_v": 0.9322876248923173,
+      "wall_onset_candidate_v": null,
+      "starts_above_threshold": false,
+      "peaks": [
+        {
+          "potential_v": 0.98,
+          "signal_at_peak": 0.7193987699475552,
+          "raw_index": 340,
+          "grid_index": 340,
+          "discrete_potential_v": 0.98,
+          "discrete_signal": 0.7196986905721137,
+          "prominence": 0.7196986905721137,
+          "fwhm_v": 0.056559078768880444,
+          "width_v": 0.1030777883188615,
+          "shape_left_v": 0.9284611058405692,
+          "shape_right_v": 1.0315388941594308,
+          "fit_r_squared": 0.999856205991168,
+          "charge": 0.41934764557661225,
+          "refinement_reason": null,
+          "envelope_excess": null,
+          "source_row": 342
+        }
+      ],
+      "max_directional_signal": 0.7196986905721137,
+      "charge": 0.4128153332861867,
+      "signal_unit": "mA/cm²",
+      "charge_unit": "mC/cm²",
+      "recovery_fraction": 0.9999999999999999,
+      "recovery_interval": {
+        "start_v": 1.0422267690780491,
+        "end_v": 1.2565115131578946
+      },
+      "post_peak_observation_v": 0.29499999999999993,
+      "post_event_trend": "FALLING",
+      "post_event_slope_per_v": -0.5329542803414362,
+      "terminal_above_threshold_fraction": null,
+      "terminal_above_recovery_fraction": null,
+      "overlaps": [],
+      "peak_shapes_overlap": false,
+      "reasons": [
+        "a resolved peak is followed by sustained return near background"
+      ],
+      "overlapping_event_indices": []
+    },
+    {
+      "index": 0,
+      "branch_index": 2,
+      "cycle": 9,
+      "direction": "oxidation",
+      "classification": "LOCAL_PEAK",
+      "span": {
+        "start_v": 0.9555367804605197,
+        "end_v": 1.0244632195394803
+      },
+      "threshold_intervals": [
+        {
+          "start_v": 0.9555367804605197,
+          "end_v": 1.0244632195394803
+        }
+      ],
+      "above_threshold_width_v": 0.06892643907896068,
+      "onset_v": 0.9555367804605197,
+      "wall_onset_candidate_v": null,
+      "starts_above_threshold": false,
+      "peaks": [
+        {
+          "potential_v": 0.9899999999999998,
+          "signal_at_peak": 0.2797661883129382,
+          "raw_index": 1946,
+          "grid_index": 345,
+          "discrete_potential_v": 0.99,
+          "discrete_signal": 0.2798828241113776,
+          "prominence": 0.2798828241113776,
+          "fwhm_v": 0.056559078768880666,
+          "width_v": 0.10307778831886127,
+          "shape_left_v": 0.9384611058405694,
+          "shape_right_v": 1.0415388941594306,
+          "fit_r_squared": 0.999856205991168,
+          "charge": 0.16307963994646016,
+          "refinement_reason": null,
+          "envelope_excess": null,
+          "source_row": 1948
+        }
+      ],
+      "max_directional_signal": 0.2798828241113776,
+      "charge": 0.14296814855544226,
+      "signal_unit": "mA/cm²",
+      "charge_unit": "mC/cm²",
+      "recovery_fraction": 0.9999999999999996,
+      "recovery_interval": {
+        "start_v": 1.0427945269522672,
+        "end_v": 1.3250402684563758
+      },
+      "post_peak_observation_v": 0.36499999999999977,
+      "post_event_trend": "FALLING",
+      "post_event_slope_per_v": -0.5750464816485811,
+      "terminal_above_threshold_fraction": null,
+      "terminal_above_recovery_fraction": null,
+      "overlaps": [],
+      "peak_shapes_overlap": false,
+      "reasons": [
+        "a resolved peak is followed by sustained return near background"
+      ],
+      "overlapping_event_indices": []
+    }
+  ],
+  "cycles": [
+    {
+      "cycle": 7,
+      "oxidation_branch_index": 0,
+      "reduction_branch_index": 1,
+      "first_window": {
+        "reduction": {
+          "status": "PASS",
+          "potential_v": 0.8422222222222224,
+          "candidate_v": 0.8422222222222224,
+          "limit": null,
+          "reason": null,
+          "event_index": 0,
+          "confidence_score": {
+            "score": 100.0,
+            "components": [
+              {
+                "name": "signal_to_noise",
+                "fraction": 1.0,
+                "max_points": 21.05263157894737,
+                "points": 21.05263157894737,
+                "reason": null
+              },
+              {
+                "name": "background_fit",
+                "fraction": 1.0,
+                "max_points": 21.05263157894737,
+                "points": 21.05263157894737,
+                "reason": null
+              },
+              {
+                "name": "method_agreement",
+                "fraction": 1.0,
+                "max_points": 15.789473684210526,
+                "points": 15.789473684210526,
+                "reason": null
+              },
+              {
+                "name": "observation",
+                "fraction": 1.0,
+                "max_points": 15.789473684210526,
+                "points": 15.789473684210526,
+                "reason": null
+              },
+              {
+                "name": "classification",
+                "fraction": 1.0,
+                "max_points": 26.31578947368421,
+                "points": 26.31578947368421,
+                "reason": null
+              }
+            ],
+            "deductions": [],
+            "basis": "heuristic"
+          }
+        },
+        "oxidation": {
+          "status": "PASS",
+          "potential_v": 0.9322876248923173,
+          "candidate_v": 0.9322876248923173,
+          "limit": null,
+          "reason": null,
+          "event_index": 0,
+          "confidence_score": {
+            "score": 100.0,
+            "components": [
+              {
+                "name": "signal_to_noise",
+                "fraction": 1.0,
+                "max_points": 21.05263157894737,
+                "points": 21.05263157894737,
+                "reason": null
+              },
+              {
+                "name": "background_fit",
+                "fraction": 1.0,
+                "max_points": 21.05263157894737,
+                "points": 21.05263157894737,
+                "reason": null
+              },
+              {
+                "name": "method_agreement",
+                "fraction": 1.0,
+                "max_points": 15.789473684210526,
+                "points": 15.789473684210526,
+                "reason": null
+              },
+              {
+                "name": "observation",
+                "fraction": 1.0,
+                "max_points": 15.789473684210526,
+                "points": 15.789473684210526,
+                "reason": null
+              },
+              {
+                "name": "classification",
+                "fraction": 1.0,
+                "max_points": 26.31578947368421,
+                "points": 26.31578947368421,
+                "reason": null
+              }
+            ],
+            "deductions": [],
+            "basis": "heuristic"
+          }
+        },
+        "width_v": 0.09006540267009489,
+        "reason": null
+      },
+      "sustained_window": {
+        "reduction": {
+          "status": "PASS",
+          "potential_v": 0.8422222222222224,
+          "candidate_v": 0.8422222222222224,
+          "limit": null,
+          "reason": null,
+          "event_index": 0,
+          "confidence_score": {
+            "score": 100.0,
+            "components": [
+              {
+                "name": "signal_to_noise",
+                "fraction": 1.0,
+                "max_points": 21.05263157894737,
+                "points": 21.05263157894737,
+                "reason": null
+              },
+              {
+                "name": "background_fit",
+                "fraction": 1.0,
+                "max_points": 21.05263157894737,
+                "points": 21.05263157894737,
+                "reason": null
+              },
+              {
+                "name": "method_agreement",
+                "fraction": 1.0,
+                "max_points": 15.789473684210526,
+                "points": 15.789473684210526,
+                "reason": null
+              },
+              {
+                "name": "observation",
+                "fraction": 1.0,
+                "max_points": 15.789473684210526,
+                "points": 15.789473684210526,
+                "reason": null
+              },
+              {
+                "name": "classification",
+                "fraction": 1.0,
+                "max_points": 26.31578947368421,
+                "points": 26.31578947368421,
+                "reason": null
+              }
+            ],
+            "deductions": [],
+            "basis": "heuristic"
+          }
+        },
+        "oxidation": {
+          "status": "PASS",
+          "potential_v": 1.275,
+          "candidate_v": 1.275,
+          "limit": null,
+          "reason": null,
+          "event_index": 1,
+          "confidence_score": {
+            "score": 100.0,
+            "components": [
+              {
+                "name": "signal_to_noise",
+                "fraction": 1.0,
+                "max_points": 21.05263157894737,
+                "points": 21.05263157894737,
+                "reason": null
+              },
+              {
+                "name": "background_fit",
+                "fraction": 1.0,
+                "max_points": 21.05263157894737,
+                "points": 21.05263157894737,
+                "reason": null
+              },
+              {
+                "name": "method_agreement",
+                "fraction": 1.0,
+                "max_points": 15.789473684210526,
+                "points": 15.789473684210526,
+                "reason": null
+              },
+              {
+                "name": "observation",
+                "fraction": 1.0,
+                "max_points": 15.789473684210526,
+                "points": 15.789473684210526,
+                "reason": null
+              },
+              {
+                "name": "classification",
+                "fraction": 1.0,
+                "max_points": 26.31578947368421,
+                "points": 26.31578947368421,
+                "reason": null
+              }
+            ],
+            "deductions": [],
+            "basis": "heuristic"
+          }
+        },
+        "width_v": 0.4327777777777775,
+        "reason": null
+      },
+      "warnings": [],
+      "branches": [
+        {
+          "branch_index": 0,
+          "cycle": 7,
+          "direction": "oxidation",
+          "index_in_cycle": 0,
+          "cycle_inferred": false,
+          "raw_sample_count": 801,
+          "raw_start_index": 0,
+          "raw_end_index": 800,
+          "potential_start_v": 0.3,
+          "potential_end_v": 1.9000000000000004,
+          "preprocessing": {
+            "resampled": false,
+            "smoothing_points": 11,
+            "smoothing_width_v": 0.020000000000000018,
+            "max_sampling_gap_v": 0.002000000000000224,
+            "discarded_fraction": 0.0,
+            "measured_scan_rate_v_s": 0.10000000000000014,
+            "background_fit": {
+              "fit": {
+                "slope": 0.02699999999999999,
+                "intercept": 0.018000000000000002,
+                "r_squared": 1.0,
+                "rmse": 3.6602371727938364e-18,
+                "residual_sigma": 3.255062235377193e-18,
+                "n_points": 81
+              },
+              "potential_span": {
+                "start_v": 0.324,
+                "end_v": 0.484
+              },
+              "auto_selected": true,
+              "shifted_after_reversal": false,
+              "noise_sigma": 5.143802050966428e-18,
+              "systematic_error": 0.0,
+              "endpoint_prediction_sigma": 1.8293386089557292e-17,
+              "reliable": true
+            },
+            "grid_points": 801
+          },
+          "status": "PASS",
+          "warnings": [
+            "AUTO_BACKGROUND: the stable interval was selected from early scan coverage."
+          ],
+          "first": {
+            "status": "PASS",
+            "potential_v": 0.9322876248923173,
+            "candidate_v": 0.9322876248923173,
+            "limit": null,
+            "reason": null,
+            "event_index": 0,
+            "confidence_score": {
+              "score": 100.0,
+              "components": [
+                {
+                  "name": "signal_to_noise",
+                  "fraction": 1.0,
+                  "max_points": 21.05263157894737,
+                  "points": 21.05263157894737,
+                  "reason": null
+                },
+                {
+                  "name": "background_fit",
+                  "fraction": 1.0,
+                  "max_points": 21.05263157894737,
+                  "points": 21.05263157894737,
+                  "reason": null
+                },
+                {
+                  "name": "method_agreement",
+                  "fraction": 1.0,
+                  "max_points": 15.789473684210526,
+                  "points": 15.789473684210526,
+                  "reason": null
+                },
+                {
+                  "name": "observation",
+                  "fraction": 1.0,
+                  "max_points": 15.789473684210526,
+                  "points": 15.789473684210526,
+                  "reason": null
+                },
+                {
+                  "name": "classification",
+                  "fraction": 1.0,
+                  "max_points": 26.31578947368421,
+                  "points": 26.31578947368421,
+                  "reason": null
+                }
+              ],
+              "deductions": [],
+              "basis": "heuristic"
+            }
+          },
+          "sustained": {
+            "status": "PASS",
+            "potential_v": 1.275,
+            "candidate_v": 1.275,
+            "limit": null,
+            "reason": null,
+            "event_index": 1,
+            "confidence_score": {
+              "score": 100.0,
+              "components": [
+                {
+                  "name": "signal_to_noise",
+                  "fraction": 1.0,
+                  "max_points": 21.05263157894737,
+                  "points": 21.05263157894737,
+                  "reason": null
+                },
+                {
+                  "name": "background_fit",
+                  "fraction": 1.0,
+                  "max_points": 21.05263157894737,
+                  "points": 21.05263157894737,
+                  "reason": null
+                },
+                {
+                  "name": "method_agreement",
+                  "fraction": 1.0,
+                  "max_points": 15.789473684210526,
+                  "points": 15.789473684210526,
+                  "reason": null
+                },
+                {
+                  "name": "observation",
+                  "fraction": 1.0,
+                  "max_points": 15.789473684210526,
+                  "points": 15.789473684210526,
+                  "reason": null
+                },
+                {
+                  "name": "classification",
+                  "fraction": 1.0,
+                  "max_points": 26.31578947368421,
+                  "points": 26.31578947368421,
+                  "reason": null
+                }
+              ],
+              "deductions": [],
+              "basis": "heuristic"
+            }
+          },
+          "method_results": {
+            "A": {
+              "method": "A",
+              "status": "AVAILABLE",
+              "potential_v": 0.9322876248923173,
+              "reason": null,
+              "candidates": [
+                {
+                  "potential_v": 0.9322876248923173,
+                  "extent": {
+                    "start_v": 0.9322876248923173,
+                    "end_v": 1.0277123751076827
+                  },
+                  "meets_width": true
+                },
+                {
+                  "potential_v": 1.275,
+                  "extent": {
+                    "start_v": 1.275,
+                    "end_v": 1.9000000000000004
+                  },
+                  "meets_width": true
+                }
+              ],
+              "absolute_threshold": 0.1,
+              "effective_threshold": 0.1,
+              "threshold_unit": "mA/cm²",
+              "derivative_at_onset": null,
+              "derivative_peak": null,
+              "derivative_background_median": null,
+              "derivative_background_sigma": null,
+              "tangent": null
+            },
+            "B": {
+              "method": "B",
+              "status": "AVAILABLE",
+              "potential_v": 0.8900198631395311,
+              "reason": null,
+              "candidates": [
+                {
+                  "potential_v": 0.8900198631395311,
+                  "extent": {
+                    "start_v": 0.8900198631395311,
+                    "end_v": 0.9799192782013217
+                  },
+                  "meets_width": true
+                },
+                {
+                  "potential_v": 1.2447874630016287,
+                  "extent": {
+                    "start_v": 1.2447874630016287,
+                    "end_v": 1.9000000000000004
+                  },
+                  "meets_width": true
+                }
+              ],
+              "absolute_threshold": null,
+              "effective_threshold": 0.1,
+              "threshold_unit": "mA/cm²/V",
+              "derivative_at_onset": 0.0999999999999998,
+              "derivative_peak": 18.138492617408104,
+              "derivative_background_median": 0.0,
+              "derivative_background_sigma": 1.285950512741607e-15,
+              "tangent": null
+            },
+            "C": {
+              "method": "C",
+              "status": "AVAILABLE",
+              "potential_v": 0.9275405398491329,
+              "reason": null,
+              "candidates": [],
+              "absolute_threshold": null,
+              "effective_threshold": null,
+              "threshold_unit": null,
+              "derivative_at_onset": null,
+              "derivative_peak": null,
+              "derivative_background_median": null,
+              "derivative_background_sigma": null,
+              "tangent": {
+                "background_fit": {
+                  "slope": 0.02699999999999999,
+                  "intercept": 0.018000000000000002,
+                  "r_squared": 1.0,
+                  "rmse": 3.6602371727938364e-18,
+                  "residual_sigma": 3.255062235377193e-18,
+                  "n_points": 81
+                },
+                "background_span": {
+                  "start_v": 0.324,
+                  "end_v": 0.484
+                },
+                "growth_fit": {
+                  "slope": 15.191643563984108,
+                  "intercept": -14.047821677957499,
+                  "r_squared": 0.9923540962456302,
+                  "rmse": 0.01769058424863944,
+                  "residual_sigma": 0.01981446399141795,
+                  "n_points": 23
+                },
+                "growth_span": {
+                  "start_v": 0.9339999999999999,
+                  "end_v": 0.978
+                },
+                "corrected_growth_r_squared": 0.9923270546906588,
+                "intersection_v": 0.9275405398491329
+              }
+            }
+          },
+          "first_method_results": {
+            "A": {
+              "method": "A",
+              "status": "AVAILABLE",
+              "potential_v": 0.9322876248923173,
+              "reason": null,
+              "candidates": [
+                {
+                  "potential_v": 0.9322876248923173,
+                  "extent": {
+                    "start_v": 0.9322876248923173,
+                    "end_v": 1.0277123751076827
+                  },
+                  "meets_width": true
+                }
+              ],
+              "absolute_threshold": 0.1,
+              "effective_threshold": 0.1,
+              "threshold_unit": "mA/cm²",
+              "derivative_at_onset": null,
+              "derivative_peak": null,
+              "derivative_background_median": null,
+              "derivative_background_sigma": null,
+              "tangent": null
+            },
+            "B": {
+              "method": "B",
+              "status": "AVAILABLE",
+              "potential_v": 0.8900198631395311,
+              "reason": null,
+              "candidates": [
+                {
+                  "potential_v": 0.8900198631395311,
+                  "extent": {
+                    "start_v": 0.8900198631395311,
+                    "end_v": 0.9799192782013217
+                  },
+                  "meets_width": true
+                }
+              ],
+              "absolute_threshold": null,
+              "effective_threshold": 0.1,
+              "threshold_unit": "mA/cm²/V",
+              "derivative_at_onset": 0.0999999999999998,
+              "derivative_peak": 18.138492617408104,
+              "derivative_background_median": 0.0,
+              "derivative_background_sigma": 1.285950512741607e-15,
+              "tangent": null
+            },
+            "C": {
+              "method": "C",
+              "status": "AVAILABLE",
+              "potential_v": 0.9275405398491329,
+              "reason": null,
+              "candidates": [],
+              "absolute_threshold": null,
+              "effective_threshold": null,
+              "threshold_unit": null,
+              "derivative_at_onset": null,
+              "derivative_peak": null,
+              "derivative_background_median": null,
+              "derivative_background_sigma": null,
+              "tangent": {
+                "background_fit": {
+                  "slope": 0.02699999999999999,
+                  "intercept": 0.018000000000000002,
+                  "r_squared": 1.0,
+                  "rmse": 3.6602371727938364e-18,
+                  "residual_sigma": 3.255062235377193e-18,
+                  "n_points": 81
+                },
+                "background_span": {
+                  "start_v": 0.324,
+                  "end_v": 0.484
+                },
+                "growth_fit": {
+                  "slope": 15.191643563984108,
+                  "intercept": -14.047821677957499,
+                  "r_squared": 0.9923540962456302,
+                  "rmse": 0.01769058424863944,
+                  "residual_sigma": 0.01981446399141795,
+                  "n_points": 23
+                },
+                "growth_span": {
+                  "start_v": 0.9339999999999999,
+                  "end_v": 0.978
+                },
+                "corrected_growth_r_squared": 0.9923270546906588,
+                "intersection_v": 0.9275405398491329
+              }
+            }
+          },
+          "sustained_method_results": {
+            "A": {
+              "method": "A",
+              "status": "AVAILABLE",
+              "potential_v": 1.275,
+              "reason": null,
+              "candidates": [
+                {
+                  "potential_v": 1.275,
+                  "extent": {
+                    "start_v": 1.275,
+                    "end_v": 1.9000000000000004
+                  },
+                  "meets_width": true
+                }
+              ],
+              "absolute_threshold": 0.1,
+              "effective_threshold": 0.1,
+              "threshold_unit": "mA/cm²",
+              "derivative_at_onset": null,
+              "derivative_peak": null,
+              "derivative_background_median": null,
+              "derivative_background_sigma": null,
+              "tangent": null
+            },
+            "B": {
+              "method": "B",
+              "status": "AVAILABLE",
+              "potential_v": 1.2447874630016287,
+              "reason": null,
+              "candidates": [
+                {
+                  "potential_v": 1.2447874630016287,
+                  "extent": {
+                    "start_v": 1.2447874630016287,
+                    "end_v": 1.4649999999999999
+                  },
+                  "meets_width": true
+                }
+              ],
+              "absolute_threshold": null,
+              "effective_threshold": 0.1,
+              "threshold_unit": "mA/cm²/V",
+              "derivative_at_onset": 0.09999999999997951,
+              "derivative_peak": 4.29370629370625,
+              "derivative_background_median": 0.0,
+              "derivative_background_sigma": 1.285950512741607e-15,
+              "tangent": null
+            },
+            "C": {
+              "method": "C",
+              "status": "AVAILABLE",
+              "potential_v": 1.25,
+              "reason": null,
+              "candidates": [],
+              "absolute_threshold": null,
+              "effective_threshold": null,
+              "threshold_unit": null,
+              "derivative_at_onset": null,
+              "derivative_peak": null,
+              "derivative_background_median": null,
+              "derivative_background_sigma": null,
+              "tangent": {
+                "background_fit": {
+                  "slope": 0.02699999999999999,
+                  "intercept": 0.018000000000000002,
+                  "r_squared": 1.0,
+                  "rmse": 3.6602371727938364e-18,
+                  "residual_sigma": 3.255062235377193e-18,
+                  "n_points": 81
+                },
+                "background_span": {
+                  "start_v": 0.324,
+                  "end_v": 0.484
+                },
+                "growth_fit": {
+                  "slope": 4.027000000000011,
+                  "intercept": -4.9820000000000135,
+                  "r_squared": 1.0,
+                  "rmse": 4.447239476840841e-17,
+                  "residual_sigma": 4.1150416407731425e-17,
+                  "n_points": 51
+                },
+                "growth_span": {
+                  "start_v": 1.26,
+                  "end_v": 1.36
+                },
+                "corrected_growth_r_squared": 1.0,
+                "intersection_v": 1.25
+              }
+            }
+          },
+          "sensitivity": [
+            {
+              "threshold": 0.01,
+              "unit": "mA/cm²",
+              "method_a": {
+                "method": "A",
+                "status": "AVAILABLE",
+                "potential_v": 0.9098212683933127,
+                "reason": null,
+                "candidates": [
+                  {
+                    "potential_v": 0.9098212683933127,
+                    "extent": {
+                      "start_v": 0.9098212683933127,
+                      "end_v": 1.0501787316066873
+                    },
+                    "meets_width": true
+                  },
+                  {
+                    "potential_v": 1.252392128279883,
+                    "extent": {
+                      "start_v": 1.252392128279883,
+                      "end_v": 1.9000000000000004
+                    },
+                    "meets_width": true
+                  }
+                ],
+                "absolute_threshold": 0.01,
+                "effective_threshold": 0.01,
+                "threshold_unit": "mA/cm²",
+                "derivative_at_onset": null,
+                "derivative_peak": null,
+                "derivative_background_median": null,
+                "derivative_background_sigma": null,
+                "tangent": null
+              },
+              "first": {
+                "status": "PASS",
+                "potential_v": 0.9098212683933127,
+                "candidate_v": 0.9098212683933127,
+                "limit": null,
+                "reason": null,
+                "event_index": 0,
+                "confidence_score": {
+                  "score": 100.0,
+                  "components": [
+                    {
+                      "name": "signal_to_noise",
+                      "fraction": 1.0,
+                      "max_points": 25.0,
+                      "points": 25.0,
+                      "reason": null
+                    },
+                    {
+                      "name": "background_fit",
+                      "fraction": 1.0,
+                      "max_points": 25.0,
+                      "points": 25.0,
+                      "reason": null
+                    },
+                    {
+                      "name": "observation",
+                      "fraction": 1.0,
+                      "max_points": 18.75,
+                      "points": 18.75,
+                      "reason": null
+                    },
+                    {
+                      "name": "classification",
+                      "fraction": 1.0,
+                      "max_points": 31.25,
+                      "points": 31.25,
+                      "reason": null
+                    }
+                  ],
+                  "deductions": [],
+                  "basis": "heuristic"
+                }
+              },
+              "sustained": {
+                "status": "PASS",
+                "potential_v": 1.252392128279883,
+                "candidate_v": 1.252392128279883,
+                "limit": null,
+                "reason": null,
+                "event_index": 1,
+                "confidence_score": {
+                  "score": 100.0,
+                  "components": [
+                    {
+                      "name": "signal_to_noise",
+                      "fraction": 1.0,
+                      "max_points": 25.0,
+                      "points": 25.0,
+                      "reason": null
+                    },
+                    {
+                      "name": "background_fit",
+                      "fraction": 1.0,
+                      "max_points": 25.0,
+                      "points": 25.0,
+                      "reason": null
+                    },
+                    {
+                      "name": "observation",
+                      "fraction": 1.0,
+                      "max_points": 18.75,
+                      "points": 18.75,
+                      "reason": null
+                    },
+                    {
+                      "name": "classification",
+                      "fraction": 1.0,
+                      "max_points": 31.25,
+                      "points": 31.25,
+                      "reason": null
+                    }
+                  ],
+                  "deductions": [],
+                  "basis": "heuristic"
+                }
+              }
+            },
+            {
+              "threshold": 0.05,
+              "unit": "mA/cm²",
+              "method_a": {
+                "method": "A",
+                "status": "AVAILABLE",
+                "potential_v": 0.9245360127165272,
+                "reason": null,
+                "candidates": [
+                  {
+                    "potential_v": 0.9245360127165272,
+                    "extent": {
+                      "start_v": 0.9245360127165272,
+                      "end_v": 1.0354639872834728
+                    },
+                    "meets_width": true
+                  },
+                  {
+                    "potential_v": 1.2625,
+                    "extent": {
+                      "start_v": 1.2625,
+                      "end_v": 1.9000000000000004
+                    },
+                    "meets_width": true
+                  }
+                ],
+                "absolute_threshold": 0.05,
+                "effective_threshold": 0.05,
+                "threshold_unit": "mA/cm²",
+                "derivative_at_onset": null,
+                "derivative_peak": null,
+                "derivative_background_median": null,
+                "derivative_background_sigma": null,
+                "tangent": null
+              },
+              "first": {
+                "status": "PASS",
+                "potential_v": 0.9245360127165272,
+                "candidate_v": 0.9245360127165272,
+                "limit": null,
+                "reason": null,
+                "event_index": 0,
+                "confidence_score": {
+                  "score": 100.0,
+                  "components": [
+                    {
+                      "name": "signal_to_noise",
+                      "fraction": 1.0,
+                      "max_points": 25.0,
+                      "points": 25.0,
+                      "reason": null
+                    },
+                    {
+                      "name": "background_fit",
+                      "fraction": 1.0,
+                      "max_points": 25.0,
+                      "points": 25.0,
+                      "reason": null
+                    },
+                    {
+                      "name": "observation",
+                      "fraction": 1.0,
+                      "max_points": 18.75,
+                      "points": 18.75,
+                      "reason": null
+                    },
+                    {
+                      "name": "classification",
+                      "fraction": 1.0,
+                      "max_points": 31.25,
+                      "points": 31.25,
+                      "reason": null
+                    }
+                  ],
+                  "deductions": [],
+                  "basis": "heuristic"
+                }
+              },
+              "sustained": {
+                "status": "PASS",
+                "potential_v": 1.2625,
+                "candidate_v": 1.2625,
+                "limit": null,
+                "reason": null,
+                "event_index": 1,
+                "confidence_score": {
+                  "score": 100.0,
+                  "components": [
+                    {
+                      "name": "signal_to_noise",
+                      "fraction": 1.0,
+                      "max_points": 25.0,
+                      "points": 25.0,
+                      "reason": null
+                    },
+                    {
+                      "name": "background_fit",
+                      "fraction": 1.0,
+                      "max_points": 25.0,
+                      "points": 25.0,
+                      "reason": null
+                    },
+                    {
+                      "name": "observation",
+                      "fraction": 1.0,
+                      "max_points": 18.75,
+                      "points": 18.75,
+                      "reason": null
+                    },
+                    {
+                      "name": "classification",
+                      "fraction": 1.0,
+                      "max_points": 31.25,
+                      "points": 31.25,
+                      "reason": null
+                    }
+                  ],
+                  "deductions": [],
+                  "basis": "heuristic"
+                }
+              }
+            },
+            {
+              "threshold": 0.1,
+              "unit": "mA/cm²",
+              "method_a": {
+                "method": "A",
+                "status": "AVAILABLE",
+                "potential_v": 0.9322876248923173,
+                "reason": null,
+                "candidates": [
+                  {
+                    "potential_v": 0.9322876248923173,
+                    "extent": {
+                      "start_v": 0.9322876248923173,
+                      "end_v": 1.0277123751076827
+                    },
+                    "meets_width": true
+                  },
+                  {
+                    "potential_v": 1.275,
+                    "extent": {
+                      "start_v": 1.275,
+                      "end_v": 1.9000000000000004
+                    },
+                    "meets_width": true
+                  }
+                ],
+                "absolute_threshold": 0.1,
+                "effective_threshold": 0.1,
+                "threshold_unit": "mA/cm²",
+                "derivative_at_onset": null,
+                "derivative_peak": null,
+                "derivative_background_median": null,
+                "derivative_background_sigma": null,
+                "tangent": null
+              },
+              "first": {
+                "status": "PASS",
+                "potential_v": 0.9322876248923173,
+                "candidate_v": 0.9322876248923173,
+                "limit": null,
+                "reason": null,
+                "event_index": 0,
+                "confidence_score": {
+                  "score": 100.0,
+                  "components": [
+                    {
+                      "name": "signal_to_noise",
+                      "fraction": 1.0,
+                      "max_points": 21.05263157894737,
+                      "points": 21.05263157894737,
+                      "reason": null
+                    },
+                    {
+                      "name": "background_fit",
+                      "fraction": 1.0,
+                      "max_points": 21.05263157894737,
+                      "points": 21.05263157894737,
+                      "reason": null
+                    },
+                    {
+                      "name": "method_agreement",
+                      "fraction": 1.0,
+                      "max_points": 15.789473684210526,
+                      "points": 15.789473684210526,
+                      "reason": null
+                    },
+                    {
+                      "name": "observation",
+                      "fraction": 1.0,
+                      "max_points": 15.789473684210526,
+                      "points": 15.789473684210526,
+                      "reason": null
+                    },
+                    {
+                      "name": "classification",
+                      "fraction": 1.0,
+                      "max_points": 26.31578947368421,
+                      "points": 26.31578947368421,
+                      "reason": null
+                    }
+                  ],
+                  "deductions": [],
+                  "basis": "heuristic"
+                }
+              },
+              "sustained": {
+                "status": "PASS",
+                "potential_v": 1.275,
+                "candidate_v": 1.275,
+                "limit": null,
+                "reason": null,
+                "event_index": 1,
+                "confidence_score": {
+                  "score": 100.0,
+                  "components": [
+                    {
+                      "name": "signal_to_noise",
+                      "fraction": 1.0,
+                      "max_points": 21.05263157894737,
+                      "points": 21.05263157894737,
+                      "reason": null
+                    },
+                    {
+                      "name": "background_fit",
+                      "fraction": 1.0,
+                      "max_points": 21.05263157894737,
+                      "points": 21.05263157894737,
+                      "reason": null
+                    },
+                    {
+                      "name": "method_agreement",
+                      "fraction": 1.0,
+                      "max_points": 15.789473684210526,
+                      "points": 15.789473684210526,
+                      "reason": null
+                    },
+                    {
+                      "name": "observation",
+                      "fraction": 1.0,
+                      "max_points": 15.789473684210526,
+                      "points": 15.789473684210526,
+                      "reason": null
+                    },
+                    {
+                      "name": "classification",
+                      "fraction": 1.0,
+                      "max_points": 26.31578947368421,
+                      "points": 26.31578947368421,
+                      "reason": null
+                    }
+                  ],
+                  "deductions": [],
+                  "basis": "heuristic"
+                }
+              }
+            },
+            {
+              "threshold": 0.5,
+              "unit": "mA/cm²",
+              "method_a": {
+                "method": "A",
+                "status": "AVAILABLE",
+                "potential_v": 0.9595057366914197,
+                "reason": null,
+                "candidates": [
+                  {
+                    "potential_v": 0.9595057366914197,
+                    "extent": {
+                      "start_v": 0.9595057366914197,
+                      "end_v": 1.0004942633085803
+                    },
+                    "meets_width": true
+                  },
+                  {
+                    "potential_v": 1.3749999999999996,
+                    "extent": {
+                      "start_v": 1.3749999999999996,
+                      "end_v": 1.9000000000000004
+                    },
+                    "meets_width": true
+                  }
+                ],
+                "absolute_threshold": 0.5,
+                "effective_threshold": 0.5,
+                "threshold_unit": "mA/cm²",
+                "derivative_at_onset": null,
+                "derivative_peak": null,
+                "derivative_background_median": null,
+                "derivative_background_sigma": null,
+                "tangent": null
+              },
+              "first": {
+                "status": "PASS",
+                "potential_v": 0.9595057366914197,
+                "candidate_v": 0.9595057366914197,
+                "limit": null,
+                "reason": null,
+                "event_index": 0,
+                "confidence_score": {
+                  "score": 100.0,
+                  "components": [
+                    {
+                      "name": "signal_to_noise",
+                      "fraction": 1.0,
+                      "max_points": 25.0,
+                      "points": 25.0,
+                      "reason": null
+                    },
+                    {
+                      "name": "background_fit",
+                      "fraction": 1.0,
+                      "max_points": 25.0,
+                      "points": 25.0,
+                      "reason": null
+                    },
+                    {
+                      "name": "observation",
+                      "fraction": 1.0,
+                      "max_points": 18.75,
+                      "points": 18.75,
+                      "reason": null
+                    },
+                    {
+                      "name": "classification",
+                      "fraction": 1.0,
+                      "max_points": 31.25,
+                      "points": 31.25,
+                      "reason": null
+                    }
+                  ],
+                  "deductions": [],
+                  "basis": "heuristic"
+                }
+              },
+              "sustained": {
+                "status": "PASS",
+                "potential_v": 1.3749999999999996,
+                "candidate_v": 1.3749999999999996,
+                "limit": null,
+                "reason": null,
+                "event_index": 1,
+                "confidence_score": {
+                  "score": 100.0,
+                  "components": [
+                    {
+                      "name": "signal_to_noise",
+                      "fraction": 1.0,
+                      "max_points": 25.0,
+                      "points": 25.0,
+                      "reason": null
+                    },
+                    {
+                      "name": "background_fit",
+                      "fraction": 1.0,
+                      "max_points": 25.0,
+                      "points": 25.0,
+                      "reason": null
+                    },
+                    {
+                      "name": "observation",
+                      "fraction": 1.0,
+                      "max_points": 18.75,
+                      "points": 18.75,
+                      "reason": null
+                    },
+                    {
+                      "name": "classification",
+                      "fraction": 1.0,
+                      "max_points": 31.25,
+                      "points": 31.25,
+                      "reason": null
+                    }
+                  ],
+                  "deductions": [],
+                  "basis": "heuristic"
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "index": 0,
+              "branch_index": 0,
+              "cycle": 7,
+              "direction": "oxidation",
+              "classification": "LOCAL_PEAK",
+              "span": {
+                "start_v": 0.9322876248923173,
+                "end_v": 1.0277123751076827
+              },
+              "threshold_intervals": [
+                {
+                  "start_v": 0.9322876248923173,
+                  "end_v": 1.0277123751076827
+                }
+              ],
+              "above_threshold_width_v": 0.09542475021536545,
+              "onset_v": 0.9322876248923173,
+              "wall_onset_candidate_v": null,
+              "starts_above_threshold": false,
+              "peaks": [
+                {
+                  "potential_v": 0.98,
+                  "signal_at_peak": 0.7193987699475552,
+                  "raw_index": 340,
+                  "grid_index": 340,
+                  "discrete_potential_v": 0.98,
+                  "discrete_signal": 0.7196986905721137,
+                  "prominence": 0.7196986905721137,
+                  "fwhm_v": 0.056559078768880444,
+                  "width_v": 0.1030777883188615,
+                  "shape_left_v": 0.9284611058405692,
+                  "shape_right_v": 1.0315388941594308,
+                  "fit_r_squared": 0.999856205991168,
+                  "charge": 0.41934764557661225,
+                  "refinement_reason": null,
+                  "envelope_excess": null,
+                  "source_row": 342
+                }
+              ],
+              "max_directional_signal": 0.7196986905721137,
+              "charge": 0.4128153332861867,
+              "signal_unit": "mA/cm²",
+              "charge_unit": "mC/cm²",
+              "recovery_fraction": 0.9999999999999999,
+              "recovery_interval": {
+                "start_v": 1.0422267690780491,
+                "end_v": 1.2565115131578946
+              },
+              "post_peak_observation_v": 0.29499999999999993,
+              "post_event_trend": "FALLING",
+              "post_event_slope_per_v": -0.5329542803414362,
+              "terminal_above_threshold_fraction": null,
+              "terminal_above_recovery_fraction": null,
+              "overlaps": [],
+              "peak_shapes_overlap": false,
+              "reasons": [
+                "a resolved peak is followed by sustained return near background"
+              ],
+              "overlapping_event_indices": []
+            },
+            {
+              "index": 1,
+              "branch_index": 0,
+              "cycle": 7,
+              "direction": "oxidation",
+              "classification": "SUSTAINED_REACTION",
+              "span": {
+                "start_v": 1.275,
+                "end_v": 1.9000000000000004
+              },
+              "threshold_intervals": [
+                {
+                  "start_v": 1.275,
+                  "end_v": 1.9000000000000004
+                }
+              ],
+              "above_threshold_width_v": 0.6250000000000004,
+              "onset_v": 1.275,
+              "wall_onset_candidate_v": 1.275,
+              "starts_above_threshold": false,
+              "peaks": [],
+              "max_directional_signal": 2.6,
+              "charge": 8.437500000000004,
+              "signal_unit": "mA/cm²",
+              "charge_unit": "mC/cm²",
+              "recovery_fraction": null,
+              "recovery_interval": null,
+              "post_peak_observation_v": null,
+              "post_event_trend": "RISING",
+              "post_event_slope_per_v": 3.9999999999999636,
+              "terminal_above_threshold_fraction": 1.0,
+              "terminal_above_recovery_fraction": 1.0,
+              "overlaps": [],
+              "peak_shapes_overlap": false,
+              "reasons": [
+                "terminal current occupancy and reverse backtracking support sustained departure"
+              ],
+              "overlapping_event_indices": []
+            }
+          ]
+        },
+        {
+          "branch_index": 1,
+          "cycle": 7,
+          "direction": "reduction",
+          "index_in_cycle": 1,
+          "cycle_inferred": false,
+          "raw_sample_count": 801,
+          "raw_start_index": 800,
+          "raw_end_index": 1600,
+          "potential_start_v": 1.9000000000000004,
+          "potential_end_v": 0.30000000000000004,
+          "preprocessing": {
+            "resampled": false,
+            "smoothing_points": 11,
+            "smoothing_width_v": 0.020000000000000018,
+            "max_sampling_gap_v": 0.002000000000000224,
+            "discarded_fraction": 0.0,
+            "measured_scan_rate_v_s": 0.10000000000000223,
+            "background_fit": {
+              "fit": {
+                "slope": 0.02700000000000001,
+                "intercept": -0.01600000000000002,
+                "r_squared": 1.0,
+                "rmse": 4.402764598500273e-18,
+                "residual_sigma": 4.11906023612546e-18,
+                "n_points": 81
+              },
+              "potential_span": {
+                "start_v": 1.8760000000000001,
+                "end_v": 1.7160000000000002
+              },
+              "auto_selected": true,
+              "shifted_after_reversal": false,
+              "noise_sigma": 0.0,
+              "systematic_error": 0.0,
+              "endpoint_prediction_sigma": 0.0,
+              "reliable": true
+            },
+            "grid_points": 801
+          },
+          "status": "PASS",
+          "warnings": [
+            "AUTO_BACKGROUND: the stable interval was selected from early scan coverage.",
+            "SCAN_HISTORY: the branch follows a reactive reversal or contains an opposite-sign transient. Interpret the directions separately."
+          ],
+          "first": {
+            "status": "PASS",
+            "potential_v": 0.8422222222222224,
+            "candidate_v": 0.8422222222222224,
+            "limit": null,
+            "reason": null,
+            "event_index": 0,
+            "confidence_score": {
+              "score": 100.0,
+              "components": [
+                {
+                  "name": "signal_to_noise",
+                  "fraction": 1.0,
+                  "max_points": 21.05263157894737,
+                  "points": 21.05263157894737,
+                  "reason": null
+                },
+                {
+                  "name": "background_fit",
+                  "fraction": 1.0,
+                  "max_points": 21.05263157894737,
+                  "points": 21.05263157894737,
+                  "reason": null
+                },
+                {
+                  "name": "method_agreement",
+                  "fraction": 1.0,
+                  "max_points": 15.789473684210526,
+                  "points": 15.789473684210526,
+                  "reason": null
+                },
+                {
+                  "name": "observation",
+                  "fraction": 1.0,
+                  "max_points": 15.789473684210526,
+                  "points": 15.789473684210526,
+                  "reason": null
+                },
+                {
+                  "name": "classification",
+                  "fraction": 1.0,
+                  "max_points": 26.31578947368421,
+                  "points": 26.31578947368421,
+                  "reason": null
+                }
+              ],
+              "deductions": [],
+              "basis": "heuristic"
+            }
+          },
+          "sustained": {
+            "status": "PASS",
+            "potential_v": 0.8422222222222224,
+            "candidate_v": 0.8422222222222224,
+            "limit": null,
+            "reason": null,
+            "event_index": 0,
+            "confidence_score": {
+              "score": 100.0,
+              "components": [
+                {
+                  "name": "signal_to_noise",
+                  "fraction": 1.0,
+                  "max_points": 21.05263157894737,
+                  "points": 21.05263157894737,
+                  "reason": null
+                },
+                {
+                  "name": "background_fit",
+                  "fraction": 1.0,
+                  "max_points": 21.05263157894737,
+                  "points": 21.05263157894737,
+                  "reason": null
+                },
+                {
+                  "name": "method_agreement",
+                  "fraction": 1.0,
+                  "max_points": 15.789473684210526,
+                  "points": 15.789473684210526,
+                  "reason": null
+                },
+                {
+                  "name": "observation",
+                  "fraction": 1.0,
+                  "max_points": 15.789473684210526,
+                  "points": 15.789473684210526,
+                  "reason": null
+                },
+                {
+                  "name": "classification",
+                  "fraction": 1.0,
+                  "max_points": 26.31578947368421,
+                  "points": 26.31578947368421,
+                  "reason": null
+                }
+              ],
+              "deductions": [],
+              "basis": "heuristic"
+            }
+          },
+          "method_results": {
+            "A": {
+              "method": "A",
+              "status": "AVAILABLE",
+              "potential_v": 0.8422222222222224,
+              "reason": null,
+              "candidates": [
+                {
+                  "potential_v": 0.8422222222222224,
+                  "extent": {
+                    "start_v": 0.8422222222222224,
+                    "end_v": 0.30000000000000004
+                  },
+                  "meets_width": true
+                }
+              ],
+              "absolute_threshold": 0.1,
+              "effective_threshold": 0.1,
+              "threshold_unit": "mA/cm²",
+              "derivative_at_onset": null,
+              "derivative_peak": null,
+              "derivative_background_median": null,
+              "derivative_background_sigma": null,
+              "tangent": null
+            },
+            "B": {
+              "method": "B",
+              "status": "AVAILABLE",
+              "potential_v": 0.8751501374340689,
+              "reason": null,
+              "candidates": [
+                {
+                  "potential_v": 0.8751501374340689,
+                  "extent": {
+                    "start_v": 0.8751501374340689,
+                    "end_v": 0.30000000000000004
+                  },
+                  "meets_width": true
+                }
+              ],
+              "absolute_threshold": null,
+              "effective_threshold": 0.1,
+              "threshold_unit": "mA/cm²/V",
+              "derivative_at_onset": 0.09999999999999958,
+              "derivative_peak": 3.864335664335674,
+              "derivative_background_median": 0.0,
+              "derivative_background_sigma": 0.0,
+              "tangent": null
+            },
+            "C": {
+              "method": "C",
+              "status": "AVAILABLE",
+              "potential_v": 0.8700000000000002,
+              "reason": null,
+              "candidates": [],
+              "absolute_threshold": null,
+              "effective_threshold": null,
+              "threshold_unit": null,
+              "derivative_at_onset": null,
+              "derivative_peak": null,
+              "derivative_background_median": null,
+              "derivative_background_sigma": null,
+              "tangent": {
+                "background_fit": {
+                  "slope": 0.02700000000000001,
+                  "intercept": -0.01600000000000002,
+                  "r_squared": 1.0,
+                  "rmse": 4.402764598500273e-18,
+                  "residual_sigma": 4.11906023612546e-18,
+                  "n_points": 81
+                },
+                "background_span": {
+                  "start_v": 1.8760000000000001,
+                  "end_v": 1.7160000000000002
+                },
+                "growth_fit": {
+                  "slope": 3.6270000000000073,
+                  "intercept": -3.1480000000000072,
+                  "r_squared": 1.0,
+                  "rmse": 2.3952130740923264e-16,
+                  "residual_sigma": 1.0801984307029499e-16,
+                  "n_points": 51
+                },
+                "growth_span": {
+                  "start_v": 0.8580000000000001,
+                  "end_v": 0.758
+                },
+                "corrected_growth_r_squared": 1.0,
+                "intersection_v": 0.8700000000000002
+              }
+            }
+          },
+          "first_method_results": {
+            "A": {
+              "method": "A",
+              "status": "AVAILABLE",
+              "potential_v": 0.8422222222222224,
+              "reason": null,
+              "candidates": [
+                {
+                  "potential_v": 0.8422222222222224,
+                  "extent": {
+                    "start_v": 0.8422222222222224,
+                    "end_v": 0.30000000000000004
+                  },
+                  "meets_width": true
+                }
+              ],
+              "absolute_threshold": 0.1,
+              "effective_threshold": 0.1,
+              "threshold_unit": "mA/cm²",
+              "derivative_at_onset": null,
+              "derivative_peak": null,
+              "derivative_background_median": null,
+              "derivative_background_sigma": null,
+              "tangent": null
+            },
+            "B": {
+              "method": "B",
+              "status": "AVAILABLE",
+              "potential_v": 0.8751501374340689,
+              "reason": null,
+              "candidates": [
+                {
+                  "potential_v": 0.8751501374340689,
+                  "extent": {
+                    "start_v": 0.8751501374340689,
+                    "end_v": 0.6522222222222225
+                  },
+                  "meets_width": true
+                }
+              ],
+              "absolute_threshold": null,
+              "effective_threshold": 0.1,
+              "threshold_unit": "mA/cm²/V",
+              "derivative_at_onset": 0.09999999999999958,
+              "derivative_peak": 3.864335664335674,
+              "derivative_background_median": 0.0,
+              "derivative_background_sigma": 0.0,
+              "tangent": null
+            },
+            "C": {
+              "method": "C",
+              "status": "AVAILABLE",
+              "potential_v": 0.8700000000000002,
+              "reason": null,
+              "candidates": [],
+              "absolute_threshold": null,
+              "effective_threshold": null,
+              "threshold_unit": null,
+              "derivative_at_onset": null,
+              "derivative_peak": null,
+              "derivative_background_median": null,
+              "derivative_background_sigma": null,
+              "tangent": {
+                "background_fit": {
+                  "slope": 0.02700000000000001,
+                  "intercept": -0.01600000000000002,
+                  "r_squared": 1.0,
+                  "rmse": 4.402764598500273e-18,
+                  "residual_sigma": 4.11906023612546e-18,
+                  "n_points": 81
+                },
+                "background_span": {
+                  "start_v": 1.8760000000000001,
+                  "end_v": 1.7160000000000002
+                },
+                "growth_fit": {
+                  "slope": 3.6270000000000073,
+                  "intercept": -3.1480000000000072,
+                  "r_squared": 1.0,
+                  "rmse": 2.3952130740923264e-16,
+                  "residual_sigma": 1.0801984307029499e-16,
+                  "n_points": 51
+                },
+                "growth_span": {
+                  "start_v": 0.8580000000000001,
+                  "end_v": 0.758
+                },
+                "corrected_growth_r_squared": 1.0,
+                "intersection_v": 0.8700000000000002
+              }
+            }
+          },
+          "sustained_method_results": {
+            "A": {
+              "method": "A",
+              "status": "AVAILABLE",
+              "potential_v": 0.8422222222222224,
+              "reason": null,
+              "candidates": [
+                {
+                  "potential_v": 0.8422222222222224,
+                  "extent": {
+                    "start_v": 0.8422222222222224,
+                    "end_v": 0.30000000000000004
+                  },
+                  "meets_width": true
+                }
+              ],
+              "absolute_threshold": 0.1,
+              "effective_threshold": 0.1,
+              "threshold_unit": "mA/cm²",
+              "derivative_at_onset": null,
+              "derivative_peak": null,
+              "derivative_background_median": null,
+              "derivative_background_sigma": null,
+              "tangent": null
+            },
+            "B": {
+              "method": "B",
+              "status": "AVAILABLE",
+              "potential_v": 0.8751501374340689,
+              "reason": null,
+              "candidates": [
+                {
+                  "potential_v": 0.8751501374340689,
+                  "extent": {
+                    "start_v": 0.8751501374340689,
+                    "end_v": 0.6522222222222225
+                  },
+                  "meets_width": true
+                }
+              ],
+              "absolute_threshold": null,
+              "effective_threshold": 0.1,
+              "threshold_unit": "mA/cm²/V",
+              "derivative_at_onset": 0.09999999999999958,
+              "derivative_peak": 3.864335664335674,
+              "derivative_background_median": 0.0,
+              "derivative_background_sigma": 0.0,
+              "tangent": null
+            },
+            "C": {
+              "method": "C",
+              "status": "AVAILABLE",
+              "potential_v": 0.8700000000000002,
+              "reason": null,
+              "candidates": [],
+              "absolute_threshold": null,
+              "effective_threshold": null,
+              "threshold_unit": null,
+              "derivative_at_onset": null,
+              "derivative_peak": null,
+              "derivative_background_median": null,
+              "derivative_background_sigma": null,
+              "tangent": {
+                "background_fit": {
+                  "slope": 0.02700000000000001,
+                  "intercept": -0.01600000000000002,
+                  "r_squared": 1.0,
+                  "rmse": 4.402764598500273e-18,
+                  "residual_sigma": 4.11906023612546e-18,
+                  "n_points": 81
+                },
+                "background_span": {
+                  "start_v": 1.8760000000000001,
+                  "end_v": 1.7160000000000002
+                },
+                "growth_fit": {
+                  "slope": 3.6270000000000073,
+                  "intercept": -3.1480000000000072,
+                  "r_squared": 1.0,
+                  "rmse": 2.3952130740923264e-16,
+                  "residual_sigma": 1.0801984307029499e-16,
+                  "n_points": 51
+                },
+                "growth_span": {
+                  "start_v": 0.8580000000000001,
+                  "end_v": 0.758
+                },
+                "corrected_growth_r_squared": 1.0,
+                "intersection_v": 0.8700000000000002
+              }
+            }
+          },
+          "sensitivity": [
+            {
+              "threshold": 0.01,
+              "unit": "mA/cm²",
+              "method_a": {
+                "method": "A",
+                "status": "AVAILABLE",
+                "potential_v": 0.8672604470359573,
+                "reason": null,
+                "candidates": [
+                  {
+                    "potential_v": 0.8672604470359573,
+                    "extent": {
+                      "start_v": 0.8672604470359573,
+                      "end_v": 0.30000000000000004
+                    },
+                    "meets_width": true
+                  }
+                ],
+                "absolute_threshold": 0.01,
+                "effective_threshold": 0.01,
+                "threshold_unit": "mA/cm²",
+                "derivative_at_onset": null,
+                "derivative_peak": null,
+                "derivative_background_median": null,
+                "derivative_background_sigma": null,
+                "tangent": null
+              },
+              "first": {
+                "status": "PASS",
+                "potential_v": 0.8672604470359573,
+                "candidate_v": 0.8672604470359573,
+                "limit": null,
+                "reason": null,
+                "event_index": 0,
+                "confidence_score": {
+                  "score": 100.0,
+                  "components": [
+                    {
+                      "name": "signal_to_noise",
+                      "fraction": 1.0,
+                      "max_points": 25.0,
+                      "points": 25.0,
+                      "reason": null
+                    },
+                    {
+                      "name": "background_fit",
+                      "fraction": 1.0,
+                      "max_points": 25.0,
+                      "points": 25.0,
+                      "reason": null
+                    },
+                    {
+                      "name": "observation",
+                      "fraction": 1.0,
+                      "max_points": 18.75,
+                      "points": 18.75,
+                      "reason": null
+                    },
+                    {
+                      "name": "classification",
+                      "fraction": 1.0,
+                      "max_points": 31.25,
+                      "points": 31.25,
+                      "reason": null
+                    }
+                  ],
+                  "deductions": [],
+                  "basis": "heuristic"
+                }
+              },
+              "sustained": {
+                "status": "PASS",
+                "potential_v": 0.8672604470359573,
+                "candidate_v": 0.8672604470359573,
+                "limit": null,
+                "reason": null,
+                "event_index": 0,
+                "confidence_score": {
+                  "score": 100.0,
+                  "components": [
+                    {
+                      "name": "signal_to_noise",
+                      "fraction": 1.0,
+                      "max_points": 25.0,
+                      "points": 25.0,
+                      "reason": null
+                    },
+                    {
+                      "name": "background_fit",
+                      "fraction": 1.0,
+                      "max_points": 25.0,
+                      "points": 25.0,
+                      "reason": null
+                    },
+                    {
+                      "name": "observation",
+                      "fraction": 1.0,
+                      "max_points": 18.75,
+                      "points": 18.75,
+                      "reason": null
+                    },
+                    {
+                      "name": "classification",
+                      "fraction": 1.0,
+                      "max_points": 31.25,
+                      "points": 31.25,
+                      "reason": null
+                    }
+                  ],
+                  "deductions": [],
+                  "basis": "heuristic"
+                }
+              }
+            },
+            {
+              "threshold": 0.05,
+              "unit": "mA/cm²",
+              "method_a": {
+                "method": "A",
+                "status": "AVAILABLE",
+                "potential_v": 0.8561111111111113,
+                "reason": null,
+                "candidates": [
+                  {
+                    "potential_v": 0.8561111111111113,
+                    "extent": {
+                      "start_v": 0.8561111111111113,
+                      "end_v": 0.30000000000000004
+                    },
+                    "meets_width": true
+                  }
+                ],
+                "absolute_threshold": 0.05,
+                "effective_threshold": 0.05,
+                "threshold_unit": "mA/cm²",
+                "derivative_at_onset": null,
+                "derivative_peak": null,
+                "derivative_background_median": null,
+                "derivative_background_sigma": null,
+                "tangent": null
+              },
+              "first": {
+                "status": "PASS",
+                "potential_v": 0.8561111111111113,
+                "candidate_v": 0.8561111111111113,
+                "limit": null,
+                "reason": null,
+                "event_index": 0,
+                "confidence_score": {
+                  "score": 100.0,
+                  "components": [
+                    {
+                      "name": "signal_to_noise",
+                      "fraction": 1.0,
+                      "max_points": 25.0,
+                      "points": 25.0,
+                      "reason": null
+                    },
+                    {
+                      "name": "background_fit",
+                      "fraction": 1.0,
+                      "max_points": 25.0,
+                      "points": 25.0,
+                      "reason": null
+                    },
+                    {
+                      "name": "observation",
+                      "fraction": 1.0,
+                      "max_points": 18.75,
+                      "points": 18.75,
+                      "reason": null
+                    },
+                    {
+                      "name": "classification",
+                      "fraction": 1.0,
+                      "max_points": 31.25,
+                      "points": 31.25,
+                      "reason": null
+                    }
+                  ],
+                  "deductions": [],
+                  "basis": "heuristic"
+                }
+              },
+              "sustained": {
+                "status": "PASS",
+                "potential_v": 0.8561111111111113,
+                "candidate_v": 0.8561111111111113,
+                "limit": null,
+                "reason": null,
+                "event_index": 0,
+                "confidence_score": {
+                  "score": 100.0,
+                  "components": [
+                    {
+                      "name": "signal_to_noise",
+                      "fraction": 1.0,
+                      "max_points": 25.0,
+                      "points": 25.0,
+                      "reason": null
+                    },
+                    {
+                      "name": "background_fit",
+                      "fraction": 1.0,
+                      "max_points": 25.0,
+                      "points": 25.0,
+                      "reason": null
+                    },
+                    {
+                      "name": "observation",
+                      "fraction": 1.0,
+                      "max_points": 18.75,
+                      "points": 18.75,
+                      "reason": null
+                    },
+                    {
+                      "name": "classification",
+                      "fraction": 1.0,
+                      "max_points": 31.25,
+                      "points": 31.25,
+                      "reason": null
+                    }
+                  ],
+                  "deductions": [],
+                  "basis": "heuristic"
+                }
+              }
+            },
+            {
+              "threshold": 0.1,
+              "unit": "mA/cm²",
+              "method_a": {
+                "method": "A",
+                "status": "AVAILABLE",
+                "potential_v": 0.8422222222222224,
+                "reason": null,
+                "candidates": [
+                  {
+                    "potential_v": 0.8422222222222224,
+                    "extent": {
+                      "start_v": 0.8422222222222224,
+                      "end_v": 0.30000000000000004
+                    },
+                    "meets_width": true
+                  }
+                ],
+                "absolute_threshold": 0.1,
+                "effective_threshold": 0.1,
+                "threshold_unit": "mA/cm²",
+                "derivative_at_onset": null,
+                "derivative_peak": null,
+                "derivative_background_median": null,
+                "derivative_background_sigma": null,
+                "tangent": null
+              },
+              "first": {
+                "status": "PASS",
+                "potential_v": 0.8422222222222224,
+                "candidate_v": 0.8422222222222224,
+                "limit": null,
+                "reason": null,
+                "event_index": 0,
+                "confidence_score": {
+                  "score": 100.0,
+                  "components": [
+                    {
+                      "name": "signal_to_noise",
+                      "fraction": 1.0,
+                      "max_points": 21.05263157894737,
+                      "points": 21.05263157894737,
+                      "reason": null
+                    },
+                    {
+                      "name": "background_fit",
+                      "fraction": 1.0,
+                      "max_points": 21.05263157894737,
+                      "points": 21.05263157894737,
+                      "reason": null
+                    },
+                    {
+                      "name": "method_agreement",
+                      "fraction": 1.0,
+                      "max_points": 15.789473684210526,
+                      "points": 15.789473684210526,
+                      "reason": null
+                    },
+                    {
+                      "name": "observation",
+                      "fraction": 1.0,
+                      "max_points": 15.789473684210526,
+                      "points": 15.789473684210526,
+                      "reason": null
+                    },
+                    {
+                      "name": "classification",
+                      "fraction": 1.0,
+                      "max_points": 26.31578947368421,
+                      "points": 26.31578947368421,
+                      "reason": null
+                    }
+                  ],
+                  "deductions": [],
+                  "basis": "heuristic"
+                }
+              },
+              "sustained": {
+                "status": "PASS",
+                "potential_v": 0.8422222222222224,
+                "candidate_v": 0.8422222222222224,
+                "limit": null,
+                "reason": null,
+                "event_index": 0,
+                "confidence_score": {
+                  "score": 100.0,
+                  "components": [
+                    {
+                      "name": "signal_to_noise",
+                      "fraction": 1.0,
+                      "max_points": 21.05263157894737,
+                      "points": 21.05263157894737,
+                      "reason": null
+                    },
+                    {
+                      "name": "background_fit",
+                      "fraction": 1.0,
+                      "max_points": 21.05263157894737,
+                      "points": 21.05263157894737,
+                      "reason": null
+                    },
+                    {
+                      "name": "method_agreement",
+                      "fraction": 1.0,
+                      "max_points": 15.789473684210526,
+                      "points": 15.789473684210526,
+                      "reason": null
+                    },
+                    {
+                      "name": "observation",
+                      "fraction": 1.0,
+                      "max_points": 15.789473684210526,
+                      "points": 15.789473684210526,
+                      "reason": null
+                    },
+                    {
+                      "name": "classification",
+                      "fraction": 1.0,
+                      "max_points": 26.31578947368421,
+                      "points": 26.31578947368421,
+                      "reason": null
+                    }
+                  ],
+                  "deductions": [],
+                  "basis": "heuristic"
+                }
+              }
+            },
+            {
+              "threshold": 0.5,
+              "unit": "mA/cm²",
+              "method_a": {
+                "method": "A",
+                "status": "AVAILABLE",
+                "potential_v": 0.7311111111111115,
+                "reason": null,
+                "candidates": [
+                  {
+                    "potential_v": 0.7311111111111115,
+                    "extent": {
+                      "start_v": 0.7311111111111115,
+                      "end_v": 0.30000000000000004
+                    },
+                    "meets_width": true
+                  }
+                ],
+                "absolute_threshold": 0.5,
+                "effective_threshold": 0.5,
+                "threshold_unit": "mA/cm²",
+                "derivative_at_onset": null,
+                "derivative_peak": null,
+                "derivative_background_median": null,
+                "derivative_background_sigma": null,
+                "tangent": null
+              },
+              "first": {
+                "status": "PASS",
+                "potential_v": 0.7311111111111115,
+                "candidate_v": 0.7311111111111115,
+                "limit": null,
+                "reason": null,
+                "event_index": 0,
+                "confidence_score": {
+                  "score": 100.0,
+                  "components": [
+                    {
+                      "name": "signal_to_noise",
+                      "fraction": 1.0,
+                      "max_points": 25.0,
+                      "points": 25.0,
+                      "reason": null
+                    },
+                    {
+                      "name": "background_fit",
+                      "fraction": 1.0,
+                      "max_points": 25.0,
+                      "points": 25.0,
+                      "reason": null
+                    },
+                    {
+                      "name": "observation",
+                      "fraction": 1.0,
+                      "max_points": 18.75,
+                      "points": 18.75,
+                      "reason": null
+                    },
+                    {
+                      "name": "classification",
+                      "fraction": 1.0,
+                      "max_points": 31.25,
+                      "points": 31.25,
+                      "reason": null
+                    }
+                  ],
+                  "deductions": [],
+                  "basis": "heuristic"
+                }
+              },
+              "sustained": {
+                "status": "PASS",
+                "potential_v": 0.7311111111111115,
+                "candidate_v": 0.7311111111111115,
+                "limit": null,
+                "reason": null,
+                "event_index": 0,
+                "confidence_score": {
+                  "score": 100.0,
+                  "components": [
+                    {
+                      "name": "signal_to_noise",
+                      "fraction": 1.0,
+                      "max_points": 25.0,
+                      "points": 25.0,
+                      "reason": null
+                    },
+                    {
+                      "name": "background_fit",
+                      "fraction": 1.0,
+                      "max_points": 25.0,
+                      "points": 25.0,
+                      "reason": null
+                    },
+                    {
+                      "name": "observation",
+                      "fraction": 1.0,
+                      "max_points": 18.75,
+                      "points": 18.75,
+                      "reason": null
+                    },
+                    {
+                      "name": "classification",
+                      "fraction": 1.0,
+                      "max_points": 31.25,
+                      "points": 31.25,
+                      "reason": null
+                    }
+                  ],
+                  "deductions": [],
+                  "basis": "heuristic"
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "index": 0,
+              "branch_index": 1,
+              "cycle": 7,
+              "direction": "reduction",
+              "classification": "SUSTAINED_REACTION",
+              "span": {
+                "start_v": 0.8422222222222224,
+                "end_v": 0.30000000000000004
+              },
+              "threshold_intervals": [
+                {
+                  "start_v": 0.8422222222222224,
+                  "end_v": 0.30000000000000004
+                }
+              ],
+              "above_threshold_width_v": 0.5422222222222224,
+              "onset_v": 0.8422222222222224,
+              "wall_onset_candidate_v": 0.8422222222222224,
+              "starts_above_threshold": false,
+              "peaks": [],
+              "max_directional_signal": 2.0520000000000005,
+              "charge": -5.834311111111104,
+              "signal_unit": "mA/cm²",
+              "charge_unit": "mC/cm²",
+              "recovery_fraction": null,
+              "recovery_interval": null,
+              "post_peak_observation_v": null,
+              "post_event_trend": "RISING",
+              "post_event_slope_per_v": -3.5999999999999845,
+              "terminal_above_threshold_fraction": 1.0,
+              "terminal_above_recovery_fraction": 1.0,
+              "overlaps": [],
+              "peak_shapes_overlap": false,
+              "reasons": [
+                "terminal current occupancy and reverse backtracking support sustained departure"
+              ],
+              "overlapping_event_indices": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cycle": 9,
+      "oxidation_branch_index": 2,
+      "reduction_branch_index": 3,
+      "first_window": {
+        "reduction": {
+          "status": "PASS",
+          "potential_v": 0.8422222222222224,
+          "candidate_v": 0.8422222222222224,
+          "limit": null,
+          "reason": null,
+          "event_index": 0,
+          "confidence_score": {
+            "score": 100.0,
+            "components": [
+              {
+                "name": "signal_to_noise",
+                "fraction": 1.0,
+                "max_points": 21.05263157894737,
+                "points": 21.05263157894737,
+                "reason": null
+              },
+              {
+                "name": "background_fit",
+                "fraction": 1.0,
+                "max_points": 21.05263157894737,
+                "points": 21.05263157894737,
+                "reason": null
+              },
+              {
+                "name": "method_agreement",
+                "fraction": 1.0,
+                "max_points": 15.789473684210526,
+                "points": 15.789473684210526,
+                "reason": null
+              },
+              {
+                "name": "observation",
+                "fraction": 1.0,
+                "max_points": 15.789473684210526,
+                "points": 15.789473684210526,
+                "reason": null
+              },
+              {
+                "name": "classification",
+                "fraction": 1.0,
+                "max_points": 26.31578947368421,
+                "points": 26.31578947368421,
+                "reason": null
+              }
+            ],
+            "deductions": [],
+            "basis": "heuristic"
+          }
+        },
+        "oxidation": {
+          "status": "PASS",
+          "potential_v": 0.9555367804605197,
+          "candidate_v": 0.9555367804605197,
+          "limit": null,
+          "reason": null,
+          "event_index": 0,
+          "confidence_score": {
+            "score": 100.0,
+            "components": [
+              {
+                "name": "signal_to_noise",
+                "fraction": 1.0,
+                "max_points": 21.05263157894737,
+                "points": 21.05263157894737,
+                "reason": null
+              },
+              {
+                "name": "background_fit",
+                "fraction": 1.0,
+                "max_points": 21.05263157894737,
+                "points": 21.05263157894737,
+                "reason": null
+              },
+              {
+                "name": "method_agreement",
+                "fraction": 1.0,
+                "max_points": 15.789473684210526,
+                "points": 15.789473684210526,
+                "reason": null
+              },
+              {
+                "name": "observation",
+                "fraction": 1.0,
+                "max_points": 15.789473684210526,
+                "points": 15.789473684210526,
+                "reason": null
+              },
+              {
+                "name": "classification",
+                "fraction": 1.0,
+                "max_points": 26.31578947368421,
+                "points": 26.31578947368421,
+                "reason": null
+              }
+            ],
+            "deductions": [],
+            "basis": "heuristic"
+          }
+        },
+        "width_v": 0.11331455823829728,
+        "reason": null
+      },
+      "sustained_window": {
+        "reduction": {
+          "status": "PASS",
+          "potential_v": 0.8422222222222224,
+          "candidate_v": 0.8422222222222224,
+          "limit": null,
+          "reason": null,
+          "event_index": 0,
+          "confidence_score": {
+            "score": 100.0,
+            "components": [
+              {
+                "name": "signal_to_noise",
+                "fraction": 1.0,
+                "max_points": 21.05263157894737,
+                "points": 21.05263157894737,
+                "reason": null
+              },
+              {
+                "name": "background_fit",
+                "fraction": 1.0,
+                "max_points": 21.05263157894737,
+                "points": 21.05263157894737,
+                "reason": null
+              },
+              {
+                "name": "method_agreement",
+                "fraction": 1.0,
+                "max_points": 15.789473684210526,
+                "points": 15.789473684210526,
+                "reason": null
+              },
+              {
+                "name": "observation",
+                "fraction": 1.0,
+                "max_points": 15.789473684210526,
+                "points": 15.789473684210526,
+                "reason": null
+              },
+              {
+                "name": "classification",
+                "fraction": 1.0,
+                "max_points": 26.31578947368421,
+                "points": 26.31578947368421,
+                "reason": null
+              }
+            ],
+            "deductions": [],
+            "basis": "heuristic"
+          }
+        },
+        "oxidation": {
+          "status": "PASS",
+          "potential_v": 1.3549999999999998,
+          "candidate_v": 1.3549999999999998,
+          "limit": null,
+          "reason": null,
+          "event_index": 1,
+          "confidence_score": {
+            "score": 100.0,
+            "components": [
+              {
+                "name": "signal_to_noise",
+                "fraction": 1.0,
+                "max_points": 21.05263157894737,
+                "points": 21.05263157894737,
+                "reason": null
+              },
+              {
+                "name": "background_fit",
+                "fraction": 1.0,
+                "max_points": 21.05263157894737,
+                "points": 21.05263157894737,
+                "reason": null
+              },
+              {
+                "name": "method_agreement",
+                "fraction": 1.0,
+                "max_points": 15.789473684210526,
+                "points": 15.789473684210526,
+                "reason": null
+              },
+              {
+                "name": "observation",
+                "fraction": 1.0,
+                "max_points": 15.789473684210526,
+                "points": 15.789473684210526,
+                "reason": null
+              },
+              {
+                "name": "classification",
+                "fraction": 1.0,
+                "max_points": 26.31578947368421,
+                "points": 26.31578947368421,
+                "reason": null
+              }
+            ],
+            "deductions": [],
+            "basis": "heuristic"
+          }
+        },
+        "width_v": 0.5127777777777773,
+        "reason": null
+      },
+      "warnings": [],
+      "branches": [
+        {
+          "branch_index": 2,
+          "cycle": 9,
+          "direction": "oxidation",
+          "index_in_cycle": 0,
+          "cycle_inferred": false,
+          "raw_sample_count": 801,
+          "raw_start_index": 1601,
+          "raw_end_index": 2401,
+          "potential_start_v": 0.3,
+          "potential_end_v": 1.9000000000000004,
+          "preprocessing": {
+            "resampled": false,
+            "smoothing_points": 11,
+            "smoothing_width_v": 0.020000000000000018,
+            "max_sampling_gap_v": 0.002000000000000224,
+            "discarded_fraction": 0.0,
+            "measured_scan_rate_v_s": 0.09999999999998446,
+            "background_fit": {
+              "fit": {
+                "slope": 0.02699999999999999,
+                "intercept": 0.018000000000000002,
+                "r_squared": 1.0,
+                "rmse": 3.6602371727938364e-18,
+                "residual_sigma": 3.255062235377193e-18,
+                "n_points": 81
+              },
+              "potential_span": {
+                "start_v": 0.324,
+                "end_v": 0.484
+              },
+              "auto_selected": true,
+              "shifted_after_reversal": false,
+              "noise_sigma": 5.143802050966428e-18,
+              "systematic_error": 0.0,
+              "endpoint_prediction_sigma": 1.8293386089557292e-17,
+              "reliable": true
+            },
+            "grid_points": 801
+          },
+          "status": "PASS",
+          "warnings": [
+            "AUTO_BACKGROUND: the stable interval was selected from early scan coverage.",
+            "SCAN_HISTORY: the branch follows a reactive reversal or contains an opposite-sign transient. Interpret the directions separately."
+          ],
+          "first": {
+            "status": "PASS",
+            "potential_v": 0.9555367804605197,
+            "candidate_v": 0.9555367804605197,
+            "limit": null,
+            "reason": null,
+            "event_index": 0,
+            "confidence_score": {
+              "score": 100.0,
+              "components": [
+                {
+                  "name": "signal_to_noise",
+                  "fraction": 1.0,
+                  "max_points": 21.05263157894737,
+                  "points": 21.05263157894737,
+                  "reason": null
+                },
+                {
+                  "name": "background_fit",
+                  "fraction": 1.0,
+                  "max_points": 21.05263157894737,
+                  "points": 21.05263157894737,
+                  "reason": null
+                },
+                {
+                  "name": "method_agreement",
+                  "fraction": 1.0,
+                  "max_points": 15.789473684210526,
+                  "points": 15.789473684210526,
+                  "reason": null
+                },
+                {
+                  "name": "observation",
+                  "fraction": 1.0,
+                  "max_points": 15.789473684210526,
+                  "points": 15.789473684210526,
+                  "reason": null
+                },
+                {
+                  "name": "classification",
+                  "fraction": 1.0,
+                  "max_points": 26.31578947368421,
+                  "points": 26.31578947368421,
+                  "reason": null
+                }
+              ],
+              "deductions": [],
+              "basis": "heuristic"
+            }
+          },
+          "sustained": {
+            "status": "PASS",
+            "potential_v": 1.3549999999999998,
+            "candidate_v": 1.3549999999999998,
+            "limit": null,
+            "reason": null,
+            "event_index": 1,
+            "confidence_score": {
+              "score": 100.0,
+              "components": [
+                {
+                  "name": "signal_to_noise",
+                  "fraction": 1.0,
+                  "max_points": 21.05263157894737,
+                  "points": 21.05263157894737,
+                  "reason": null
+                },
+                {
+                  "name": "background_fit",
+                  "fraction": 1.0,
+                  "max_points": 21.05263157894737,
+                  "points": 21.05263157894737,
+                  "reason": null
+                },
+                {
+                  "name": "method_agreement",
+                  "fraction": 1.0,
+                  "max_points": 15.789473684210526,
+                  "points": 15.789473684210526,
+                  "reason": null
+                },
+                {
+                  "name": "observation",
+                  "fraction": 1.0,
+                  "max_points": 15.789473684210526,
+                  "points": 15.789473684210526,
+                  "reason": null
+                },
+                {
+                  "name": "classification",
+                  "fraction": 1.0,
+                  "max_points": 26.31578947368421,
+                  "points": 26.31578947368421,
+                  "reason": null
+                }
+              ],
+              "deductions": [],
+              "basis": "heuristic"
+            }
+          },
+          "method_results": {
+            "A": {
+              "method": "A",
+              "status": "AVAILABLE",
+              "potential_v": 0.9555367804605197,
+              "reason": null,
+              "candidates": [
+                {
+                  "potential_v": 0.9555367804605197,
+                  "extent": {
+                    "start_v": 0.9555367804605197,
+                    "end_v": 1.0244632195394803
+                  },
+                  "meets_width": true
+                },
+                {
+                  "potential_v": 1.3549999999999998,
+                  "extent": {
+                    "start_v": 1.3549999999999998,
+                    "end_v": 1.9000000000000004
+                  },
+                  "meets_width": true
+                }
+              ],
+              "absolute_threshold": 0.1,
+              "effective_threshold": 0.1,
+              "threshold_unit": "mA/cm²",
+              "derivative_at_onset": null,
+              "derivative_peak": null,
+              "derivative_background_median": null,
+              "derivative_background_sigma": null,
+              "tangent": null
+            },
+            "B": {
+              "method": "B",
+              "status": "AVAILABLE",
+              "potential_v": 0.9067544205517779,
+              "reason": null,
+              "candidates": [
+                {
+                  "potential_v": 0.9067544205517779,
+                  "extent": {
+                    "start_v": 0.9067544205517779,
+                    "end_v": 0.9897924296605416
+                  },
+                  "meets_width": true
+                },
+                {
+                  "potential_v": 1.3102211562499997,
+                  "extent": {
+                    "start_v": 1.3102211562499997,
+                    "end_v": 1.9000000000000004
+                  },
+                  "meets_width": true
+                }
+              ],
+              "absolute_threshold": null,
+              "effective_threshold": 0.1,
+              "threshold_unit": "mA/cm²/V",
+              "derivative_at_onset": 0.09999999999999946,
+              "derivative_peak": 7.053858240103146,
+              "derivative_background_median": 0.0,
+              "derivative_background_sigma": 1.285950512741607e-15,
+              "tangent": null
+            },
+            "C": {
+              "method": "C",
+              "status": "AVAILABLE",
+              "potential_v": 0.9375303910766892,
+              "reason": null,
+              "candidates": [],
+              "absolute_threshold": null,
+              "effective_threshold": null,
+              "threshold_unit": null,
+              "derivative_at_onset": null,
+              "derivative_peak": null,
+              "derivative_background_median": null,
+              "derivative_background_sigma": null,
+              "tangent": {
+                "background_fit": {
+                  "slope": 0.02699999999999999,
+                  "intercept": 0.018000000000000002,
+                  "r_squared": 1.0,
+                  "rmse": 3.6602371727938364e-18,
+                  "residual_sigma": 3.255062235377193e-18,
+                  "n_points": 81
+                },
+                "background_span": {
+                  "start_v": 0.324,
+                  "end_v": 0.484
+                },
+                "growth_fit": {
+                  "slope": 5.971847291384013,
+                  "intercept": -5.5554750059824505,
+                  "r_squared": 0.9943085390607459,
+                  "rmse": 0.005993994261401113,
+                  "residual_sigma": 0.008497714803702714,
+                  "n_points": 23
+                },
+                "growth_span": {
+                  "start_v": 0.9420000000000002,
+                  "end_v": 0.986
+                },
+                "corrected_growth_r_squared": 0.9942570208711898,
+                "intersection_v": 0.9375303910766892
+              }
+            }
+          },
+          "first_method_results": {
+            "A": {
+              "method": "A",
+              "status": "AVAILABLE",
+              "potential_v": 0.9555367804605197,
+              "reason": null,
+              "candidates": [
+                {
+                  "potential_v": 0.9555367804605197,
+                  "extent": {
+                    "start_v": 0.9555367804605197,
+                    "end_v": 1.0244632195394803
+                  },
+                  "meets_width": true
+                }
+              ],
+              "absolute_threshold": 0.1,
+              "effective_threshold": 0.1,
+              "threshold_unit": "mA/cm²",
+              "derivative_at_onset": null,
+              "derivative_peak": null,
+              "derivative_background_median": null,
+              "derivative_background_sigma": null,
+              "tangent": null
+            },
+            "B": {
+              "method": "B",
+              "status": "AVAILABLE",
+              "potential_v": 0.9067544205517779,
+              "reason": null,
+              "candidates": [
+                {
+                  "potential_v": 0.9067544205517779,
+                  "extent": {
+                    "start_v": 0.9067544205517779,
+                    "end_v": 0.9897924296605416
+                  },
+                  "meets_width": true
+                }
+              ],
+              "absolute_threshold": null,
+              "effective_threshold": 0.1,
+              "threshold_unit": "mA/cm²/V",
+              "derivative_at_onset": 0.09999999999999946,
+              "derivative_peak": 7.053858240103146,
+              "derivative_background_median": 0.0,
+              "derivative_background_sigma": 1.285950512741607e-15,
+              "tangent": null
+            },
+            "C": {
+              "method": "C",
+              "status": "AVAILABLE",
+              "potential_v": 0.9375303910766892,
+              "reason": null,
+              "candidates": [],
+              "absolute_threshold": null,
+              "effective_threshold": null,
+              "threshold_unit": null,
+              "derivative_at_onset": null,
+              "derivative_peak": null,
+              "derivative_background_median": null,
+              "derivative_background_sigma": null,
+              "tangent": {
+                "background_fit": {
+                  "slope": 0.02699999999999999,
+                  "intercept": 0.018000000000000002,
+                  "r_squared": 1.0,
+                  "rmse": 3.6602371727938364e-18,
+                  "residual_sigma": 3.255062235377193e-18,
+                  "n_points": 81
+                },
+                "background_span": {
+                  "start_v": 0.324,
+                  "end_v": 0.484
+                },
+                "growth_fit": {
+                  "slope": 5.971847291384013,
+                  "intercept": -5.5554750059824505,
+                  "r_squared": 0.9943085390607459,
+                  "rmse": 0.005993994261401113,
+                  "residual_sigma": 0.008497714803702714,
+                  "n_points": 23
+                },
+                "growth_span": {
+                  "start_v": 0.9420000000000002,
+                  "end_v": 0.986
+                },
+                "corrected_growth_r_squared": 0.9942570208711898,
+                "intersection_v": 0.9375303910766892
+              }
+            }
+          },
+          "sustained_method_results": {
+            "A": {
+              "method": "A",
+              "status": "AVAILABLE",
+              "potential_v": 1.3549999999999998,
+              "reason": null,
+              "candidates": [
+                {
+                  "potential_v": 1.3549999999999998,
+                  "extent": {
+                    "start_v": 1.3549999999999998,
+                    "end_v": 1.9000000000000004
+                  },
+                  "meets_width": true
+                }
+              ],
+              "absolute_threshold": 0.1,
+              "effective_threshold": 0.1,
+              "threshold_unit": "mA/cm²",
+              "derivative_at_onset": null,
+              "derivative_peak": null,
+              "derivative_background_median": null,
+              "derivative_background_sigma": null,
+              "tangent": null
+            },
+            "B": {
+              "method": "B",
+              "status": "AVAILABLE",
+              "potential_v": 1.3102211562499997,
+              "reason": null,
+              "candidates": [
+                {
+                  "potential_v": 1.3102211562499997,
+                  "extent": {
+                    "start_v": 1.3102211562499997,
+                    "end_v": 1.5449999999999997
+                  },
+                  "meets_width": true
+                }
+              ],
+              "absolute_threshold": null,
+              "effective_threshold": 0.1,
+              "threshold_unit": "mA/cm²/V",
+              "derivative_at_onset": 0.0999999999999849,
+              "derivative_peak": 2.6442307692307736,
+              "derivative_background_median": 0.0,
+              "derivative_background_sigma": 1.285950512741607e-15,
+              "tangent": null
+            },
+            "C": {
+              "method": "C",
+              "status": "AVAILABLE",
+              "potential_v": 1.3149999999999997,
+              "reason": null,
+              "candidates": [],
+              "absolute_threshold": null,
+              "effective_threshold": null,
+              "threshold_unit": null,
+              "derivative_at_onset": null,
+              "derivative_peak": null,
+              "derivative_background_median": null,
+              "derivative_background_sigma": null,
+              "tangent": {
+                "background_fit": {
+                  "slope": 0.02699999999999999,
+                  "intercept": 0.018000000000000002,
+                  "r_squared": 1.0,
+                  "rmse": 3.6602371727938364e-18,
+                  "residual_sigma": 3.255062235377193e-18,
+                  "n_points": 81
+                },
+                "background_span": {
+                  "start_v": 0.324,
+                  "end_v": 0.484
+                },
+                "growth_fit": {
+                  "slope": 2.5270000000000024,
+                  "intercept": -3.2695000000000025,
+                  "r_squared": 1.0,
+                  "rmse": 2.4711485551002357e-16,
+                  "residual_sigma": 4.1150416407731424e-16,
+                  "n_points": 51
+                },
+                "growth_span": {
+                  "start_v": 1.332,
+                  "end_v": 1.4320000000000002
+                },
+                "corrected_growth_r_squared": 1.0,
+                "intersection_v": 1.3149999999999997
+              }
+            }
+          },
+          "sensitivity": [
+            {
+              "threshold": 0.01,
+              "unit": "mA/cm²",
+              "method_a": {
+                "method": "A",
+                "status": "AVAILABLE",
+                "potential_v": 0.9280474755954071,
+                "reason": null,
+                "candidates": [
+                  {
+                    "potential_v": 0.9280474755954071,
+                    "extent": {
+                      "start_v": 0.9280474755954071,
+                      "end_v": 1.0519525244045926
+                    },
+                    "meets_width": true
+                  },
+                  {
+                    "potential_v": 1.3191523178807945,
+                    "extent": {
+                      "start_v": 1.3191523178807945,
+                      "end_v": 1.9000000000000004
+                    },
+                    "meets_width": true
+                  }
+                ],
+                "absolute_threshold": 0.01,
+                "effective_threshold": 0.01,
+                "threshold_unit": "mA/cm²",
+                "derivative_at_onset": null,
+                "derivative_peak": null,
+                "derivative_background_median": null,
+                "derivative_background_sigma": null,
+                "tangent": null
+              },
+              "first": {
+                "status": "PASS",
+                "potential_v": 0.9280474755954071,
+                "candidate_v": 0.9280474755954071,
+                "limit": null,
+                "reason": null,
+                "event_index": 0,
+                "confidence_score": {
+                  "score": 100.0,
+                  "components": [
+                    {
+                      "name": "signal_to_noise",
+                      "fraction": 1.0,
+                      "max_points": 25.0,
+                      "points": 25.0,
+                      "reason": null
+                    },
+                    {
+                      "name": "background_fit",
+                      "fraction": 1.0,
+                      "max_points": 25.0,
+                      "points": 25.0,
+                      "reason": null
+                    },
+                    {
+                      "name": "observation",
+                      "fraction": 1.0,
+                      "max_points": 18.75,
+                      "points": 18.75,
+                      "reason": null
+                    },
+                    {
+                      "name": "classification",
+                      "fraction": 1.0,
+                      "max_points": 31.25,
+                      "points": 31.25,
+                      "reason": null
+                    }
+                  ],
+                  "deductions": [],
+                  "basis": "heuristic"
+                }
+              },
+              "sustained": {
+                "status": "PASS",
+                "potential_v": 1.3191523178807945,
+                "candidate_v": 1.3191523178807945,
+                "limit": null,
+                "reason": null,
+                "event_index": 1,
+                "confidence_score": {
+                  "score": 100.0,
+                  "components": [
+                    {
+                      "name": "signal_to_noise",
+                      "fraction": 1.0,
+                      "max_points": 25.0,
+                      "points": 25.0,
+                      "reason": null
+                    },
+                    {
+                      "name": "background_fit",
+                      "fraction": 1.0,
+                      "max_points": 25.0,
+                      "points": 25.0,
+                      "reason": null
+                    },
+                    {
+                      "name": "observation",
+                      "fraction": 1.0,
+                      "max_points": 18.75,
+                      "points": 18.75,
+                      "reason": null
+                    },
+                    {
+                      "name": "classification",
+                      "fraction": 1.0,
+                      "max_points": 31.25,
+                      "points": 31.25,
+                      "reason": null
+                    }
+                  ],
+                  "deductions": [],
+                  "basis": "heuristic"
+                }
+              }
+            },
+            {
+              "threshold": 0.05,
+              "unit": "mA/cm²",
+              "method_a": {
+                "method": "A",
+                "status": "AVAILABLE",
+                "potential_v": 0.9454174964727615,
+                "reason": null,
+                "candidates": [
+                  {
+                    "potential_v": 0.9454174964727615,
+                    "extent": {
+                      "start_v": 0.9454174964727615,
+                      "end_v": 1.0345825035272385
+                    },
+                    "meets_width": true
+                  },
+                  {
+                    "potential_v": 1.3349999999999997,
+                    "extent": {
+                      "start_v": 1.3349999999999997,
+                      "end_v": 1.9000000000000004
+                    },
+                    "meets_width": true
+                  }
+                ],
+                "absolute_threshold": 0.05,
+                "effective_threshold": 0.05,
+                "threshold_unit": "mA/cm²",
+                "derivative_at_onset": null,
+                "derivative_peak": null,
+                "derivative_background_median": null,
+                "derivative_background_sigma": null,
+                "tangent": null
+              },
+              "first": {
+                "status": "PASS",
+                "potential_v": 0.9454174964727615,
+                "candidate_v": 0.9454174964727615,
+                "limit": null,
+                "reason": null,
+                "event_index": 0,
+                "confidence_score": {
+                  "score": 100.0,
+                  "components": [
+                    {
+                      "name": "signal_to_noise",
+                      "fraction": 1.0,
+                      "max_points": 25.0,
+                      "points": 25.0,
+                      "reason": null
+                    },
+                    {
+                      "name": "background_fit",
+                      "fraction": 1.0,
+                      "max_points": 25.0,
+                      "points": 25.0,
+                      "reason": null
+                    },
+                    {
+                      "name": "observation",
+                      "fraction": 1.0,
+                      "max_points": 18.75,
+                      "points": 18.75,
+                      "reason": null
+                    },
+                    {
+                      "name": "classification",
+                      "fraction": 1.0,
+                      "max_points": 31.25,
+                      "points": 31.25,
+                      "reason": null
+                    }
+                  ],
+                  "deductions": [],
+                  "basis": "heuristic"
+                }
+              },
+              "sustained": {
+                "status": "PASS",
+                "potential_v": 1.3349999999999997,
+                "candidate_v": 1.3349999999999997,
+                "limit": null,
+                "reason": null,
+                "event_index": 1,
+                "confidence_score": {
+                  "score": 100.0,
+                  "components": [
+                    {
+                      "name": "signal_to_noise",
+                      "fraction": 1.0,
+                      "max_points": 25.0,
+                      "points": 25.0,
+                      "reason": null
+                    },
+                    {
+                      "name": "background_fit",
+                      "fraction": 1.0,
+                      "max_points": 25.0,
+                      "points": 25.0,
+                      "reason": null
+                    },
+                    {
+                      "name": "observation",
+                      "fraction": 1.0,
+                      "max_points": 18.75,
+                      "points": 18.75,
+                      "reason": null
+                    },
+                    {
+                      "name": "classification",
+                      "fraction": 1.0,
+                      "max_points": 31.25,
+                      "points": 31.25,
+                      "reason": null
+                    }
+                  ],
+                  "deductions": [],
+                  "basis": "heuristic"
+                }
+              }
+            },
+            {
+              "threshold": 0.1,
+              "unit": "mA/cm²",
+              "method_a": {
+                "method": "A",
+                "status": "AVAILABLE",
+                "potential_v": 0.9555367804605197,
+                "reason": null,
+                "candidates": [
+                  {
+                    "potential_v": 0.9555367804605197,
+                    "extent": {
+                      "start_v": 0.9555367804605197,
+                      "end_v": 1.0244632195394803
+                    },
+                    "meets_width": true
+                  },
+                  {
+                    "potential_v": 1.3549999999999998,
+                    "extent": {
+                      "start_v": 1.3549999999999998,
+                      "end_v": 1.9000000000000004
+                    },
+                    "meets_width": true
+                  }
+                ],
+                "absolute_threshold": 0.1,
+                "effective_threshold": 0.1,
+                "threshold_unit": "mA/cm²",
+                "derivative_at_onset": null,
+                "derivative_peak": null,
+                "derivative_background_median": null,
+                "derivative_background_sigma": null,
+                "tangent": null
+              },
+              "first": {
+                "status": "PASS",
+                "potential_v": 0.9555367804605197,
+                "candidate_v": 0.9555367804605197,
+                "limit": null,
+                "reason": null,
+                "event_index": 0,
+                "confidence_score": {
+                  "score": 100.0,
+                  "components": [
+                    {
+                      "name": "signal_to_noise",
+                      "fraction": 1.0,
+                      "max_points": 21.05263157894737,
+                      "points": 21.05263157894737,
+                      "reason": null
+                    },
+                    {
+                      "name": "background_fit",
+                      "fraction": 1.0,
+                      "max_points": 21.05263157894737,
+                      "points": 21.05263157894737,
+                      "reason": null
+                    },
+                    {
+                      "name": "method_agreement",
+                      "fraction": 1.0,
+                      "max_points": 15.789473684210526,
+                      "points": 15.789473684210526,
+                      "reason": null
+                    },
+                    {
+                      "name": "observation",
+                      "fraction": 1.0,
+                      "max_points": 15.789473684210526,
+                      "points": 15.789473684210526,
+                      "reason": null
+                    },
+                    {
+                      "name": "classification",
+                      "fraction": 1.0,
+                      "max_points": 26.31578947368421,
+                      "points": 26.31578947368421,
+                      "reason": null
+                    }
+                  ],
+                  "deductions": [],
+                  "basis": "heuristic"
+                }
+              },
+              "sustained": {
+                "status": "PASS",
+                "potential_v": 1.3549999999999998,
+                "candidate_v": 1.3549999999999998,
+                "limit": null,
+                "reason": null,
+                "event_index": 1,
+                "confidence_score": {
+                  "score": 100.0,
+                  "components": [
+                    {
+                      "name": "signal_to_noise",
+                      "fraction": 1.0,
+                      "max_points": 21.05263157894737,
+                      "points": 21.05263157894737,
+                      "reason": null
+                    },
+                    {
+                      "name": "background_fit",
+                      "fraction": 1.0,
+                      "max_points": 21.05263157894737,
+                      "points": 21.05263157894737,
+                      "reason": null
+                    },
+                    {
+                      "name": "method_agreement",
+                      "fraction": 1.0,
+                      "max_points": 15.789473684210526,
+                      "points": 15.789473684210526,
+                      "reason": null
+                    },
+                    {
+                      "name": "observation",
+                      "fraction": 1.0,
+                      "max_points": 15.789473684210526,
+                      "points": 15.789473684210526,
+                      "reason": null
+                    },
+                    {
+                      "name": "classification",
+                      "fraction": 1.0,
+                      "max_points": 26.31578947368421,
+                      "points": 26.31578947368421,
+                      "reason": null
+                    }
+                  ],
+                  "deductions": [],
+                  "basis": "heuristic"
+                }
+              }
+            },
+            {
+              "threshold": 0.5,
+              "unit": "mA/cm²",
+              "method_a": {
+                "method": "A",
+                "status": "AVAILABLE",
+                "potential_v": 1.5149999999999995,
+                "reason": null,
+                "candidates": [
+                  {
+                    "potential_v": 1.5149999999999995,
+                    "extent": {
+                      "start_v": 1.5149999999999995,
+                      "end_v": 1.9000000000000004
+                    },
+                    "meets_width": true
+                  }
+                ],
+                "absolute_threshold": 0.5,
+                "effective_threshold": 0.5,
+                "threshold_unit": "mA/cm²",
+                "derivative_at_onset": null,
+                "derivative_peak": null,
+                "derivative_background_median": null,
+                "derivative_background_sigma": null,
+                "tangent": null
+              },
+              "first": {
+                "status": "PASS",
+                "potential_v": 1.5149999999999995,
+                "candidate_v": 1.5149999999999995,
+                "limit": null,
+                "reason": null,
+                "event_index": 0,
+                "confidence_score": {
+                  "score": 100.0,
+                  "components": [
+                    {
+                      "name": "signal_to_noise",
+                      "fraction": 1.0,
+                      "max_points": 25.0,
+                      "points": 25.0,
+                      "reason": null
+                    },
+                    {
+                      "name": "background_fit",
+                      "fraction": 1.0,
+                      "max_points": 25.0,
+                      "points": 25.0,
+                      "reason": null
+                    },
+                    {
+                      "name": "observation",
+                      "fraction": 1.0,
+                      "max_points": 18.75,
+                      "points": 18.75,
+                      "reason": null
+                    },
+                    {
+                      "name": "classification",
+                      "fraction": 1.0,
+                      "max_points": 31.25,
+                      "points": 31.25,
+                      "reason": null
+                    }
+                  ],
+                  "deductions": [],
+                  "basis": "heuristic"
+                }
+              },
+              "sustained": {
+                "status": "PASS",
+                "potential_v": 1.5149999999999995,
+                "candidate_v": 1.5149999999999995,
+                "limit": null,
+                "reason": null,
+                "event_index": 0,
+                "confidence_score": {
+                  "score": 100.0,
+                  "components": [
+                    {
+                      "name": "signal_to_noise",
+                      "fraction": 1.0,
+                      "max_points": 25.0,
+                      "points": 25.0,
+                      "reason": null
+                    },
+                    {
+                      "name": "background_fit",
+                      "fraction": 1.0,
+                      "max_points": 25.0,
+                      "points": 25.0,
+                      "reason": null
+                    },
+                    {
+                      "name": "observation",
+                      "fraction": 1.0,
+                      "max_points": 18.75,
+                      "points": 18.75,
+                      "reason": null
+                    },
+                    {
+                      "name": "classification",
+                      "fraction": 1.0,
+                      "max_points": 31.25,
+                      "points": 31.25,
+                      "reason": null
+                    }
+                  ],
+                  "deductions": [],
+                  "basis": "heuristic"
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "index": 0,
+              "branch_index": 2,
+              "cycle": 9,
+              "direction": "oxidation",
+              "classification": "LOCAL_PEAK",
+              "span": {
+                "start_v": 0.9555367804605197,
+                "end_v": 1.0244632195394803
+              },
+              "threshold_intervals": [
+                {
+                  "start_v": 0.9555367804605197,
+                  "end_v": 1.0244632195394803
+                }
+              ],
+              "above_threshold_width_v": 0.06892643907896068,
+              "onset_v": 0.9555367804605197,
+              "wall_onset_candidate_v": null,
+              "starts_above_threshold": false,
+              "peaks": [
+                {
+                  "potential_v": 0.9899999999999998,
+                  "signal_at_peak": 0.2797661883129382,
+                  "raw_index": 1946,
+                  "grid_index": 345,
+                  "discrete_potential_v": 0.99,
+                  "discrete_signal": 0.2798828241113776,
+                  "prominence": 0.2798828241113776,
+                  "fwhm_v": 0.056559078768880666,
+                  "width_v": 0.10307778831886127,
+                  "shape_left_v": 0.9384611058405694,
+                  "shape_right_v": 1.0415388941594306,
+                  "fit_r_squared": 0.999856205991168,
+                  "charge": 0.16307963994646016,
+                  "refinement_reason": null,
+                  "envelope_excess": null,
+                  "source_row": 1948
+                }
+              ],
+              "max_directional_signal": 0.2798828241113776,
+              "charge": 0.14296814855544226,
+              "signal_unit": "mA/cm²",
+              "charge_unit": "mC/cm²",
+              "recovery_fraction": 0.9999999999999996,
+              "recovery_interval": {
+                "start_v": 1.0427945269522672,
+                "end_v": 1.3250402684563758
+              },
+              "post_peak_observation_v": 0.36499999999999977,
+              "post_event_trend": "FALLING",
+              "post_event_slope_per_v": -0.5750464816485811,
+              "terminal_above_threshold_fraction": null,
+              "terminal_above_recovery_fraction": null,
+              "overlaps": [],
+              "peak_shapes_overlap": false,
+              "reasons": [
+                "a resolved peak is followed by sustained return near background"
+              ],
+              "overlapping_event_indices": []
+            },
+            {
+              "index": 1,
+              "branch_index": 2,
+              "cycle": 9,
+              "direction": "oxidation",
+              "classification": "SUSTAINED_REACTION",
+              "span": {
+                "start_v": 1.3549999999999998,
+                "end_v": 1.9000000000000004
+              },
+              "threshold_intervals": [
+                {
+                  "start_v": 1.3549999999999998,
+                  "end_v": 1.9000000000000004
+                }
+              ],
+              "above_threshold_width_v": 0.5450000000000006,
+              "onset_v": 1.3549999999999998,
+              "wall_onset_candidate_v": 1.3549999999999998,
+              "starts_above_threshold": false,
+              "peaks": [],
+              "max_directional_signal": 1.4624999999999992,
+              "charge": 4.257812500000001,
+              "signal_unit": "mA/cm²",
+              "charge_unit": "mC/cm²",
+              "recovery_fraction": null,
+              "recovery_interval": null,
+              "post_peak_observation_v": null,
+              "post_event_trend": "RISING",
+              "post_event_slope_per_v": 2.499999999999977,
+              "terminal_above_threshold_fraction": 1.0,
+              "terminal_above_recovery_fraction": 1.0,
+              "overlaps": [],
+              "peak_shapes_overlap": false,
+              "reasons": [
+                "terminal current occupancy and reverse backtracking support sustained departure"
+              ],
+              "overlapping_event_indices": []
+            }
+          ]
+        },
+        {
+          "branch_index": 3,
+          "cycle": 9,
+          "direction": "reduction",
+          "index_in_cycle": 1,
+          "cycle_inferred": false,
+          "raw_sample_count": 801,
+          "raw_start_index": 2401,
+          "raw_end_index": 3201,
+          "potential_start_v": 1.9000000000000004,
+          "potential_end_v": 0.30000000000000004,
+          "preprocessing": {
+            "resampled": false,
+            "smoothing_points": 11,
+            "smoothing_width_v": 0.020000000000000018,
+            "max_sampling_gap_v": 0.002000000000000224,
+            "discarded_fraction": 0.0,
+            "measured_scan_rate_v_s": 0.09999999999999556,
+            "background_fit": {
+              "fit": {
+                "slope": 0.02700000000000001,
+                "intercept": -0.01600000000000002,
+                "r_squared": 1.0,
+                "rmse": 4.402764598500273e-18,
+                "residual_sigma": 4.11906023612546e-18,
+                "n_points": 81
+              },
+              "potential_span": {
+                "start_v": 1.8760000000000001,
+                "end_v": 1.7160000000000002
+              },
+              "auto_selected": true,
+              "shifted_after_reversal": false,
+              "noise_sigma": 0.0,
+              "systematic_error": 0.0,
+              "endpoint_prediction_sigma": 0.0,
+              "reliable": true
+            },
+            "grid_points": 801
+          },
+          "status": "PASS",
+          "warnings": [
+            "AUTO_BACKGROUND: the stable interval was selected from early scan coverage.",
+            "SCAN_HISTORY: the branch follows a reactive reversal or contains an opposite-sign transient. Interpret the directions separately."
+          ],
+          "first": {
+            "status": "PASS",
+            "potential_v": 0.8422222222222224,
+            "candidate_v": 0.8422222222222224,
+            "limit": null,
+            "reason": null,
+            "event_index": 0,
+            "confidence_score": {
+              "score": 100.0,
+              "components": [
+                {
+                  "name": "signal_to_noise",
+                  "fraction": 1.0,
+                  "max_points": 21.05263157894737,
+                  "points": 21.05263157894737,
+                  "reason": null
+                },
+                {
+                  "name": "background_fit",
+                  "fraction": 1.0,
+                  "max_points": 21.05263157894737,
+                  "points": 21.05263157894737,
+                  "reason": null
+                },
+                {
+                  "name": "method_agreement",
+                  "fraction": 1.0,
+                  "max_points": 15.789473684210526,
+                  "points": 15.789473684210526,
+                  "reason": null
+                },
+                {
+                  "name": "observation",
+                  "fraction": 1.0,
+                  "max_points": 15.789473684210526,
+                  "points": 15.789473684210526,
+                  "reason": null
+                },
+                {
+                  "name": "classification",
+                  "fraction": 1.0,
+                  "max_points": 26.31578947368421,
+                  "points": 26.31578947368421,
+                  "reason": null
+                }
+              ],
+              "deductions": [],
+              "basis": "heuristic"
+            }
+          },
+          "sustained": {
+            "status": "PASS",
+            "potential_v": 0.8422222222222224,
+            "candidate_v": 0.8422222222222224,
+            "limit": null,
+            "reason": null,
+            "event_index": 0,
+            "confidence_score": {
+              "score": 100.0,
+              "components": [
+                {
+                  "name": "signal_to_noise",
+                  "fraction": 1.0,
+                  "max_points": 21.05263157894737,
+                  "points": 21.05263157894737,
+                  "reason": null
+                },
+                {
+                  "name": "background_fit",
+                  "fraction": 1.0,
+                  "max_points": 21.05263157894737,
+                  "points": 21.05263157894737,
+                  "reason": null
+                },
+                {
+                  "name": "method_agreement",
+                  "fraction": 1.0,
+                  "max_points": 15.789473684210526,
+                  "points": 15.789473684210526,
+                  "reason": null
+                },
+                {
+                  "name": "observation",
+                  "fraction": 1.0,
+                  "max_points": 15.789473684210526,
+                  "points": 15.789473684210526,
+                  "reason": null
+                },
+                {
+                  "name": "classification",
+                  "fraction": 1.0,
+                  "max_points": 26.31578947368421,
+                  "points": 26.31578947368421,
+                  "reason": null
+                }
+              ],
+              "deductions": [],
+              "basis": "heuristic"
+            }
+          },
+          "method_results": {
+            "A": {
+              "method": "A",
+              "status": "AVAILABLE",
+              "potential_v": 0.8422222222222224,
+              "reason": null,
+              "candidates": [
+                {
+                  "potential_v": 0.8422222222222224,
+                  "extent": {
+                    "start_v": 0.8422222222222224,
+                    "end_v": 0.30000000000000004
+                  },
+                  "meets_width": true
+                }
+              ],
+              "absolute_threshold": 0.1,
+              "effective_threshold": 0.1,
+              "threshold_unit": "mA/cm²",
+              "derivative_at_onset": null,
+              "derivative_peak": null,
+              "derivative_background_median": null,
+              "derivative_background_sigma": null,
+              "tangent": null
+            },
+            "B": {
+              "method": "B",
+              "status": "AVAILABLE",
+              "potential_v": 0.8751501374340689,
+              "reason": null,
+              "candidates": [
+                {
+                  "potential_v": 0.8751501374340689,
+                  "extent": {
+                    "start_v": 0.8751501374340689,
+                    "end_v": 0.30000000000000004
+                  },
+                  "meets_width": true
+                }
+              ],
+              "absolute_threshold": null,
+              "effective_threshold": 0.1,
+              "threshold_unit": "mA/cm²/V",
+              "derivative_at_onset": 0.09999999999999958,
+              "derivative_peak": 3.864335664335674,
+              "derivative_background_median": 0.0,
+              "derivative_background_sigma": 0.0,
+              "tangent": null
+            },
+            "C": {
+              "method": "C",
+              "status": "AVAILABLE",
+              "potential_v": 0.8700000000000002,
+              "reason": null,
+              "candidates": [],
+              "absolute_threshold": null,
+              "effective_threshold": null,
+              "threshold_unit": null,
+              "derivative_at_onset": null,
+              "derivative_peak": null,
+              "derivative_background_median": null,
+              "derivative_background_sigma": null,
+              "tangent": {
+                "background_fit": {
+                  "slope": 0.02700000000000001,
+                  "intercept": -0.01600000000000002,
+                  "r_squared": 1.0,
+                  "rmse": 4.402764598500273e-18,
+                  "residual_sigma": 4.11906023612546e-18,
+                  "n_points": 81
+                },
+                "background_span": {
+                  "start_v": 1.8760000000000001,
+                  "end_v": 1.7160000000000002
+                },
+                "growth_fit": {
+                  "slope": 3.6270000000000073,
+                  "intercept": -3.1480000000000072,
+                  "r_squared": 1.0,
+                  "rmse": 2.3952130740923264e-16,
+                  "residual_sigma": 1.0801984307029499e-16,
+                  "n_points": 51
+                },
+                "growth_span": {
+                  "start_v": 0.8580000000000001,
+                  "end_v": 0.758
+                },
+                "corrected_growth_r_squared": 1.0,
+                "intersection_v": 0.8700000000000002
+              }
+            }
+          },
+          "first_method_results": {
+            "A": {
+              "method": "A",
+              "status": "AVAILABLE",
+              "potential_v": 0.8422222222222224,
+              "reason": null,
+              "candidates": [
+                {
+                  "potential_v": 0.8422222222222224,
+                  "extent": {
+                    "start_v": 0.8422222222222224,
+                    "end_v": 0.30000000000000004
+                  },
+                  "meets_width": true
+                }
+              ],
+              "absolute_threshold": 0.1,
+              "effective_threshold": 0.1,
+              "threshold_unit": "mA/cm²",
+              "derivative_at_onset": null,
+              "derivative_peak": null,
+              "derivative_background_median": null,
+              "derivative_background_sigma": null,
+              "tangent": null
+            },
+            "B": {
+              "method": "B",
+              "status": "AVAILABLE",
+              "potential_v": 0.8751501374340689,
+              "reason": null,
+              "candidates": [
+                {
+                  "potential_v": 0.8751501374340689,
+                  "extent": {
+                    "start_v": 0.8751501374340689,
+                    "end_v": 0.6522222222222225
+                  },
+                  "meets_width": true
+                }
+              ],
+              "absolute_threshold": null,
+              "effective_threshold": 0.1,
+              "threshold_unit": "mA/cm²/V",
+              "derivative_at_onset": 0.09999999999999958,
+              "derivative_peak": 3.864335664335674,
+              "derivative_background_median": 0.0,
+              "derivative_background_sigma": 0.0,
+              "tangent": null
+            },
+            "C": {
+              "method": "C",
+              "status": "AVAILABLE",
+              "potential_v": 0.8700000000000002,
+              "reason": null,
+              "candidates": [],
+              "absolute_threshold": null,
+              "effective_threshold": null,
+              "threshold_unit": null,
+              "derivative_at_onset": null,
+              "derivative_peak": null,
+              "derivative_background_median": null,
+              "derivative_background_sigma": null,
+              "tangent": {
+                "background_fit": {
+                  "slope": 0.02700000000000001,
+                  "intercept": -0.01600000000000002,
+                  "r_squared": 1.0,
+                  "rmse": 4.402764598500273e-18,
+                  "residual_sigma": 4.11906023612546e-18,
+                  "n_points": 81
+                },
+                "background_span": {
+                  "start_v": 1.8760000000000001,
+                  "end_v": 1.7160000000000002
+                },
+                "growth_fit": {
+                  "slope": 3.6270000000000073,
+                  "intercept": -3.1480000000000072,
+                  "r_squared": 1.0,
+                  "rmse": 2.3952130740923264e-16,
+                  "residual_sigma": 1.0801984307029499e-16,
+                  "n_points": 51
+                },
+                "growth_span": {
+                  "start_v": 0.8580000000000001,
+                  "end_v": 0.758
+                },
+                "corrected_growth_r_squared": 1.0,
+                "intersection_v": 0.8700000000000002
+              }
+            }
+          },
+          "sustained_method_results": {
+            "A": {
+              "method": "A",
+              "status": "AVAILABLE",
+              "potential_v": 0.8422222222222224,
+              "reason": null,
+              "candidates": [
+                {
+                  "potential_v": 0.8422222222222224,
+                  "extent": {
+                    "start_v": 0.8422222222222224,
+                    "end_v": 0.30000000000000004
+                  },
+                  "meets_width": true
+                }
+              ],
+              "absolute_threshold": 0.1,
+              "effective_threshold": 0.1,
+              "threshold_unit": "mA/cm²",
+              "derivative_at_onset": null,
+              "derivative_peak": null,
+              "derivative_background_median": null,
+              "derivative_background_sigma": null,
+              "tangent": null
+            },
+            "B": {
+              "method": "B",
+              "status": "AVAILABLE",
+              "potential_v": 0.8751501374340689,
+              "reason": null,
+              "candidates": [
+                {
+                  "potential_v": 0.8751501374340689,
+                  "extent": {
+                    "start_v": 0.8751501374340689,
+                    "end_v": 0.6522222222222225
+                  },
+                  "meets_width": true
+                }
+              ],
+              "absolute_threshold": null,
+              "effective_threshold": 0.1,
+              "threshold_unit": "mA/cm²/V",
+              "derivative_at_onset": 0.09999999999999958,
+              "derivative_peak": 3.864335664335674,
+              "derivative_background_median": 0.0,
+              "derivative_background_sigma": 0.0,
+              "tangent": null
+            },
+            "C": {
+              "method": "C",
+              "status": "AVAILABLE",
+              "potential_v": 0.8700000000000002,
+              "reason": null,
+              "candidates": [],
+              "absolute_threshold": null,
+              "effective_threshold": null,
+              "threshold_unit": null,
+              "derivative_at_onset": null,
+              "derivative_peak": null,
+              "derivative_background_median": null,
+              "derivative_background_sigma": null,
+              "tangent": {
+                "background_fit": {
+                  "slope": 0.02700000000000001,
+                  "intercept": -0.01600000000000002,
+                  "r_squared": 1.0,
+                  "rmse": 4.402764598500273e-18,
+                  "residual_sigma": 4.11906023612546e-18,
+                  "n_points": 81
+                },
+                "background_span": {
+                  "start_v": 1.8760000000000001,
+                  "end_v": 1.7160000000000002
+                },
+                "growth_fit": {
+                  "slope": 3.6270000000000073,
+                  "intercept": -3.1480000000000072,
+                  "r_squared": 1.0,
+                  "rmse": 2.3952130740923264e-16,
+                  "residual_sigma": 1.0801984307029499e-16,
+                  "n_points": 51
+                },
+                "growth_span": {
+                  "start_v": 0.8580000000000001,
+                  "end_v": 0.758
+                },
+                "corrected_growth_r_squared": 1.0,
+                "intersection_v": 0.8700000000000002
+              }
+            }
+          },
+          "sensitivity": [
+            {
+              "threshold": 0.01,
+              "unit": "mA/cm²",
+              "method_a": {
+                "method": "A",
+                "status": "AVAILABLE",
+                "potential_v": 0.8672604470359573,
+                "reason": null,
+                "candidates": [
+                  {
+                    "potential_v": 0.8672604470359573,
+                    "extent": {
+                      "start_v": 0.8672604470359573,
+                      "end_v": 0.30000000000000004
+                    },
+                    "meets_width": true
+                  }
+                ],
+                "absolute_threshold": 0.01,
+                "effective_threshold": 0.01,
+                "threshold_unit": "mA/cm²",
+                "derivative_at_onset": null,
+                "derivative_peak": null,
+                "derivative_background_median": null,
+                "derivative_background_sigma": null,
+                "tangent": null
+              },
+              "first": {
+                "status": "PASS",
+                "potential_v": 0.8672604470359573,
+                "candidate_v": 0.8672604470359573,
+                "limit": null,
+                "reason": null,
+                "event_index": 0,
+                "confidence_score": {
+                  "score": 100.0,
+                  "components": [
+                    {
+                      "name": "signal_to_noise",
+                      "fraction": 1.0,
+                      "max_points": 25.0,
+                      "points": 25.0,
+                      "reason": null
+                    },
+                    {
+                      "name": "background_fit",
+                      "fraction": 1.0,
+                      "max_points": 25.0,
+                      "points": 25.0,
+                      "reason": null
+                    },
+                    {
+                      "name": "observation",
+                      "fraction": 1.0,
+                      "max_points": 18.75,
+                      "points": 18.75,
+                      "reason": null
+                    },
+                    {
+                      "name": "classification",
+                      "fraction": 1.0,
+                      "max_points": 31.25,
+                      "points": 31.25,
+                      "reason": null
+                    }
+                  ],
+                  "deductions": [],
+                  "basis": "heuristic"
+                }
+              },
+              "sustained": {
+                "status": "PASS",
+                "potential_v": 0.8672604470359573,
+                "candidate_v": 0.8672604470359573,
+                "limit": null,
+                "reason": null,
+                "event_index": 0,
+                "confidence_score": {
+                  "score": 100.0,
+                  "components": [
+                    {
+                      "name": "signal_to_noise",
+                      "fraction": 1.0,
+                      "max_points": 25.0,
+                      "points": 25.0,
+                      "reason": null
+                    },
+                    {
+                      "name": "background_fit",
+                      "fraction": 1.0,
+                      "max_points": 25.0,
+                      "points": 25.0,
+                      "reason": null
+                    },
+                    {
+                      "name": "observation",
+                      "fraction": 1.0,
+                      "max_points": 18.75,
+                      "points": 18.75,
+                      "reason": null
+                    },
+                    {
+                      "name": "classification",
+                      "fraction": 1.0,
+                      "max_points": 31.25,
+                      "points": 31.25,
+                      "reason": null
+                    }
+                  ],
+                  "deductions": [],
+                  "basis": "heuristic"
+                }
+              }
+            },
+            {
+              "threshold": 0.05,
+              "unit": "mA/cm²",
+              "method_a": {
+                "method": "A",
+                "status": "AVAILABLE",
+                "potential_v": 0.8561111111111113,
+                "reason": null,
+                "candidates": [
+                  {
+                    "potential_v": 0.8561111111111113,
+                    "extent": {
+                      "start_v": 0.8561111111111113,
+                      "end_v": 0.30000000000000004
+                    },
+                    "meets_width": true
+                  }
+                ],
+                "absolute_threshold": 0.05,
+                "effective_threshold": 0.05,
+                "threshold_unit": "mA/cm²",
+                "derivative_at_onset": null,
+                "derivative_peak": null,
+                "derivative_background_median": null,
+                "derivative_background_sigma": null,
+                "tangent": null
+              },
+              "first": {
+                "status": "PASS",
+                "potential_v": 0.8561111111111113,
+                "candidate_v": 0.8561111111111113,
+                "limit": null,
+                "reason": null,
+                "event_index": 0,
+                "confidence_score": {
+                  "score": 100.0,
+                  "components": [
+                    {
+                      "name": "signal_to_noise",
+                      "fraction": 1.0,
+                      "max_points": 25.0,
+                      "points": 25.0,
+                      "reason": null
+                    },
+                    {
+                      "name": "background_fit",
+                      "fraction": 1.0,
+                      "max_points": 25.0,
+                      "points": 25.0,
+                      "reason": null
+                    },
+                    {
+                      "name": "observation",
+                      "fraction": 1.0,
+                      "max_points": 18.75,
+                      "points": 18.75,
+                      "reason": null
+                    },
+                    {
+                      "name": "classification",
+                      "fraction": 1.0,
+                      "max_points": 31.25,
+                      "points": 31.25,
+                      "reason": null
+                    }
+                  ],
+                  "deductions": [],
+                  "basis": "heuristic"
+                }
+              },
+              "sustained": {
+                "status": "PASS",
+                "potential_v": 0.8561111111111113,
+                "candidate_v": 0.8561111111111113,
+                "limit": null,
+                "reason": null,
+                "event_index": 0,
+                "confidence_score": {
+                  "score": 100.0,
+                  "components": [
+                    {
+                      "name": "signal_to_noise",
+                      "fraction": 1.0,
+                      "max_points": 25.0,
+                      "points": 25.0,
+                      "reason": null
+                    },
+                    {
+                      "name": "background_fit",
+                      "fraction": 1.0,
+                      "max_points": 25.0,
+                      "points": 25.0,
+                      "reason": null
+                    },
+                    {
+                      "name": "observation",
+                      "fraction": 1.0,
+                      "max_points": 18.75,
+                      "points": 18.75,
+                      "reason": null
+                    },
+                    {
+                      "name": "classification",
+                      "fraction": 1.0,
+                      "max_points": 31.25,
+                      "points": 31.25,
+                      "reason": null
+                    }
+                  ],
+                  "deductions": [],
+                  "basis": "heuristic"
+                }
+              }
+            },
+            {
+              "threshold": 0.1,
+              "unit": "mA/cm²",
+              "method_a": {
+                "method": "A",
+                "status": "AVAILABLE",
+                "potential_v": 0.8422222222222224,
+                "reason": null,
+                "candidates": [
+                  {
+                    "potential_v": 0.8422222222222224,
+                    "extent": {
+                      "start_v": 0.8422222222222224,
+                      "end_v": 0.30000000000000004
+                    },
+                    "meets_width": true
+                  }
+                ],
+                "absolute_threshold": 0.1,
+                "effective_threshold": 0.1,
+                "threshold_unit": "mA/cm²",
+                "derivative_at_onset": null,
+                "derivative_peak": null,
+                "derivative_background_median": null,
+                "derivative_background_sigma": null,
+                "tangent": null
+              },
+              "first": {
+                "status": "PASS",
+                "potential_v": 0.8422222222222224,
+                "candidate_v": 0.8422222222222224,
+                "limit": null,
+                "reason": null,
+                "event_index": 0,
+                "confidence_score": {
+                  "score": 100.0,
+                  "components": [
+                    {
+                      "name": "signal_to_noise",
+                      "fraction": 1.0,
+                      "max_points": 21.05263157894737,
+                      "points": 21.05263157894737,
+                      "reason": null
+                    },
+                    {
+                      "name": "background_fit",
+                      "fraction": 1.0,
+                      "max_points": 21.05263157894737,
+                      "points": 21.05263157894737,
+                      "reason": null
+                    },
+                    {
+                      "name": "method_agreement",
+                      "fraction": 1.0,
+                      "max_points": 15.789473684210526,
+                      "points": 15.789473684210526,
+                      "reason": null
+                    },
+                    {
+                      "name": "observation",
+                      "fraction": 1.0,
+                      "max_points": 15.789473684210526,
+                      "points": 15.789473684210526,
+                      "reason": null
+                    },
+                    {
+                      "name": "classification",
+                      "fraction": 1.0,
+                      "max_points": 26.31578947368421,
+                      "points": 26.31578947368421,
+                      "reason": null
+                    }
+                  ],
+                  "deductions": [],
+                  "basis": "heuristic"
+                }
+              },
+              "sustained": {
+                "status": "PASS",
+                "potential_v": 0.8422222222222224,
+                "candidate_v": 0.8422222222222224,
+                "limit": null,
+                "reason": null,
+                "event_index": 0,
+                "confidence_score": {
+                  "score": 100.0,
+                  "components": [
+                    {
+                      "name": "signal_to_noise",
+                      "fraction": 1.0,
+                      "max_points": 21.05263157894737,
+                      "points": 21.05263157894737,
+                      "reason": null
+                    },
+                    {
+                      "name": "background_fit",
+                      "fraction": 1.0,
+                      "max_points": 21.05263157894737,
+                      "points": 21.05263157894737,
+                      "reason": null
+                    },
+                    {
+                      "name": "method_agreement",
+                      "fraction": 1.0,
+                      "max_points": 15.789473684210526,
+                      "points": 15.789473684210526,
+                      "reason": null
+                    },
+                    {
+                      "name": "observation",
+                      "fraction": 1.0,
+                      "max_points": 15.789473684210526,
+                      "points": 15.789473684210526,
+                      "reason": null
+                    },
+                    {
+                      "name": "classification",
+                      "fraction": 1.0,
+                      "max_points": 26.31578947368421,
+                      "points": 26.31578947368421,
+                      "reason": null
+                    }
+                  ],
+                  "deductions": [],
+                  "basis": "heuristic"
+                }
+              }
+            },
+            {
+              "threshold": 0.5,
+              "unit": "mA/cm²",
+              "method_a": {
+                "method": "A",
+                "status": "AVAILABLE",
+                "potential_v": 0.7311111111111115,
+                "reason": null,
+                "candidates": [
+                  {
+                    "potential_v": 0.7311111111111115,
+                    "extent": {
+                      "start_v": 0.7311111111111115,
+                      "end_v": 0.30000000000000004
+                    },
+                    "meets_width": true
+                  }
+                ],
+                "absolute_threshold": 0.5,
+                "effective_threshold": 0.5,
+                "threshold_unit": "mA/cm²",
+                "derivative_at_onset": null,
+                "derivative_peak": null,
+                "derivative_background_median": null,
+                "derivative_background_sigma": null,
+                "tangent": null
+              },
+              "first": {
+                "status": "PASS",
+                "potential_v": 0.7311111111111115,
+                "candidate_v": 0.7311111111111115,
+                "limit": null,
+                "reason": null,
+                "event_index": 0,
+                "confidence_score": {
+                  "score": 100.0,
+                  "components": [
+                    {
+                      "name": "signal_to_noise",
+                      "fraction": 1.0,
+                      "max_points": 25.0,
+                      "points": 25.0,
+                      "reason": null
+                    },
+                    {
+                      "name": "background_fit",
+                      "fraction": 1.0,
+                      "max_points": 25.0,
+                      "points": 25.0,
+                      "reason": null
+                    },
+                    {
+                      "name": "observation",
+                      "fraction": 1.0,
+                      "max_points": 18.75,
+                      "points": 18.75,
+                      "reason": null
+                    },
+                    {
+                      "name": "classification",
+                      "fraction": 1.0,
+                      "max_points": 31.25,
+                      "points": 31.25,
+                      "reason": null
+                    }
+                  ],
+                  "deductions": [],
+                  "basis": "heuristic"
+                }
+              },
+              "sustained": {
+                "status": "PASS",
+                "potential_v": 0.7311111111111115,
+                "candidate_v": 0.7311111111111115,
+                "limit": null,
+                "reason": null,
+                "event_index": 0,
+                "confidence_score": {
+                  "score": 100.0,
+                  "components": [
+                    {
+                      "name": "signal_to_noise",
+                      "fraction": 1.0,
+                      "max_points": 25.0,
+                      "points": 25.0,
+                      "reason": null
+                    },
+                    {
+                      "name": "background_fit",
+                      "fraction": 1.0,
+                      "max_points": 25.0,
+                      "points": 25.0,
+                      "reason": null
+                    },
+                    {
+                      "name": "observation",
+                      "fraction": 1.0,
+                      "max_points": 18.75,
+                      "points": 18.75,
+                      "reason": null
+                    },
+                    {
+                      "name": "classification",
+                      "fraction": 1.0,
+                      "max_points": 31.25,
+                      "points": 31.25,
+                      "reason": null
+                    }
+                  ],
+                  "deductions": [],
+                  "basis": "heuristic"
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "index": 0,
+              "branch_index": 3,
+              "cycle": 9,
+              "direction": "reduction",
+              "classification": "SUSTAINED_REACTION",
+              "span": {
+                "start_v": 0.8422222222222224,
+                "end_v": 0.30000000000000004
+              },
+              "threshold_intervals": [
+                {
+                  "start_v": 0.8422222222222224,
+                  "end_v": 0.30000000000000004
+                }
+              ],
+              "above_threshold_width_v": 0.5422222222222224,
+              "onset_v": 0.8422222222222224,
+              "wall_onset_candidate_v": 0.8422222222222224,
+              "starts_above_threshold": false,
+              "peaks": [],
+              "max_directional_signal": 2.0520000000000005,
+              "charge": -5.834311111111094,
+              "signal_unit": "mA/cm²",
+              "charge_unit": "mC/cm²",
+              "recovery_fraction": null,
+              "recovery_interval": null,
+              "post_peak_observation_v": null,
+              "post_event_trend": "RISING",
+              "post_event_slope_per_v": -3.5999999999999845,
+              "terminal_above_threshold_fraction": 1.0,
+              "terminal_above_recovery_fraction": 1.0,
+              "overlaps": [],
+              "peak_shapes_overlap": false,
+              "reasons": [
+                "terminal current occupancy and reverse backtracking support sustained departure"
+              ],
+              "overlapping_event_indices": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "figures": [
+    "figures/summary.png"
+  ]
+}

@@ -276,4 +276,5 @@ def analyze_esw(data: ElectrochemData, config: AESWConfig = AESWConfig()) -> AES
 
     return AESWResult(first, sustained, local_peaks, methods, quality, status, tuple(dict.fromkeys(warnings)),
                       action, metadata.reference_electrode, config, metadata, config.mode, config.mode.signal_unit,
-                      config.mode.charge_unit, None if selected is None else selected.cycle, cycles, comparisons)
+                      config.mode.charge_unit, None if selected is None else selected.cycle, cycles, comparisons,
+                      raw_data=data)

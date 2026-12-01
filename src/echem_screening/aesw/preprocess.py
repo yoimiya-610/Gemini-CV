@@ -17,6 +17,12 @@ class BranchPreparationError(ValueError):
     """The branch cannot support the requested preprocessing."""
 
 
+def current_derivative(branch: PreparedBranch) -> FloatArray:
+    """Return the derivative of the corrected signal with respect to measured voltage."""
+    # 在还原分支中，扫描坐标与电流各反号，两个符号在一阶导数中相消。
+    return np.gradient(branch.signed_signal, branch.progress_v, edge_order=2)
+
+
 def _background_interval(
     x: FloatArray, y: FloatArray, branch: ScanBranch, config: AESWConfig
 ) -> tuple[float, float, bool, bool]:

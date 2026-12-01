@@ -19,6 +19,12 @@ input:
   sheet: 0        # XLSX 工作表名或从 0 开始的工作表索引。
   missing_policy: error  # 可显式启用 drop。
   max_missing_fraction: 0.05
+plotting:
+  enabled: true
+  export_individual_plots: false  # 每个样品默认只生成一张组合诊断图。
+  formats: [png]  # 可按需添加 svg、pdf。
+  dpi: 180
+  summary_derivative_clip_ratio: 4.0  # 仅调整总览导数纵轴，超出范围的极值保留标记。
 preprocess:
   scan:
     reversal_width_v: 0.012

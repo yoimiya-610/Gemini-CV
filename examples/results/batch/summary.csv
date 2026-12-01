@@ -1,0 +1,4 @@
+﻿sample,status,confidence_score,reference_electrode,E_red_first,E_ox_first,ESW_first,E_red_sustained,E_ox_sustained,ESW_sustained,E_red_sustained_limit_operator,E_red_sustained_limit_v,E_ox_sustained_candidate_v,report_directory
+01_Synthetic_Data_CV.csv,PASS,97.5342777929638,Li/Li+ (synthetic reference),0.8422222222222224,0.9322876248923173,0.09006540267009489,0.8422222222222224,1.275,0.4327777777777775,,,1.275,samples/0001
+02_Synthetic_Data_OVERLAPPED.txt,REVIEW,78.94736842105263,Li/Li+ (synthetic reference),,,,,,,,,1.5011110477764484,samples/0002
+03_Synthetic_Data_OUT_OF_RANGE.xlsx,OUT_OF_RANGE,100.0,Li/Li+ (synthetic reference),,,,,,,<,-0.19999999999999996,,samples/0003

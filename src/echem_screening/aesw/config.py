@@ -68,6 +68,8 @@ def _checked(value, annotation, name: str):
         return float(value)
     if annotation is int and isinstance(value, Integral) and not isinstance(value, bool):
         return int(value)
+    if annotation is bool and isinstance(value, bool):
+        return value
     if isinstance(annotation, type) and issubclass(annotation, StrEnum) and isinstance(value, str):
         try:
             return annotation(value)
@@ -276,6 +278,28 @@ class QualityConfig(_Section):
     weights: QualityWeights = QualityWeights()
 
 
+class PlotFormat(StrEnum):
+    PNG = "png"
+    SVG = "svg"
+    PDF = "pdf"
+
+
+@dataclass(frozen=True, slots=True)
+class PlotConfig(_Section):
+    enabled: bool = True
+    export_individual_plots: bool = False
+    formats: tuple[PlotFormat, ...] = (PlotFormat.PNG,)
+    dpi: int = _positive(180)
+    summary_derivative_clip_ratio: float = _positive(4.0)
+
+    def __post_init__(self) -> None:
+        _Section.__post_init__(self)
+        if not self.formats or len(set(self.formats)) != len(self.formats):
+            raise ValueError("plot formats must be nonempty and unique")
+        if self.summary_derivative_clip_ratio <= 1:
+            raise ValueError("summary_derivative_clip_ratio must exceed one")
+
+
 @dataclass(frozen=True, slots=True)
 class AESWConfig(_Section):
     mode: CurrentMode = CurrentMode.CURRENT_DENSITY
@@ -288,6 +312,7 @@ class AESWConfig(_Section):
     cycles: CycleConfig = CycleConfig()
     quality: QualityConfig = QualityConfig()
     input: InputConfig = InputConfig()
+    plotting: PlotConfig = PlotConfig()
 
     def __post_init__(self) -> None:
         _Section.__post_init__(self)

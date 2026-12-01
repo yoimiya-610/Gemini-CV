@@ -11,6 +11,7 @@ from .intervals import Interval, intersect, section, threshold_intervals
 from .models import (
     Method, MethodCandidate, MethodResult, MethodStatus, PotentialSpan, PreparedBranch, TangentDiagnostics,
 )
+from .preprocess import current_derivative
 
 
 def effective_threshold(branch: PreparedBranch, config: AESWConfig, absolute: float | None = None) -> float:
@@ -79,7 +80,7 @@ def detect_derivative(
     """Method B. For reduction, both the scan and expected current change are negative."""
     effective = effective_threshold(branch, config)
     x = branch.progress_v
-    derivative = np.gradient(branch.signed_signal, x, edge_order=2)
+    derivative = current_derivative(branch)
     stable = branch.background_fit.potential_span
     left, right = sorted((branch.to_progress(stable.start_v), branch.to_progress(stable.end_v)))
     margin = branch.smoothing_width_v / 2

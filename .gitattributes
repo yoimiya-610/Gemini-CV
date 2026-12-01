@@ -1,0 +1,2 @@
+# Keep Matplotlib-generated example artwork byte-for-byte in Git.
+examples/results/**/*.svg -text -diff -whitespace linguist-generated=true

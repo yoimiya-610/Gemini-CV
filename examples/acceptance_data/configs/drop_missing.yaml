@@ -1,0 +1,2 @@
+input:
+  missing_policy: drop

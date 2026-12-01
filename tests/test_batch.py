@@ -149,6 +149,8 @@ def test_batch_keeps_processing_and_writes_per_file_reports_and_error_log(tmp_pa
         report = _json(target / row["report_directory"] / "report.json")
         assert report["sample"] == row["sample"]
         assert report["status"] == row["status"]
+        assert all((target / relative).is_file() for relative in row["figures"])
+        assert len(row["figures"]) == (0 if row.get("error_code") else 1)
     assert len(_csv(target / "summary.csv")) == 4
     assert len(_xlsx(target / "summary.xlsx")["summary"]) == 4
     assert len(_csv(target / "errors.csv")) == 2
@@ -165,19 +167,20 @@ def test_streaming_export_continues_after_one_sample_report_fails(tmp_path, monk
     source.mkdir()
     write_synthetic_acquisition(source / "01-A.csv", lsv())
     write_synthetic_acquisition(source / "02-B.csv", lsv())
-    export = reports.export_esw_result
+    export = reports.export_esw_plots
 
-    def with_first_error(result, directory, formats):
+    def with_first_error(result, directory):
         if result.input_report.source_path.name == "01-A.csv":
-            raise PermissionError("sample destination is locked")
-        return export(result, directory, formats)
+            raise PermissionError("the figure destination is locked")
+        return export(result, directory)
 
-    monkeypatch.setattr(reports, "export_esw_result", with_first_error)
+    monkeypatch.setattr(reports, "export_esw_plots", with_first_error)
     written = run_esw_batch(source, AESWConfig(), target, "json")
     assert written.file_count == 2 and written.failed_count == 1 and written.error_count == 1
     first, second = _json(target / "summary.json")["samples"]
     assert first["error_code"] == "EXPORT_ERROR" and "report_directory" not in first
     assert _json(target / second["report_directory"] / "report.json")["status"] == "PASS"
+    assert (target / second["figures"][0]).is_file()
     assert (target / "errors.jsonl").is_file()
 
 
@@ -229,6 +232,7 @@ def test_cli_single_and_batch_load_yaml_and_report_failure_without_abort(tmp_pat
     assert one.returncode == 0 and "PASS" in one.stdout
     one_report = _json(valid.with_name(f"{valid.name}.aesw") / "report.json")
     assert one_report["metadata"]["electrode_area_cm2"] == pytest.approx(AREA_CM2)
+    assert one_report["figures"] == ["figures/summary.png"]
 
     output = tmp_path / "Batch output"
     batch = _cli("batch", source, "-c", config, "-o", output, "--format", "json", "--format", "csv")

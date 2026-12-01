@@ -1,0 +1,280 @@
+dataset_kind: Synthetic Data
+cases:
+- dataset_kind: Synthetic Data
+  category: '01'
+  case: 01_standard_wall
+  file: Synthetic_Data_01_standard_wall.csv
+  config: configs/default.yaml
+  status: PASS
+  error: null
+  report_first_branch_events:
+  - SUSTAINED_REACTION
+  sustained_truth_v: 1.585
+  peak_truth_v: []
+  tolerance_v: 0.001
+  dropped_source_rows: []
+  sustained_limit: null
+- dataset_kind: Synthetic Data
+  category: '02'
+  case: 02_local_oxidation
+  file: Synthetic_Data_02_local_oxidation.txt
+  config: configs/default.yaml
+  status: PASS
+  error: null
+  report_first_branch_events:
+  - LOCAL_PEAK
+  - SUSTAINED_REACTION
+  sustained_truth_v: 1.585
+  peak_truth_v:
+  - 1.18337
+  tolerance_v: 0.001
+  dropped_source_rows: []
+  sustained_limit: null
+- dataset_kind: Synthetic Data
+  category: '03'
+  case: 03_local_reduction
+  file: Synthetic_Data_03_local_reduction.xlsx
+  config: configs/default.yaml
+  status: PASS
+  error: null
+  report_first_branch_events:
+  - LOCAL_PEAK
+  - SUSTAINED_REACTION
+  sustained_truth_v: 0.015
+  peak_truth_v:
+  - 0.41663000000000006
+  tolerance_v: 0.001
+  dropped_source_rows: []
+  sustained_limit: null
+- dataset_kind: Synthetic Data
+  category: '04'
+  case: 04_multiple_peaks
+  file: Synthetic_Data_04_multiple_peaks.csv
+  config: configs/default.yaml
+  status: PASS
+  error: null
+  report_first_branch_events:
+  - LOCAL_PEAK
+  - LOCAL_PEAK
+  - SUSTAINED_REACTION
+  sustained_truth_v: 1.585
+  peak_truth_v:
+  - 1.09
+  - 1.33
+  tolerance_v: 0.001
+  dropped_source_rows: []
+  sustained_limit: null
+- dataset_kind: Synthetic Data
+  category: '05'
+  case: 05_peak_wall_overlap
+  file: Synthetic_Data_05_peak_wall_overlap.txt
+  config: configs/default.yaml
+  status: REVIEW
+  error: null
+  report_first_branch_events:
+  - OVERLAPPED
+  sustained_truth_v: null
+  peak_truth_v:
+  - 1.5967
+  tolerance_v: 0.006
+  dropped_source_rows: []
+  sustained_limit: null
+- dataset_kind: Synthetic Data
+  category: '06'
+  case: 06_noise_0.002
+  file: Synthetic_Data_06_noise_0.002.xlsx
+  config: configs/noise.yaml
+  status: PASS
+  error: null
+  report_first_branch_events:
+  - SUSTAINED_REACTION
+  sustained_truth_v: 1.585
+  peak_truth_v: []
+  tolerance_v: 0.004
+  dropped_source_rows: []
+  sustained_limit: null
+- dataset_kind: Synthetic Data
+  category: '06'
+  case: 06_noise_0.007
+  file: Synthetic_Data_06_noise_0.007.xlsx
+  config: configs/noise.yaml
+  status: PASS
+  error: null
+  report_first_branch_events:
+  - SUSTAINED_REACTION
+  sustained_truth_v: 1.585
+  peak_truth_v: []
+  tolerance_v: 0.004
+  dropped_source_rows: []
+  sustained_limit: null
+- dataset_kind: Synthetic Data
+  category: '06'
+  case: 06_noise_0.01
+  file: Synthetic_Data_06_noise_0.01.xlsx
+  config: configs/noise.yaml
+  status: PASS
+  error: null
+  report_first_branch_events:
+  - SUSTAINED_REACTION
+  sustained_truth_v: 1.585
+  peak_truth_v: []
+  tolerance_v: 0.004
+  dropped_source_rows: []
+  sustained_limit: null
+- dataset_kind: Synthetic Data
+  category: '07'
+  case: 07_background_drift
+  file: Synthetic_Data_07_background_drift.csv
+  config: configs/default.yaml
+  status: PASS
+  error: null
+  report_first_branch_events:
+  - SUSTAINED_REACTION
+  sustained_truth_v: 1.585
+  peak_truth_v: []
+  tolerance_v: 0.001
+  dropped_source_rows: []
+  sustained_limit: null
+- dataset_kind: Synthetic Data
+  category: 08
+  case: 08_current_scale_0.001
+  file: Synthetic_Data_08_current_scale_0.001.txt
+  config: configs/small_current.yaml
+  status: PASS
+  error: null
+  report_first_branch_events:
+  - SUSTAINED_REACTION
+  sustained_truth_v: 1.585
+  peak_truth_v: []
+  tolerance_v: 0.001
+  dropped_source_rows: []
+  sustained_limit: null
+- dataset_kind: Synthetic Data
+  category: 08
+  case: 08_current_scale_100.0
+  file: Synthetic_Data_08_current_scale_100.0.txt
+  config: configs/large_current.yaml
+  status: PASS
+  error: null
+  report_first_branch_events:
+  - SUSTAINED_REACTION
+  sustained_truth_v: 1.585
+  peak_truth_v: []
+  tolerance_v: 0.001
+  dropped_source_rows: []
+  sustained_limit: null
+- dataset_kind: Synthetic Data
+  category: 09
+  case: 09_irregular_sampling
+  file: Synthetic_Data_09_irregular_sampling.xlsx
+  config: configs/default.yaml
+  status: PASS
+  error: null
+  report_first_branch_events:
+  - SUSTAINED_REACTION
+  sustained_truth_v: 1.585
+  peak_truth_v: []
+  tolerance_v: 0.001
+  dropped_source_rows: []
+  sustained_limit: null
+- dataset_kind: Synthetic Data
+  category: '10'
+  case: 10_multi_cycle_decay
+  file: Synthetic_Data_10_multi_cycle_decay.csv
+  config: configs/default.yaml
+  status: PASS
+  error: null
+  report_first_branch_events:
+  - LOCAL_PEAK
+  - SUSTAINED_REACTION
+  sustained_truth_v: 1.275
+  peak_truth_v:
+  - 0.98
+  tolerance_v: 0.001
+  dropped_source_rows: []
+  sustained_limit: null
+- dataset_kind: Synthetic Data
+  category: '11'
+  case: 11_insufficient_scan
+  file: Synthetic_Data_11_insufficient_scan.txt
+  config: configs/default.yaml
+  status: REVIEW
+  error: null
+  report_first_branch_events:
+  - AMBIGUOUS
+  sustained_truth_v: null
+  peak_truth_v: []
+  tolerance_v: 0.001
+  dropped_source_rows: []
+  sustained_limit: null
+- dataset_kind: Synthetic Data
+  category: '12'
+  case: 12_missing_rows
+  file: Synthetic_Data_12_missing_rows.xlsx
+  config: configs/drop_missing.yaml
+  status: PASS
+  error: null
+  report_first_branch_events:
+  - SUSTAINED_REACTION
+  sustained_truth_v: 1.585
+  peak_truth_v: []
+  tolerance_v: 0.001
+  dropped_source_rows:
+  - 57
+  - 277
+  sustained_limit: null
+- dataset_kind: Synthetic Data
+  category: '13'
+  case: 13_no_boundary
+  file: Synthetic_Data_13_no_boundary.csv
+  config: configs/default.yaml
+  status: OUT_OF_RANGE
+  error: null
+  report_first_branch_events: []
+  sustained_truth_v: null
+  peak_truth_v: []
+  tolerance_v: 0.001
+  dropped_source_rows: []
+  sustained_limit:
+    operator: <
+    potential_v: -0.5
+- dataset_kind: Synthetic Data
+  category: '14'
+  case: 14_invalid_unit
+  file: Synthetic_Data_14_invalid_unit.csv
+  config: configs/default.yaml
+  status: FAIL
+  error: INVALID_UNIT
+  report_first_branch_events: []
+  sustained_truth_v: null
+  peak_truth_v: []
+  tolerance_v: 0.001
+  dropped_source_rows: []
+  sustained_limit: null
+- dataset_kind: Synthetic Data
+  category: '14'
+  case: 14_no_electrode_area
+  file: Synthetic_Data_14_no_electrode_area.xlsx
+  config: configs/default.yaml
+  status: FAIL
+  error: null
+  report_first_branch_events: []
+  sustained_truth_v: null
+  peak_truth_v: &id001 []
+  tolerance_v: 0.001
+  dropped_source_rows: &id002 []
+  sustained_limit: null
+- dataset_kind: Synthetic Data
+  category: '14'
+  case: 14_current_mode
+  file: Synthetic_Data_14_no_electrode_area.xlsx
+  config: configs/current_mode.yaml
+  status: PASS
+  error: null
+  report_first_branch_events:
+  - SUSTAINED_REACTION
+  sustained_truth_v: 1.585
+  peak_truth_v: *id001
+  tolerance_v: 0.001
+  dropped_source_rows: *id002
+  sustained_limit: null

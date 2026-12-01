@@ -10,6 +10,7 @@ from ..preprocess.signals import fit_line, mad_sigma
 from .config import EventConfig
 from .intervals import Interval, section
 from .models import OverlapEvidence, PeakFeatures, PotentialSpan, PreparedBranch
+from .preprocess import current_derivative
 
 
 def reaction_charge(branch: PreparedBranch, lo: float, hi: float) -> float:
@@ -135,7 +136,7 @@ def detect_wall_overlaps(
 ) -> tuple[WallOverlap, ...]:
     """Require a curvature shoulder, a closed envelope excess, and a segmented fit gain."""
     x, y = branch.progress_v, branch.signed_signal
-    derivative = np.gradient(y, x, edge_order=2)
+    derivative = current_derivative(branch)
     curvature = np.gradient(derivative, x, edge_order=2)
     stable = branch.background_fit.potential_span
     margin = branch.smoothing_width_v / 2

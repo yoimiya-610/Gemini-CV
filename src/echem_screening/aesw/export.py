@@ -3,20 +3,19 @@
 import csv
 import json
 import logging
-import os
 from collections.abc import Iterable, Iterator
-from contextlib import contextmanager
 from dataclasses import dataclass, fields, is_dataclass
 from enum import StrEnum
 from math import isfinite
 from pathlib import Path
-from tempfile import NamedTemporaryFile
 
 import numpy as np
 
 from ..io import InputReport
+from ..io._paths import atomic_output_path
 from .batch import BatchItem, BatchResult, FileError, _analyze_items, _batch_paths
 from .config import AESWConfig
+from .figures import export_esw_plots
 from .models import AESWResult, Boundary, BranchResult, PeakFeatures, QualityScore, ReactionEvent, StabilityWindow, Status
 
 SCHEMA_VERSION = "1.0"
@@ -29,7 +28,7 @@ SUMMARY_COLUMNS = (
     *(f"{side}_{key}" for side in WINDOW_FIELDS[:4] for key in _BOUNDARY_KEYS),
     "scan_rate_v_s", "electrode_area_cm2", "ocp_v", "uncompensated_resistance_ohm", "ir_compensation_status",
     "input_rows", "rows_retained", "dropped_rows", "local_peak_event_count", "warnings", "recommended_action",
-    "error_code", "error_type", "error_message", "report_directory",
+    "error_code", "error_type", "error_message", "report_directory", "figures",
 )
 _BRANCH_COLUMNS = ("cycle", "branch_index", "direction")
 _PEAK_COLUMNS = ("event_index", "peak_index", "classification", "signal_unit", "charge_unit", "source_row",
@@ -53,21 +52,6 @@ class ExportFormat(StrEnum):
     JSON = "json"
     CSV = "csv"
     XLSX = "xlsx"
-
-
-@contextmanager
-def _atomic_path(path: Path) -> Iterator[Path]:
-    """Finish a report file before publishing it at its destination."""
-    if path.is_symlink():
-        raise ValueError(f"report destination is a symbolic link: {path}")
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with NamedTemporaryFile(dir=path.parent, prefix=f".{path.name}.", suffix=".tmp", delete=False) as stream:
-        temporary = Path(stream.name)
-    try:
-        yield temporary
-        os.replace(temporary, path)
-    finally:
-        temporary.unlink(missing_ok=True)
 
 
 def _plain(value):
@@ -267,7 +251,7 @@ def _branch_tables(tables: dict[str, list[dict]], branch: BranchResult, report: 
 
 
 def _json(path: Path, contents) -> None:
-    with _atomic_path(path) as temporary, temporary.open("w", encoding="utf-8", newline="\n") as stream:
+    with atomic_output_path(path) as temporary, temporary.open("w", encoding="utf-8", newline="\n") as stream:
         json.dump(_plain(contents), stream, ensure_ascii=False, indent=2, allow_nan=False)
         stream.write("\n")
 
@@ -290,7 +274,7 @@ def _csv_cell(value):
 
 
 def _csv(path: Path, columns: tuple[str, ...], rows: list[dict]) -> None:
-    with _atomic_path(path) as temporary, temporary.open("w", encoding="utf-8-sig", newline="") as stream:
+    with atomic_output_path(path) as temporary, temporary.open("w", encoding="utf-8-sig", newline="") as stream:
         writer = csv.writer(stream)
         writer.writerow(columns)
         writer.writerows([_csv_cell(row.get(column)) for column in columns] for row in rows)
@@ -322,7 +306,7 @@ def _xlsx(path: Path, tables: dict[str, list[dict]]) -> None:
                     else:
                         cells.append(value)
                 sheet.append(cells)
-        with _atomic_path(path) as temporary:
+        with atomic_output_path(path) as temporary:
             workbook.save(temporary)
     finally:
         workbook.close()
@@ -362,7 +346,7 @@ def _write_report(directory: Path, basename: str, formats: tuple[ExportFormat, .
 
 def export_esw_result(result: AESWResult, output_directory: str | Path,
                       formats: Iterable[str | ExportFormat] = tuple(ExportFormat)) -> tuple[Path, ...]:
-    """Write a sample report with linked detail tables and return the file paths."""
+    """Write sample reports and configured diagnostic figures, returning their paths."""
     selected = _formats(formats)
     source = result.input_report.source_path if result.input_report is not None else None
     directory = Path(output_directory)
@@ -370,7 +354,13 @@ def export_esw_result(result: AESWResult, output_directory: str | Path,
         _check_sample_destination(source, directory)
     document = _result_document(result, source) if ExportFormat.JSON in selected else None
     tables = _sample_tables(result, source) if any(option is not ExportFormat.JSON for option in selected) else None
-    return _write_report(directory, "report", selected, document, tables)
+    figures = export_esw_plots(result, directory / "figures") if result.analysis_config.plotting.enabled else ()
+    links = [path.relative_to(directory).as_posix() for path in figures]
+    if document is not None:
+        document["figures"] = links
+    if tables is not None:
+        tables["summary"][0]["figures"] = links
+    return _write_report(directory, "report", selected, document, tables) + figures
 
 
 def _check_sample_destination(source: Path, output: Path) -> None:
@@ -440,6 +430,7 @@ def _export_batch_items(directory: Path, items: Iterable[BatchItem], config: AES
         else:
             artifacts.extend(files)
             row["report_directory"] = sample_directory.relative_to(root).as_posix()
+            row["figures"] = [path.relative_to(root).as_posix() for path in files if path.parent == sample_directory / "figures"]
         if row["status"] == Status.FAIL:
             errors.append(row)
         summaries.append(row)
@@ -450,7 +441,7 @@ def _export_batch_items(directory: Path, items: Iterable[BatchItem], config: AES
                 "error_count": error_count, "failed_count": len(errors), "analysis_config": config, "samples": summaries}
     artifacts.extend(_write_report(root, "summary", formats, document, tables))
     log = root / "errors.jsonl"
-    with _atomic_path(log) as temporary, temporary.open("w", encoding="utf-8", newline="\n") as stream:
+    with atomic_output_path(log) as temporary, temporary.open("w", encoding="utf-8", newline="\n") as stream:
         for error in errors:
             stream.write(json.dumps(_plain(error), ensure_ascii=False, allow_nan=False) + "\n")
     artifacts.append(log)
