@@ -113,6 +113,6 @@ uv run --locked --python 3.13 pytest -q
 
 合成验收覆盖要求的 14 类场景，包括独立峰、峰壁重叠、噪声、短扫描和非法输入。验收数据目录包含每个用例的输入文件、对应 YAML 和预期结果。模拟结果用于检验已知真值下的数值行为。真实体系需要按电极、参比、扫速、温度和重复实验条件验证阈值与分类。自动背景可能把从扫描开始就缓慢增长的信号归入漂移，已知稳定区或独立空白对照可帮助约束背景。连续峰位的可用精度受采样密度、噪声和峰形影响。CV 反向分支会继承上一分支的反应历史，相关提示保留在报告中。 [验收用例清单](examples/acceptance_data/configs/manifest.yaml)
 
-共享输入的运行方式及两仓库数值对照见 [GPT-CV 合成交叉验证](https://github.com/yoimiya-610/GPT-CV/blob/fix/cross-validation/docs/cross_validation.md)。
+共享输入的运行方式及两仓库数值对照见 [GPT-CV 合成交叉验证](https://github.com/yoimiya-610/GPT-CV/blob/5d7b9e5e02af6729a9b461b72ca35362524db48e/docs/cross_validation.md)。
 
 [Python API](docs/api.md) · [模拟数据与示例分析报告](examples/analysis_report.md) · [默认配置](configs/aesw.default.yaml)
