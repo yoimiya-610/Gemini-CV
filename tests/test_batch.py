@@ -1,0 +1,247 @@
+import csv
+import json
+import logging
+import os
+import subprocess
+import sys
+from dataclasses import replace
+
+import numpy as np
+import pytest
+from openpyxl import load_workbook
+
+from echem_screening.aesw import (
+    AESWConfig, ReactionClass, Status, analyze_esw_batch, analyze_esw_file, export_esw_batch, export_esw_result, run_esw_batch,
+)
+from echem_screening.io import DataReadError, InputConfig
+
+from .synthetic import AREA_CM2, cv, gaussian, lsv, wall
+from .synthetic_files import write_synthetic_acquisition
+
+
+def _json(path):
+    def reject(token):
+        raise AssertionError(f"non-standard JSON token {token}")
+
+    return json.loads(path.read_text(encoding="utf-8"), parse_constant=reject)
+
+
+def _csv(path):
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        return list(csv.DictReader(stream))
+
+
+def _xlsx(path):
+    workbook = load_workbook(path, read_only=True)
+    try:
+        data = {}
+        for sheet in workbook.worksheets:
+            rows = sheet.values
+            header = next(rows)
+            data[sheet.title] = [dict(zip(header, values)) for values in rows]
+        return data
+    finally:
+        workbook.close()
+
+
+def test_sample_export_round_trips_keys_units_and_detail_tables(tmp_path):
+    source = lsv(lambda x: gaussian(x) + wall(x))
+    path = write_synthetic_acquisition(tmp_path / "Synthetic Data 氧化.csv", source, missing_indices=(10,))
+    config = AESWConfig(input=InputConfig(missing_policy="drop"))
+    result = analyze_esw_file(path, config)
+    output = tmp_path / "reports"
+    files = export_esw_result(result, output)
+    assert all(file.is_file() for file in files)
+    details = _json(output / "report.json")
+    assert details["schema_version"] == "1.0"
+    assert details["sample"] == path.name
+    assert details["input_report"]["dropped_source_rows"] == [12]
+    assert details["input_report"]["rows_retained"] == len(source.time_s) - 1
+    assert details["E_ox_first"] == result.E_ox_first
+    assert details["E_ox_sustained"] == result.E_ox_sustained
+    assert details["ESW_first"] is details["ESW_sustained"] is None
+    assert details["method_results"]["oxidation"].keys() == {"A", "B", "C"}
+    assert details["confidence_score"]["basis"] == "heuristic"
+    assert details["confidence_score"]["components"]
+    assert details["analysis_config"]["input"]["missing_policy"] == "drop"
+    assert details["local_peaks"][0]["classification"] == ReactionClass.LOCAL_PEAK
+
+    (row,) = _csv(output / "report.csv")
+    assert row["E_red_first"] == "" and row["E_ox_sustained_status"] == "PASS"
+    assert float(row["E_ox_sustained"]) == result.E_ox_sustained
+    assert float(row["electrode_area_cm2"]) == pytest.approx(AREA_CM2)
+    assert row["reference_electrode"] == source.metadata.reference_electrode
+    assert json.loads(row["warnings"]) == list(result.warnings)
+    assert {row["scope"] for row in _csv(output / "methods.csv")} == {"scan", "first", "sustained"}
+    assert len(_csv(output / "sensitivity.csv")) == 4
+    (peak,) = _csv(output / "peaks.csv")
+    source_row = result.input_report.source_rows[int(peak["raw_index"])]
+    assert int(peak["source_row"]) == source_row
+    assert details["local_peaks"][0]["peaks"][0]["source_row"] == source_row
+
+    tables = _xlsx(output / "report.xlsx")
+    assert set(tables) == {"summary", "cycles", "branches", "methods", "events", "peaks", "quality", "sensitivity",
+                           "cycle_comparisons", "config", "input"}
+    assert tables["summary"][0]["E_ox_sustained"] == pytest.approx(result.E_ox_sustained)
+    assert tables["summary"][0]["ESW_sustained"] is None
+    assert tables["peaks"][0]["signal_unit"] == "mA/cm²"
+    assert tables["peaks"][0]["charge_unit"] == "mC/cm²"
+    assert tables["events"][0]["classification"] == "LOCAL_PEAK"
+
+
+def test_out_of_range_exports_limits_and_null_instead_of_endpoint_boundaries(tmp_path):
+    path = write_synthetic_acquisition(tmp_path / "Synthetic Data flat.txt", lsv(np.zeros_like))
+    result = analyze_esw_file(path)
+    output = tmp_path / "reports"
+    export_esw_result(result, output)
+    details = _json(output / "report.json")
+    assert details["E_ox_first"] is details["E_ox_sustained"] is None
+    assert details["sustained_window"]["oxidation"]["limit"] == {"operator": ">", "potential_v": 2.1}
+    (row,) = _csv(output / "report.csv")
+    assert row["E_ox_sustained"] == ""
+    assert row["E_ox_sustained_limit_operator"] == ">"
+    assert row["E_ox_sustained_limit_v"] == "2.1"
+    assert _xlsx(output / "report.xlsx")["summary"][0]["E_ox_sustained_limit_v"] == 2.1
+    with (output / "peaks.csv").open(encoding="utf-8-sig", newline="") as stream:
+        reader = csv.DictReader(stream)
+        assert {"classification", "potential_v", "prominence", "fwhm_v"} <= set(reader.fieldnames)
+        assert list(reader) == []
+
+
+def test_spreadsheet_text_is_preserved_as_text(tmp_path):
+    source = lsv()
+    metadata = replace(source.metadata, reference_electrode="=1+1")
+    path = write_synthetic_acquisition(tmp_path / "Synthetic Data.csv", replace(source, metadata=metadata))
+    output = tmp_path / "reports"
+    export_esw_result(analyze_esw_file(path), output)
+    assert _json(output / "report.json")["reference_electrode"] == "=1+1"
+    assert _xlsx(output / "report.xlsx")["summary"][0]["reference_electrode"] == "=1+1"
+    assert _csv(output / "report.csv")[0]["reference_electrode"] == "'=1+1"
+
+
+def test_batch_keeps_processing_and_writes_per_file_reports_and_error_log(tmp_path, caplog):
+    source = tmp_path / "Synthetic folder"
+    source.mkdir()
+    (source / "01-corrupt.xlsx").write_bytes(b"not an XLSX workbook")
+    write_synthetic_acquisition(source / "02-good.csv", lsv())
+    write_synthetic_acquisition(source / "03-no-area.txt", lsv(area_cm2=None))
+    write_synthetic_acquisition(source / "04-good.xlsx", cv(peak_centers=(0.68, 0.69)))
+    (source / "ignore.pdf").touch()
+    (source / "~$04-good.xlsx").touch()
+    (source / "child").mkdir()
+    write_synthetic_acquisition(source / "child" / "nested.csv", lsv())
+    with caplog.at_level(logging.WARNING):
+        result = analyze_esw_batch(source)
+    assert [item.source_path.name for item in result.items] == ["01-corrupt.xlsx", "02-good.csv", "03-no-area.txt", "04-good.xlsx"]
+    assert [item.status for item in result.items] == [Status.FAIL, Status.PASS, Status.FAIL, Status.PASS]
+    assert result.error_count == 1 and result.failed_count == 2
+    assert result.items[0].error.code == "INVALID_WORKBOOK"
+    assert result.items[2].error is None
+    assert "INVALID_WORKBOOK" in caplog.text and "03-no-area.txt" in caplog.text
+
+    target = source / "reports"
+    written = export_esw_batch(result, target)
+    assert written.file_count == 4 and written.failed_count == 2 and written.error_count == 1
+    summary = _json(target / "summary.json")
+    assert summary["file_count"] == 4 and summary["failed_count"] == 2 and summary["error_count"] == 1
+    assert [row["status"] for row in summary["samples"]] == ["FAIL", "PASS", "FAIL", "PASS"]
+    for row in summary["samples"]:
+        report = _json(target / row["report_directory"] / "report.json")
+        assert report["sample"] == row["sample"]
+        assert report["status"] == row["status"]
+    assert len(_csv(target / "summary.csv")) == 4
+    assert len(_xlsx(target / "summary.xlsx")["summary"]) == 4
+    assert len(_csv(target / "errors.csv")) == 2
+    errors = [json.loads(line) for line in (target / "errors.jsonl").read_text(encoding="utf-8").splitlines()]
+    assert [error["sample"] for error in errors] == ["01-corrupt.xlsx", "03-no-area.txt"]
+    assert errors[0]["error_code"] == "INVALID_WORKBOOK"
+    assert "ELECTRODE_AREA_REQUIRED" in " ".join(errors[1]["warnings"])
+
+
+def test_streaming_export_continues_after_one_sample_report_fails(tmp_path, monkeypatch):
+    import echem_screening.aesw.export as reports
+
+    source, target = tmp_path / "source", tmp_path / "reports"
+    source.mkdir()
+    write_synthetic_acquisition(source / "01-A.csv", lsv())
+    write_synthetic_acquisition(source / "02-B.csv", lsv())
+    export = reports.export_esw_result
+
+    def with_first_error(result, directory, formats):
+        if result.input_report.source_path.name == "01-A.csv":
+            raise PermissionError("sample destination is locked")
+        return export(result, directory, formats)
+
+    monkeypatch.setattr(reports, "export_esw_result", with_first_error)
+    written = run_esw_batch(source, AESWConfig(), target, "json")
+    assert written.file_count == 2 and written.failed_count == 1 and written.error_count == 1
+    first, second = _json(target / "summary.json")["samples"]
+    assert first["error_code"] == "EXPORT_ERROR" and "report_directory" not in first
+    assert _json(target / second["report_directory"] / "report.json")["status"] == "PASS"
+    assert (target / "errors.jsonl").is_file()
+
+
+def test_batch_reruns_keep_existing_sample_reports(tmp_path):
+    source, output = tmp_path / "source", tmp_path / "reports"
+    source.mkdir()
+    first_file = write_synthetic_acquisition(source / "02-A.csv", lsv())
+    run_esw_batch(source, AESWConfig(), output, "json")
+    (first,) = _json(output / "summary.json")["samples"]
+    old_report = output / first["report_directory"] / "report.json"
+    original = old_report.read_bytes()
+    write_synthetic_acquisition(source / "01-B.csv", lsv(np.zeros_like))
+    run_esw_batch(source, AESWConfig(), output, "json")
+    latest = _json(output / "summary.json")["samples"]
+    assert [row["sample"] for row in latest] == ["01-B.csv", first_file.name]
+    assert all(row["report_directory"] != first["report_directory"] for row in latest)
+    assert old_report.read_bytes() == original
+
+
+def test_batch_rejects_empty_and_overlapping_input_output_directories(tmp_path):
+    with pytest.raises(DataReadError) as empty:
+        analyze_esw_batch(tmp_path)
+    assert empty.value.code == "NO_INPUT_FILES"
+    path = write_synthetic_acquisition(tmp_path / "summary.csv", lsv())
+    original = path.read_bytes()
+    with pytest.raises(ValueError, match="must differ"):
+        run_esw_batch(tmp_path, AESWConfig(), tmp_path)
+    with pytest.raises(ValueError, match="must differ"):
+        export_esw_batch(analyze_esw_batch(tmp_path), tmp_path)
+    with pytest.raises(ValueError, match="separate report directory"):
+        export_esw_result(analyze_esw_file(path), tmp_path)
+    assert path.read_bytes() == original
+
+
+def _cli(*args):
+    return subprocess.run([sys.executable, "-m", "echem_screening.aesw.cli", *map(str, args)], capture_output=True,
+                          encoding="utf-8", env={**os.environ, "PYTHONIOENCODING": "utf-8"}, check=False)
+
+
+def test_cli_single_and_batch_load_yaml_and_report_failure_without_abort(tmp_path):
+    source = tmp_path / "Synthetic input"
+    source.mkdir()
+    valid = write_synthetic_acquisition(source / "01-电极.csv", lsv(area_cm2=None))
+    bad = source / "02-bad.txt"
+    bad.write_text("time,potential,unknown\n0,0.8,1\n1,0.9,2\n", encoding="utf-8")
+    config = tmp_path / "实验.yaml"
+    config.write_text(f"metadata:\n  electrode_area_cm2: {AREA_CM2}\n", encoding="utf-8")
+    one = _cli("file", valid, "--config", config, "--format", "json")
+    assert one.returncode == 0 and "PASS" in one.stdout
+    one_report = _json(valid.with_name(f"{valid.name}.aesw") / "report.json")
+    assert one_report["metadata"]["electrode_area_cm2"] == pytest.approx(AREA_CM2)
+
+    output = tmp_path / "Batch output"
+    batch = _cli("batch", source, "-c", config, "-o", output, "--format", "json", "--format", "csv")
+    assert batch.returncode == 1 and "Processed 2 file(s)" in batch.stdout
+    assert "MISSING_COLUMN" in batch.stderr
+    assert _json(output / "summary.json")["failed_count"] == 1
+    assert not (output / "summary.xlsx").exists()
+    assert _csv(output / "summary.csv")[1]["error_code"] == "MISSING_COLUMN"
+
+    error = _cli("file", bad, "--format", "json")
+    assert error.returncode == 1 and "MISSING_COLUMN" in error.stderr
+    assert _json(bad.with_name(f"{bad.name}.aesw") / "report.json")["error"]["code"] == "MISSING_COLUMN"
+
+    config.write_text("mode: current\n", encoding="utf-8")
+    invalid = _cli("file", valid, "-c", config)
+    assert invalid.returncode == 2 and "current_threshold_a" in invalid.stderr

@@ -1,0 +1,120 @@
+# AESW 默认参数。分析电位和电位宽度以 V 表示。
+mode: current_density
+metadata:
+  scan_rate_v_s: null
+  electrode_area_cm2: null  # 从实验元数据提供，或在此填写实测面积。
+  reference_electrode: null
+  ocp_v: null
+  uncompensated_resistance_ohm: null
+  ir_compensation_status: null  # unknown / none / partial / applied
+input:
+  # 可为 time, potential, current, cycle 及实验元数据字段指定准确的文件列名。
+  columns: {}
+  # 列标题无单位时可显式填写，例如 {time: ms, potential: mV, current: µA}。
+  units: {}
+  delimiter: null  # 自动识别 CSV/TXT 分隔符。可填写一个字符或 whitespace。
+  encoding: null   # 自动处理 UTF BOM，依次尝试 UTF-8、GB18030。
+  decimal: '.'
+  skip_rows: 0    # 表头之前的物理行数。
+  sheet: 0        # XLSX 工作表名或从 0 开始的工作表索引。
+  missing_policy: error  # 可显式启用 drop。
+  max_missing_fraction: 0.05
+preprocess:
+  scan:
+    reversal_width_v: 0.012
+    reversal_confirm_samples: 2
+  smoothing_width_v: 0.020
+  smoothing_polyorder: 2
+  spacing_tolerance: 0.05
+  min_branch_points: 25
+  min_branch_span_v: 0.12
+  max_sampling_gap_v: 0.045
+  max_grid_points: 50001
+  max_discarded_fraction: 0.25
+  oxidation_stable_range_v: null  # 可填写 [下限, 上限]，使用仪器原参比标尺。
+  reduction_stable_range_v: null
+  auto_stable_skip_v: 0.024
+  auto_stable_width_v: 0.16
+  auto_stable_end_fraction: 0.28
+  min_background_width_v: 0.040
+  min_background_points: 9
+  huber_delta: 1.5
+  huber_max_iterations: 30
+  background_systematic_fraction: 0.45
+  background_prediction_sigma_fraction: 0.45
+threshold:
+  density_threshold_ma_cm2: 0.1
+  current_threshold_a: null  # mode: current 时必须填写，以 A 为单位。
+  noise_multiplier: 5.0
+  min_width_v: 0.030
+  sensitivity_density_ma_cm2: [0.01, 0.05, 0.1, 0.5]
+  sensitivity_current_a: []
+derivative:
+  noise_multiplier: 5.0
+  min_width_v: 0.012
+  floor_fraction: 0.03
+tangent:
+  fit_widths_v: [0.045, 0.070, 0.100]
+  min_points: 8
+  min_r_squared: 0.96
+  min_rise_fraction: 0.35
+  max_rmse_to_rise: 0.12
+  max_extrapolation_v: 0.14
+  fit_refine_span_v: 0.075
+  search_stride_v: 0.008
+  max_starts: 200
+  max_fit_points: 256
+events:
+  recovery_fraction: 0.25
+  recovery_noise_multiplier: 2.0
+  min_recovery_width_v: 0.055
+  sustained_tail_width_v: 0.12
+  min_tail_above_threshold_fraction: 0.65
+  min_tail_above_recovery_fraction: 0.86
+  max_bridged_dip_v: 0.022
+  peak_prominence_fraction: 0.45
+  peak_noise_multiplier: 3.0
+  peak_fit_top_fraction: 0.90
+  peak_fit_radius_v: 0.026
+  peak_width_rel_height: 0.90
+  decline_width_v: 0.055
+  decline_peak_drop_fraction: 0.22
+  decline_step_fraction: 0.80
+  late_peak_drop_fraction: 0.10
+  trend_width_v: 0.10
+  trend_change_fraction: 0.25
+  overlap_half_widths_v: [0.028, 0.042, 0.060]
+  overlap_lookback_v: 0.095
+  overlap_curvature_noise_multiplier: 3.0
+  overlap_curvature_floor_fraction: 0.02
+  overlap_curvature_rebound_fraction: 0.12
+  overlap_height_fraction: 0.55
+  overlap_flank_fit_ratio: 3.0
+  overlap_flank_inner_fraction: 0.65
+  overlap_min_flank_slope_fraction: 0.45
+  overlap_context_width_v: 0.085
+  overlap_context_rise_fraction: 0.30
+  overlap_context_noise_multiplier: 2.0
+  overlap_envelope_quantile: 0.35
+  overlap_segment_gain: 0.30
+  overlap_max_candidates: 16
+cycles:
+  report_cycle: null
+  max_scan_rate_relative_difference: 0.20
+  peak_match_tolerance_v: 0.075
+  decay_fraction: 0.30
+  onset_shift_v: 0.05
+  history_lookahead_v: 0.12
+  history_signal_factor: 1.0
+quality:
+  pass_score: 0.75  # 得分比例，输出分数为 0–100。
+  snr_target: 10.0
+  method_disagreement_v: 0.100
+  crosscheck_growth_v: 0.19
+  weights:
+    signal_to_noise: 20.0
+    background_fit: 20.0
+    method_agreement: 15.0
+    observation: 15.0
+    classification: 25.0
+    repeatability: 10.0
