@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 
-from ..io._paths import atomic_output_path
+from ..io._paths import atomic_output_path, check_output_path
 from ..io.models import FloatArray
 from ..plotting.style import figure_label, publication_style
 from ..preprocess import ScanDirection
@@ -598,6 +598,10 @@ def export_esw_plots(
         file_formats = PlotConfig(formats=tuple(options)).formats
 
     directory = Path(output_directory)
+    protected = {result.input_report.source_path.resolve()} if result.input_report is not None else set()
+    for kind in selected:
+        for fmt in file_formats:
+            check_output_path(directory / f"{kind.value}.{fmt.value}", protected)
     artifacts = []
     with publication_style():
         for kind in selected:

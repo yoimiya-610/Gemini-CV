@@ -7,7 +7,7 @@ import numpy as np
 from ..io.models import FloatArray
 from ..preprocess.signals import fit_line
 from .config import AESWConfig, EventConfig
-from .intervals import Interval, intersect, section, threshold_intervals, width_within
+from .intervals import Interval, background_intervals, intersect, section, threshold_intervals, width_within
 from .models import PeakFeatures, PotentialSpan, PreparedBranch, ReactionClass, ReactionEvent, Trend
 from .onset import effective_threshold
 from .peaks import detect_wall_overlaps, event_peaks, reaction_charge, resolved_peaks
@@ -119,10 +119,13 @@ def classify_events(
     if not above:
         return ()
 
-    at_background = threshold_intervals(x, -np.abs(y), -recovery_level)
+    at_background = background_intervals(x, y, recovery_level)
     recovery_ends = np.array([hi for _, hi in at_background])
     above_recovery = threshold_intervals(x, y, recovery_level)
     terminal, terminal_recovery, anchor = _terminal_evidence(above, above_recovery, end, settings)
+    terminal_dropout = bool(anchor is not None and y[-1] < recovery_level)
+    if terminal_dropout:
+        anchor = None
     groups = _group_intervals(above, settings.max_bridged_dip_v)
     resolved = resolved_peaks(branch, settings, level)
     overlaps = () if anchor is None else detect_wall_overlaps(branch, settings, level, anchor)
@@ -150,6 +153,7 @@ def classify_events(
             ) + tuple(evidence.peak for evidence in attached)
             peak_features = tuple(sorted(peak_features, key=lambda peak: peak.grid_index))
         terminal_group = anchor is not None and index == len(groups) - 1
+        ends_during_dropout = terminal_dropout and index == len(groups) - 1
         last_peak = peak_features[-1] if peak_features else None
         last_peak_x = float(x[last_peak.grid_index]) if last_peak is not None else None
         observation_end = end if terminal_group else next_start
@@ -172,7 +176,10 @@ def classify_events(
 
         censored = lo == 0.0 and y[0] > level
         wall_candidate = None
-        if attached or (terminal_group and overlaps):
+        if ends_during_dropout:
+            classification = ReactionClass.AMBIGUOUS
+            reasons = ("the signal drops below the recovery level at the end of the scan",)
+        elif attached or (terminal_group and overlaps):
             classification = ReactionClass.OVERLAPPED
             reasons = ("curvature, robust envelope and segmented fits support a local peak on terminal growth",)
             if adjusted_anchor is not None:
@@ -206,7 +213,8 @@ def classify_events(
             maximum = float(y[last_peak.grid_index])
             post_peak = np.r_[y[section(x, last_peak_x, observation_end)],
                              np.interp(observation_end, x, y)]
-            recovered_fraction = float(np.clip(1.0 - np.min(np.abs(post_peak)) / maximum, 0.0, 1.0))
+            closest = max(0.0, float(np.min(post_peak)), -float(np.max(post_peak)))
+            recovered_fraction = float(np.clip(1.0 - closest / maximum, 0.0, 1.0))
 
         events.append(ReactionEvent(
             index, branch.raw.branch_index, branch.raw.cycle, branch.direction, classification,
@@ -216,6 +224,6 @@ def classify_events(
             reaction_charge(branch, lo, event_end), branch.mode.signal_unit, branch.mode.charge_unit,
             recovered_fraction, None if recovery is None else _span(branch, recovery), observation, trend, slope,
             terminal if index == len(groups) - 1 else None, terminal_recovery if index == len(groups) - 1 else None,
-            attached, _shapes_overlap(branch, peak_features), reasons,
+            attached, _shapes_overlap(branch, peak_features), reasons, terminal_dropout=ends_during_dropout,
         ))
     return _event_overlaps(branch, events)

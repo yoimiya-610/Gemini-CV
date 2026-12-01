@@ -171,6 +171,8 @@ def test_streaming_export_continues_after_one_sample_report_fails(tmp_path, monk
 
     def with_first_error(result, directory):
         if result.input_report.source_path.name == "01-A.csv":
+            directory.mkdir(parents=True)
+            (directory / "summary.png").write_bytes(b"partial figure")
             raise PermissionError("the figure destination is locked")
         return export(result, directory)
 
@@ -179,9 +181,30 @@ def test_streaming_export_continues_after_one_sample_report_fails(tmp_path, monk
     assert written.file_count == 2 and written.failed_count == 1 and written.error_count == 1
     first, second = _json(target / "summary.json")["samples"]
     assert first["error_code"] == "EXPORT_ERROR" and "report_directory" not in first
+    assert first["export_stage"] == "figures" and first["error_type"] == "PermissionError"
+    assert sorted(path.name for path in (target / "samples").iterdir()) == ["0002"]
     assert _json(target / second["report_directory"] / "report.json")["status"] == "PASS"
     assert (target / second["figures"][0]).is_file()
     assert (target / "errors.jsonl").is_file()
+
+
+def test_report_staging_keeps_old_files_if_a_writer_fails(tmp_path, monkeypatch):
+    import echem_screening.aesw.export as reports
+
+    path = write_synthetic_acquisition(tmp_path / "input.csv", lsv())
+    target = tmp_path / "reports"
+    result = analyze_esw_file(path)
+    written = export_esw_result(result, target, ("json", "xlsx"))
+    previous = {path: path.read_bytes() for path in written}
+
+    def locked(*args):
+        raise PermissionError("cannot save workbook")
+
+    monkeypatch.setattr(reports, "_xlsx", locked)
+    with pytest.raises(RuntimeError, match="cannot save workbook"):
+        export_esw_result(result, target, ("json", "xlsx"))
+    assert {path: path.read_bytes() for path in written} == previous
+    assert not list(tmp_path.glob(".aesw-*"))
 
 
 def test_batch_reruns_keep_existing_sample_reports(tmp_path):
@@ -249,3 +272,22 @@ def test_cli_single_and_batch_load_yaml_and_report_failure_without_abort(tmp_pat
     config.write_text("mode: current\n", encoding="utf-8")
     invalid = _cli("file", valid, "-c", config)
     assert invalid.returncode == 2 and "current_threshold_a" in invalid.stderr
+
+
+@pytest.mark.parametrize(("command", "artifact"), [("file", "report.json"), ("batch", "summary.json")])
+def test_cli_will_not_replace_its_configuration_through_an_output_alias(tmp_path, command, artifact):
+    source = tmp_path / "sources"
+    source.mkdir()
+    acquisition = write_synthetic_acquisition(source / "scan.csv", lsv())
+    real = tmp_path / "reports"
+    real.mkdir()
+    config = real / artifact
+    config.write_text("plotting: {enabled: false}\n", encoding="utf-8")
+    original = config.read_bytes()
+    alias = tmp_path / "alias"
+    alias.mkdir()
+    outcome = _cli(command, acquisition if command == "file" else source, "-c", config, "-o",
+                   alias / ".." / real.name, "--format", "json")
+    assert outcome.returncode == 2 and "would replace an input or configuration" in outcome.stderr
+    assert config.read_bytes() == original
+    assert set(real.iterdir()) == {config}

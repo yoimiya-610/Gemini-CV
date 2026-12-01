@@ -23,6 +23,20 @@ def intersect(a: Interval, b: Interval) -> Interval | None:
     return (lo, hi) if hi > lo else None
 
 
+def background_intervals(x: FloatArray, y: FloatArray, tolerance: float) -> tuple[Interval, ...]:
+    """Find intervals inside a symmetric band on the piecewise-linear signal."""
+    outside = sorted((*threshold_intervals(x, y, tolerance), *threshold_intervals(x, -y, tolerance)))
+    inside = []
+    start = float(x[0])
+    for lo, hi in outside:
+        if lo > start:
+            inside.append((start, lo))
+        start = max(start, hi)
+    if start < x[-1]:
+        inside.append((start, float(x[-1])))
+    return tuple(inside)
+
+
 def width_within(intervals: tuple[Interval, ...], domain: Interval) -> float:
     lo, hi = domain
     return sum(max(0.0, min(hi, end) - max(lo, start)) for start, end in intervals)

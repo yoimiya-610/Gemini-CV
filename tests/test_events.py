@@ -5,6 +5,7 @@ import pytest
 from scipy.special import erf
 
 from echem_screening.aesw import AESWConfig, ReactionClass, Status, analyze_esw, classify_events, prepare_branch
+from echem_screening.aesw.intervals import background_intervals
 from echem_screening.preprocess import ScanDirection, split_scan_branches
 
 from .synthetic import PEAK_CENTER_V, PEAK_HEIGHT, PEAK_SIGMA_V, SCAN_RATE_V_S, gaussian, lsv, wall
@@ -142,3 +143,35 @@ def test_terminal_cutoff_is_ambiguous(signal):
     assert branch.sustained.candidate_v is not None
     assert branch.sustained.potential_v is None
     assert branch.sustained.limit is None
+
+
+def test_background_band_is_interpolated_before_taking_magnitude():
+    interval, = background_intervals(np.array([0., .1]), np.array([-2., 2.]), 1.)
+    assert interval == pytest.approx((.025, .075))
+
+
+@pytest.mark.parametrize("direction", list(ScanDirection))
+def test_terminal_dropout_withholds_sustained_boundary_but_keeps_first(direction):
+    data = lsv(lambda x: np.minimum(wall(x, start=.71, slope=9), .76) - gaussian(
+        x, center=1.299, sigma=.003, height=1.), step_v=.001, direction=direction)
+    branch = analyze_esw(data).cycles[0].branches[0]
+    event, = branch.events
+    assert event.terminal_dropout and event.classification is ReactionClass.AMBIGUOUS
+    assert branch.first.status is Status.PASS
+    assert branch.first.potential_v == pytest.approx(data.potential_v[0] + direction.sign * (.71 + .1 / 9), abs=.001)
+    assert branch.sustained.status is Status.REVIEW
+    assert branch.sustained.potential_v is branch.sustained.limit is None
+    assert "below the recovery level" in branch.sustained.reason
+
+
+def test_continuous_confirmation_starts_after_short_bridged_precursor():
+    data = lsv(lambda x: np.minimum(wall(x, start=.68, slope=10), .78) - gaussian(
+        x, center=.718, sigma=.004, height=1.), step_v=.001)
+    branch = analyze_esw(data).cycles[0].branches[0]
+    event, = branch.events
+    first, second = event.threshold_intervals
+    assert first.width_v < .03
+    assert event.wall_onset_candidate_v == pytest.approx(first.start_v)
+    assert branch.first.status is Status.REVIEW and branch.first.candidate_v == pytest.approx(first.start_v)
+    assert branch.sustained.status is Status.PASS
+    assert branch.sustained.potential_v == branch.sustained.candidate_v == pytest.approx(second.start_v)

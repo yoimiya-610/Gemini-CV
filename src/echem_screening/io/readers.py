@@ -5,7 +5,7 @@ import io
 import re
 import shlex
 from collections.abc import Iterable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from numbers import Real
 from pathlib import Path
 from unicodedata import normalize
@@ -15,7 +15,7 @@ from zipfile import BadZipFile
 import numpy as np
 
 from .config import InputConfig, MissingPolicy
-from .models import ElectrochemData, ExperimentMetadata, FloatArray
+from .models import ElectrochemData, ExperimentMetadata, FloatArray, _reference_key
 from .units import CANONICAL_UNITS, METADATA_FIELDS, REQUIRED_FIELDS, unit_factor
 
 SUPPORTED_SUFFIXES = frozenset({".csv", ".txt", ".xlsx"})
@@ -35,6 +35,7 @@ _FIELD_BY_ALIAS = {alias: field for field, aliases in _ALIASES.items() for alias
 _NUMERIC_FIELDS = tuple(CANONICAL_UNITS)
 _MISSING = frozenset({"", "na", "n/a", "nan", "null", "<na>", "--"})
 _BRACKET_UNIT = re.compile(r"(.*?)[\[(]\s*([^()[\]]+?)\s*[\])]$")
+_VOLTAGE_REFERENCE = re.compile(r"(\S+)\s+vs\.?\s+(.+)", re.IGNORECASE)
 _NUMBER = re.compile(r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?", flags=re.ASCII)
 _SLASH_UNIT = re.compile(r"[A-Za-zµμΩΩω0-9^²³·⋅.−_ /+-]+")
 
@@ -186,21 +187,41 @@ def _text_records(text: str, delimiter: str, row_offset: int) -> Iterable[tuple[
             yield row, tuple(values)
 
 
-def _whitespace_header(values: tuple[str, ...]) -> tuple[str, ...]:
-    grouped: list[str] = []
-    for value in values:
-        if grouped and value.startswith(("(", "[")) and value.endswith((")", "]")):
-            grouped[-1] += f" {value}"
-        else:
-            grouped.append(value)
-    return tuple(grouped)
+def _whitespace_header(values: tuple[str, ...], config: InputConfig) -> tuple[str, ...]:
+    explicit = {name for field in _ALIASES if (name := getattr(config.columns, field)) is not None}
+    longest = max(len(label.split()) for label in (*_FIELD_BY_ALIAS, *explicit)) + 1
+    tokens = []
+    index = 0
+    while index < len(values):
+        start = index
+        index += 1
+        if values[start].startswith(("(", "[")):
+            end_marker = ")" if values[start].startswith("(") else "]"
+            while index < len(values) and not values[index - 1].endswith(end_marker):
+                index += 1
+        tokens.append(" ".join(values[start:index]))
+
+    headers = []
+    index = 0
+    while index < len(tokens):
+        stop = index + 1
+        for end in range(min(index + longest, len(tokens)), index, -1):
+            label = " ".join(tokens[index:end])
+            if label in explicit or _name(label) in _FIELD_BY_ALIAS:
+                stop = end
+                break
+        if stop < len(tokens) and tokens[stop].startswith(("(", "[")):
+            stop += 1
+        headers.append(" ".join(tokens[index:stop]))
+        index = stop
+    return tuple(headers)
 
 
 def _suffix_unit(label: str, field: str) -> str | None:
     # Explicitly mapped instrument columns can have nonstandard names and a standard unit suffix.
     for separator in re.finditer(r"[/_ ]", label):
         candidate = label[separator.end():].strip()
-        if candidate and _supports_unit(field, candidate):
+        if candidate and _supports_unit(field, _voltage_reference(field, candidate)[0]):
             return candidate
     return None
 
@@ -215,6 +236,12 @@ def _supports_unit(field: str, unit: str | None) -> bool:
     return True
 
 
+def _voltage_reference(field: str | None, unit: str | None) -> tuple[str | None, str | None]:
+    if field in {"potential", "ocp"} and unit and (match := _VOLTAGE_REFERENCE.fullmatch(unit)):
+        return match[1], match[2].strip()
+    return unit, None
+
+
 def _guess_delimiter(text: str, config: InputConfig) -> str:
     best = None
     for delimiter in (",", "\t", ";", "|", "whitespace"):
@@ -224,13 +251,14 @@ def _guess_delimiter(text: str, config: InputConfig) -> str:
         except (StopIteration, DataReadError):
             continue
         if delimiter == "whitespace":
-            header = _whitespace_header(header)
+            header = _whitespace_header(header, config)
         if len(header) < 2:
             continue
         names = set(label.strip() for label in header)
         identified = set()
         for label in header:
             field, unit = _header_info(label)
+            unit, _ = _voltage_reference(field, unit)
             if field in REQUIRED_FIELDS and (unit is None or _supports_unit(field, unit)):
                 identified.add(field)
         recognizable = {field for field in REQUIRED_FIELDS if (
@@ -254,15 +282,15 @@ def _guess_delimiter(text: str, config: InputConfig) -> str:
     return best[1]
 
 
-def _build_table(records: Iterable[tuple[int, tuple]], *, whitespace: bool = False, **details) -> _Table:
+def _build_table(records: Iterable[tuple[int, tuple]], *, whitespace_config: InputConfig | None = None, **details) -> _Table:
     records = iter(records)
     try:
         _, header_cells = next(records)
     except StopIteration:
         raise DataReadError("EMPTY_FILE", "no header or data rows were found") from None
     header = tuple(str(cell).strip() if cell is not None else "" for cell in header_cells)
-    if whitespace:
-        header = _whitespace_header(header)
+    if whitespace_config is not None:
+        header = _whitespace_header(header, whitespace_config)
     rows = []
     source_rows = []
     for row, values in records:
@@ -286,7 +314,7 @@ def _read_text(path: Path, config: InputConfig) -> _Table:
     if not text.strip():
         raise DataReadError("EMPTY_FILE", "no header or data rows were found")
     delimiter = config.delimiter or _guess_delimiter(text, config)
-    return _build_table(_text_records(text, delimiter, config.skip_rows), whitespace=delimiter == "whitespace",
+    return _build_table(_text_records(text, delimiter, config.skip_rows), whitespace_config=config if delimiter == "whitespace" else None,
                         delimiter=delimiter, encoding=encoding)
 
 
@@ -322,7 +350,7 @@ def _worksheet_records(rows: Iterable[tuple[int, tuple]]) -> Iterable[tuple[int,
             yield row, values[:end]
 
 
-def _unit_for(label: str, field: str, config: InputConfig) -> tuple[str, float, bool]:
+def _unit_for(label: str, field: str, config: InputConfig) -> tuple[str, float, bool, str | None]:
     declared = getattr(config.units, field)
     detected_field, observed = _header_info(label)
     if detected_field not in (None, field) and observed is not None:
@@ -337,20 +365,21 @@ def _unit_for(label: str, field: str, config: InputConfig) -> tuple[str, float, 
                 suffix = label.split("/", 1)[1].strip()
                 if _SLASH_UNIT.fullmatch(suffix):
                     observed = suffix
+    observed, reference = _voltage_reference(field, observed)
     try:
         observed_factor = None if observed is None else unit_factor(field, observed)
         if declared is not None:
             factor = unit_factor(field, declared)
             if observed_factor is not None and observed_factor != factor:
                 raise DataReadError("UNIT_CONFLICT", f"configured unit {declared!r} conflicts with {observed!r} in column {label!r}")
-            return declared, factor, False
+            return declared, factor, False, reference
         if observed_factor is not None:
-            return observed, observed_factor, False
+            return observed, observed_factor, False, reference
     except ValueError as error:
         if isinstance(error, DataReadError):
             raise
         raise DataReadError("INVALID_UNIT", f"{error} (column {label!r})") from error
-    return CANONICAL_UNITS[field], 1.0, field != "cycle"
+    return CANONICAL_UNITS[field], 1.0, field != "cycle", reference
 
 
 def _is_missing(value: object) -> bool:
@@ -403,7 +432,7 @@ def _metadata(table: _Table, indices: dict[str, int], numeric: dict[str, FloatAr
                 values[attribute] = float(present[0])
                 continue
         else:
-            present = set()
+            present = {}
             for row, cells in zip(table.source_rows, table.rows):
                 cell = cells[index]
                 if _is_missing(cell):
@@ -411,11 +440,12 @@ def _metadata(table: _Table, indices: dict[str, int], numeric: dict[str, FloatAr
                 if not isinstance(cell, str):
                     raise DataReadError("INVALID_METADATA", f"row {row}, column {table.header[index]!r} must contain text")
                 text = cell.strip()
-                present.add(text.casefold() if field == "ir_compensation_status" else text)
+                key = _reference_key(text) if field == "reference_electrode" else text.casefold()
+                present.setdefault(key, text if field == "reference_electrode" else key)
             if len(present) > 1:
                 raise DataReadError("INCONSISTENT_METADATA", f"column {table.header[index]!r} varies within the acquisition")
             if present:
-                values[attribute] = present.pop()
+                values[attribute] = next(iter(present.values()))
                 continue
         warnings.append(f"METADATA_COLUMN_EMPTY: {field} has no supplied values in the file.")
     try:
@@ -438,19 +468,32 @@ def read_electrochem_file(file_path: str | Path, config: InputConfig = InputConf
     source_units = {}
     numeric = {}
     assumed = []
+    references = {}
     for field in _NUMERIC_FIELDS:
         if field not in indices:
             continue
         index = indices[field]
-        unit, factor, implicit = _unit_for(table.header[index], field, config)
+        unit, factor, implicit, reference = _unit_for(table.header[index], field, config)
         source_units[field] = unit
         numeric[field] = _numeric_column(table, index, factor, config)
         if implicit:
             assumed.append(f"{field}={unit}")
+        if reference is not None:
+            references[field] = reference
     metadata, warnings = _metadata(table, indices, numeric)
+    measured_reference = metadata.reference_electrode or references.get("potential")
+    if measured_reference is not None:
+        for field, reference in references.items():
+            if _reference_key(measured_reference) != _reference_key(reference):
+                raise DataReadError("METADATA_CONFLICT", f"{field} header reference {reference!r} disagrees with {measured_reference!r}")
+        if metadata.reference_electrode is None:
+            metadata = replace(metadata, reference_electrode=measured_reference)
     if assumed:
         warnings.append(f"INPUT_UNITS_DEFAULTED: unitless column headers use canonical units ({', '.join(assumed)}).")
 
+    if "cycle" in numeric and np.all(np.isnan(numeric["cycle"])):
+        del numeric["cycle"]
+        warnings.append("CYCLE_COLUMN_EMPTY: cycle numbers will be inferred from the scan.")
     sample_fields = (*REQUIRED_FIELDS, "cycle") if "cycle" in numeric else REQUIRED_FIELDS
     missing = np.logical_or.reduce([~np.isfinite(numeric[field]) for field in sample_fields])
     dropped = tuple(table.source_rows[i] for i in np.flatnonzero(missing))
