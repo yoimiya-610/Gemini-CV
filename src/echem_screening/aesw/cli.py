@@ -35,12 +35,13 @@ def main(argv: list[str] | None = None) -> int:
     logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(message)s")
     try:
         config = load_config(args.config) if args.config is not None else AESWConfig()
+        protected = set() if args.config is None else {args.config.resolve()}
         formats = _formats(args.formats or tuple(ExportFormat))
         if args.command == "file":
             output = args.output if args.output is not None else args.path.with_name(f"{args.path.name}.aesw")
-            return _file(args.path, config, output, formats)
+            return _file(args.path, config, output, formats, protected)
         output = args.output if args.output is not None else args.path / "aesw_results"
-        report = run_esw_batch(args.path, config, output, formats)
+        report = run_esw_batch(args.path, config, output, formats, protected_paths=protected)
         print(f"Processed {report.file_count} file(s), {report.failed_count} failed, {report.error_count} file or export error(s). Reports: {output}")
         return int(report.failed_count > 0)
     except (OSError, RuntimeError, ValueError, YAMLError) as error:
@@ -49,15 +50,15 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
 
-def _file(path: Path, config: AESWConfig, output: Path, formats: tuple[ExportFormat, ...]) -> int:
+def _file(path: Path, config: AESWConfig, output: Path, formats: tuple[ExportFormat, ...], protected: set[Path]) -> int:
     try:
         result = analyze_esw_file(path, config)
     except DataReadError as error:
         item = BatchItem(path, error=FileError(error.code, type(error).__name__, str(error)))
-        _export_error(item, output, formats, config)
+        _export_error(item, output, formats, config, protected)
         print(f"{path}: [{error.code}] {error}. Report: {output}", file=sys.stderr)
         return 1
-    export_esw_result(result, output, formats)
+    export_esw_result(result, output, formats, protected_paths=protected)
     print(f"{path}: {result.status.value}. Reports: {output}")
     if result.status is Status.FAIL:
         print(result.recommended_action, file=sys.stderr)

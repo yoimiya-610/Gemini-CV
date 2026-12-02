@@ -59,7 +59,11 @@ print(streamed.file_count, streamed.failed_count)
 | `run_esw_batch(directory, config, output_directory, formats=...)` | `BatchExportResult`。边分析边导出，内存中保留汇总数据 |
 | `read_electrochem_file(file_path, config=InputConfig())` | `ReadResult`，包含 `data` 和 `report`。供 Fc/Fc⁺ 等其他分析使用 |
 
-报告按文件发布。批量按样品隔离读取、分析和导出错误。`failed_count` 含所有 `FAIL`，`error_count` 统计带错误码的流程异常。批量输出目录与输入目录分开使用；重复向同一批量输出目录运行时，更新汇总表并分配新的样品子目录，保留既有样品报告。
+单样品的图件与报告先写入临时目录。批次的汇总文件和 `errors.jsonl` 也作为一组暂存。覆盖已有文件前会备份，发布中途失败时恢复已替换的文件并移除本次新增的文件。如果回滚也遇到文件锁，错误会指出备份目录。
+
+批量导出的单个样品失败时，程序清理该样品新分配的目录，并在汇总中记录 `export_stage`。`failed_count` 含所有 `FAIL`，`error_count` 统计带错误码的流程异常。批量输出目录与输入目录分开使用。重复运行时分配新的样品子目录，并保留既有样品报告。CLI 检查配置文件与最终输出路径是否冲突。Python 调用者可通过 `export_esw_result` 或 `run_esw_batch` 的 `protected_paths` 指定额外的受保护路径。
+
+XLSX 按名称或零基索引选择数据工作表。指定图表页时返回 `INVALID_SHEET`，并列出可选的数据工作表。
 
 ### 查看结果
 
@@ -82,6 +86,8 @@ print(report["schema_version"], report["figures"])
 ```
 
 主要字段包括 `first_window`、`sustained_window`、`local_peaks`、`method_results`、`confidence_score`、`status`、`warnings`、`recommended_action`、`reference_electrode`、`analysis_config`。`cycles` 保留每个分支的预处理序列及 `first_method_results`、`sustained_method_results`，`cycle_comparisons` 记录跨圈变化。边界对象分别记录确认值 `potential_v`、复核候选 `candidate_v` 和单侧 `limit`。JSON 以 `null` 表示无确定值，CSV 和 XLSX 对应为空单元格。
+
+事件保留 `threshold_intervals` 和独立的 `wall_onset_candidate_v`。`terminal_dropout` 记录已具备持续观测宽度但在扫描或恒电位保持末端低于恢复阈值的事件。保持阶段的末次采样用于检查持续反应，首次起点仍依据电位扫描。`max_discarded_fraction` 应用于恒电位保持以前的扫描点。末端掉流时持续边界留空，并保留方向诊断与可确认的首次起点。
 
 `raw_data` 和 `BranchResult.prepared` 在 Python 对象中提供原始采集与诊断数组。结构化文件侧重结果和拟合诊断，输入文件报告及峰表包含源文件和对应原始行号。CSV 一览为 `report.csv`，明细分表包括 `events.csv`、`peaks.csv`、`methods.csv`、`quality.csv`、`sensitivity.csv`、`cycles.csv` 和 `cycle_comparisons.csv` 等；XLSX 将同类表写入独立工作表。
 

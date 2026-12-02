@@ -30,6 +30,8 @@ uv run aesw batch examples/data -c configs/aesw.default.yaml -o reports/batch
 
 CSV/TXT 自动识别逗号、分号、制表符、竖线和空白分隔。支持 UTF BOM、UTF-8、GB18030 和显式编码。XLSX 默认读取第一张工作表，可按名称或从零开始的索引选择。表头可写成 `Time (ms)`、`Ewe/mV`、`<I>/µA`。无单位提示时使用规范单位并记录警告。元数据可在列中只填一次，也可通过 YAML 提供。文件与配置同时提供的值需一致。
 
+多词仪器表头可以与空白分隔一起使用。`Potential (mV vs Li/Li+)` 同时声明电位单位和参比。空的可选循环列允许从扫描推断圈号。部分缺失的循环列按 `missing_policy` 处理。
+
 ```yaml
 metadata:
   electrode_area_cm2: 0.37  # 示例值，分析真实样品时填写实测面积。
@@ -60,6 +62,8 @@ threshold:
 - **B 法**使用背景区一阶导数的中位数和 MAD，确定导数显著增加的位置。**C 法**根据稳定背景与可信线性增长段的两条切线交点给出起点。各方法独立留档，电位差超出默认 100 mV 时触发复核。
 - **事件分割**保留每个跨阈区间。`LOCAL_PEAK` 有明确峰后恢复，`SUSTAINED_REACTION` 有末端持续偏离及反向回溯证据。`OVERLAPPED` 表示曲率、包络和拟合提示局部峰叠加在持续反应上。`AMBIGUOUS` 表示现有观测不足以可靠分类。
 - **峰形与电荷**使用峰顶部的局部二次拟合估计连续峰位，保存离散索引、突出度、宽度和恢复信息。事件电荷在原采样时间上积分，保留氧化与还原的符号。普通峰宽按突出度的相对高度计算，FWHM 取半突出度。
+
+短间断前的反向回溯起点保存在事件的 `wall_onset_candidate_v` 中。确认边界使用满足连续宽度的 A 法起点。长持续反应在末端掉到恢复阈值以下时，持续边界进入 `REVIEW`，满足 A 法与质量要求的首次起点仍可报告。
 
 | 概念 | 本项目中的含义 |
 |---|---|
@@ -108,5 +112,7 @@ uv run --locked --python 3.13 pytest -q
 ```
 
 合成验收覆盖要求的 14 类场景，包括独立峰、峰壁重叠、噪声、短扫描和非法输入。验收数据目录包含每个用例的输入文件、对应 YAML 和预期结果。模拟结果用于检验已知真值下的数值行为。真实体系需要按电极、参比、扫速、温度和重复实验条件验证阈值与分类。自动背景可能把从扫描开始就缓慢增长的信号归入漂移，已知稳定区或独立空白对照可帮助约束背景。连续峰位的可用精度受采样密度、噪声和峰形影响。CV 反向分支会继承上一分支的反应历史，相关提示保留在报告中。 [验收用例清单](examples/acceptance_data/configs/manifest.yaml)
+
+共享输入的运行方式及两仓库数值对照见 [GPT-CV 合成交叉验证](https://github.com/yoimiya-610/GPT-CV/blob/5d7b9e5e02af6729a9b461b72ca35362524db48e/docs/cross_validation.md)。
 
 [Python API](docs/api.md) · [模拟数据与示例分析报告](examples/analysis_report.md) · [默认配置](configs/aesw.default.yaml)

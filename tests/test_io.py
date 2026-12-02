@@ -3,6 +3,7 @@ from dataclasses import replace
 import numpy as np
 import pytest
 from openpyxl import Workbook
+from openpyxl.chart import LineChart, Reference
 
 from echem_screening.aesw import AESWConfig, analyze_esw_file, load_config
 from echem_screening.io import (
@@ -103,6 +104,30 @@ def test_workbook_uses_named_sheet_and_preserves_sparse_row_locations(tmp_path):
     assert failure.value.code == "INVALID_SHEET"
 
 
+def test_workbook_selection_ignores_chart_sheets_by_index_and_name(tmp_path):
+    path = tmp_path / "instrument.xlsx"
+    workbook = Workbook()
+    data = workbook.active
+    data.title = "Acquisition"
+    data.append(("time/s", "potential/V", "current/A"))
+    data.append((0, .8, 1e-5))
+    data.append((1, .9, 2e-5))
+    chart = LineChart()
+    chart.add_data(Reference(data, min_col=3, min_row=1, max_row=3), titles_from_data=True)
+    workbook.create_chartsheet("Preview", index=0).add_chart(chart)
+    workbook.save(path)
+    workbook.close()
+
+    for selection in (0, "Acquisition"):
+        loaded = read_electrochem_file(path, InputConfig(sheet=selection))
+        assert loaded.report.sheet == "Acquisition"
+        assert loaded.report.source_rows == (2, 3)
+        np.testing.assert_allclose(loaded.data.current_a, [1e-5, 2e-5])
+    with pytest.raises(DataReadError, match="Preview.*Acquisition") as error:
+        read_electrochem_file(path, InputConfig(sheet="Preview"))
+    assert error.value.code == "INVALID_SHEET"
+
+
 def test_configured_alias_resolves_ambiguous_mapping_and_preserves_signal_dimension(tmp_path):
     path = tmp_path / "select.csv"
     path.write_text("time,voltage,current (A),I/mA,current density (mA/cm²)\n0,0.8,0.5,2,4\n1,0.9,0.6,3,5\n", encoding="utf-8")
@@ -192,3 +217,53 @@ def test_invalid_unit_configuration_is_rejected_when_yaml_is_loaded(tmp_path):
     cfg.write_text("input:\n  units: {potential: mA}\n", encoding="utf-8")
     with pytest.raises(ValueError, match="unit.*for potential"):
         load_config(cfg)
+
+
+def test_empty_optional_cycle_column_does_not_drop_measurements(tmp_path):
+    path = tmp_path / "cycles.csv"
+    path.write_text("time/s,potential/V,current/A,cycle\n0,0.8,0.0001,\n1,0.81,0.0002,NA\n", encoding="utf-8")
+    loaded = read_electrochem_file(path)
+    assert loaded.data.cycle is None
+    assert loaded.report.source_rows == (2, 3)
+    assert any(warning.startswith("CYCLE_COLUMN_EMPTY") for warning in loaded.report.warnings)
+    path.write_text("time/s,potential/V,current/A,cycle\n0,0.8,0.0001,1\n1,0.81,0.0002,\n", encoding="utf-8")
+    with pytest.raises(DataReadError, match="row 3 is missing cycle") as error:
+        read_electrochem_file(path)
+    assert error.value.code == "MISSING_DATA"
+
+
+@pytest.mark.parametrize("delimiter", [",", "   "])
+def test_multiword_headers_parse_units_and_voltage_reference(tmp_path, delimiter):
+    path = tmp_path / "annotated.txt"
+    header = delimiter.join(("Elapsed time (ms)", "Working electrode potential (mV vs Li/Li+)",
+                             "Working electrode current (µA)"))
+    rows = [delimiter.join(row) for row in (("0", "800", "2"), ("250", "910", "3"))]
+    path.write_text("\n".join([header, *rows]), encoding="utf-8")
+    loaded = read_electrochem_file(path)
+    assert loaded.report.delimiter == ("," if delimiter == "," else "whitespace")
+    assert loaded.report.source_units == {"time": "ms", "potential": "mV", "current": "μA"}
+    assert loaded.data.metadata.reference_electrode == "Li/Li+"
+    np.testing.assert_allclose(loaded.data.time_s, [0, .25])
+    np.testing.assert_allclose(loaded.data.potential_v, [.8, .91])
+    np.testing.assert_allclose(loaded.data.current_a, [2e-6, 3e-6])
+    assert loaded.report.source_rows == (2, 3)
+
+
+def test_reference_and_unit_conflicts_are_reported_through_file_api(tmp_path):
+    path = tmp_path / "reference.csv"
+    path.write_text("time/s,potential (mV vs Li/Li+),current/A,reference electrode\n"
+                    "0,800,0.0001,li/Li+\n1,810,0.0002,Li/Li+\n", encoding="utf-8")
+    config = AESWConfig(metadata=ExperimentMetadata(reference_electrode="Li/Li+"))
+    assert analyze_esw_file(path, config).reference_electrode == "li/Li+"
+    config = replace(config, metadata=ExperimentMetadata(reference_electrode="LTO"))
+    with pytest.raises(DataReadError, match="reference_electrode") as error:
+        analyze_esw_file(path, config)
+    assert error.value.code == "METADATA_CONFLICT"
+    with pytest.raises(DataReadError, match="configured unit") as error:
+        read_electrochem_file(path, InputConfig(units=InputUnits(potential="V")))
+    assert error.value.code == "UNIT_CONFLICT"
+    path.write_text("time/s,potential (mV vs Li/Li+),current/A,OCP (V vs LTO)\n"
+                    "0,800,0.0001,0.8\n1,810,0.0002,0.8\n", encoding="utf-8")
+    with pytest.raises(DataReadError, match="ocp header reference") as error:
+        read_electrochem_file(path)
+    assert error.value.code == "METADATA_CONFLICT"
