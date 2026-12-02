@@ -327,10 +327,13 @@ def _read_xlsx(path: Path, config: InputConfig) -> _Table:
     except (InvalidFileException, BadZipFile, KeyError, ValueError, ParseError) as error:
         raise DataReadError("INVALID_WORKBOOK", f"cannot read the XLSX workbook: {error}") from error
     try:
+        worksheets = workbook.worksheets
+        names = [sheet.title for sheet in worksheets]
         try:
-            sheet = workbook[config.sheet] if isinstance(config.sheet, str) else workbook.worksheets[config.sheet]
-        except (KeyError, IndexError) as error:
-            raise DataReadError("INVALID_SHEET", f"worksheet {config.sheet!r} not found; available: {workbook.sheetnames}") from error
+            index = names.index(config.sheet) if isinstance(config.sheet, str) else config.sheet
+            sheet = worksheets[index]
+        except (ValueError, IndexError) as error:
+            raise DataReadError("INVALID_SHEET", f"worksheet {config.sheet!r} not found; available: {names}") from error
         # Recompute dimensions so incorrect worksheet metadata cannot hide data columns.
         sheet.reset_dimensions()
         rows = enumerate(sheet.iter_rows(min_row=config.skip_rows + 1, values_only=True), start=config.skip_rows + 1)

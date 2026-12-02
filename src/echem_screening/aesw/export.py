@@ -3,9 +3,9 @@
 import csv
 import json
 import logging
-import os
 import shutil
 from collections.abc import Iterable, Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass, fields, is_dataclass
 from enum import StrEnum
 from math import isfinite
@@ -15,7 +15,7 @@ from tempfile import TemporaryDirectory
 import numpy as np
 
 from ..io import InputReport
-from ..io._paths import atomic_output_path, check_output_path
+from ..io._paths import PublicationRecoveryError, atomic_output_path, check_output_path, publish_output_group
 from .batch import BatchItem, BatchResult, FileError, _analyze_items, _batch_paths
 from .config import AESWConfig
 from .figures import export_esw_plots
@@ -352,6 +352,15 @@ def _report_paths(directory: Path, basename: str, formats: tuple[ExportFormat, .
     return paths + tuple(directory / f"{name}.csv" for name in details) if ExportFormat.CSV in formats else paths
 
 
+@contextmanager
+def _staged_report(directory: Path) -> Iterator[Path]:
+    resolved = directory.resolve()
+    parent = resolved if resolved.is_dir() else resolved.parent
+    parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(prefix=".aesw-", dir=parent) as staging:
+        yield Path(staging)
+
+
 class _SampleExportError(RuntimeError):
     def __init__(self, stage: str, error: Exception):
         super().__init__(str(error) or type(error).__name__)
@@ -374,11 +383,7 @@ def export_esw_result(result: AESWResult, output_directory: str | Path,
         check_output_path(path, protected)
     document = _result_document(result, source) if ExportFormat.JSON in selected else None
     tables = _sample_tables(result, source) if any(option is not ExportFormat.JSON for option in selected) else None
-    resolved = directory.resolve()
-    parent = resolved if resolved.is_dir() else resolved.parent
-    parent.mkdir(parents=True, exist_ok=True)
-    with TemporaryDirectory(prefix=".aesw-", dir=parent) as staging:
-        stage = Path(staging)
+    with _staged_report(directory) as stage:
         step = "figures"
         try:
             figures = export_esw_plots(result, stage / "figures") if result.analysis_config.plotting.enabled else ()
@@ -392,17 +397,10 @@ def export_esw_result(result: AESWResult, output_directory: str | Path,
                 tables["summary"][0]["figures"] = links
             reports = _write_report(stage, "report", selected, document, tables)
             step = "publication"
-            if not directory.exists() and not directory.is_symlink():
-                stage.rename(resolved)
-            else:
-                for path in (*figures, *reports):
-                    destination = directory / path.relative_to(stage)
-                    destination.parent.mkdir(parents=True, exist_ok=True)
-                    check_output_path(destination, protected)
-                    os.replace(path, destination)
+            publish_output_group(stage, directory, (*figures, *reports), protected)
+            return tuple(directory / path.relative_to(stage) for path in (*reports, *figures))
         except Exception as error:
             raise _SampleExportError(step, error) from error
-    return tuple(directory / path.relative_to(stage) for path in (*reports, *figures))
 
 
 def _check_sample_destination(source: Path, output: Path) -> None:
@@ -415,15 +413,23 @@ def _export_error(item: BatchItem, directory: Path, formats: tuple[ExportFormat,
                   protected: set[Path]) -> tuple[Path, ...]:
     source, error = item.source_path, item.error
     _check_sample_destination(source, directory)
+    protected = protected | {source.resolve()}
     for path in _report_paths(directory, "report", formats, _DETAIL_COLUMNS):
-        check_output_path(path, protected | {source.resolve()})
+        check_output_path(path, protected)
     row = _error_summary(source, error)
     document = {"schema_version": SCHEMA_VERSION} | _identity(source) | {
         "status": "FAIL", "error": _plain(error), "analysis_config": _plain(config),
     }
     tables = {"summary": [row]} | {key: [] for key in _DETAIL_COLUMNS}
     tables["config"] = _config_rows(config)
-    return _write_report(directory, "report", formats, document, tables)
+    with _staged_report(directory) as stage:
+        step = "report"
+        try:
+            reports = _write_report(stage, "report", formats, document, tables)
+            step = "publication"
+            return publish_output_group(stage, directory, reports, protected)
+        except Exception as error:
+            raise _SampleExportError(step, error) from error
 
 
 @dataclass(frozen=True, slots=True)
@@ -474,13 +480,13 @@ def _export_batch_items(directory: Path, items: Iterable[BatchItem], config: AES
             files = (_export_error(item, sample_directory, formats, config, protected) if item.error
                      else export_esw_result(item.result, sample_directory, formats, protected_paths=protected))
         except Exception as error:
-            if created:
+            original = error.original if isinstance(error, _SampleExportError) else error
+            if created and not isinstance(original, PublicationRecoveryError):
                 try:
                     shutil.rmtree(sample_directory)
                 except OSError as cleanup_error:
                     _LOGGER.warning("Could not remove incomplete sample %s: %s", sample_directory, cleanup_error)
             _LOGGER.warning("%s [EXPORT_ERROR] %s", item.source_path, error)
-            original = error.original if isinstance(error, _SampleExportError) else error
             step = error.stage if isinstance(error, _SampleExportError) else "report" if created else "destination"
             row.update(status="FAIL", error_code="EXPORT_ERROR", export_stage=step,
                        error_type=type(original).__name__, error_message=str(error))
@@ -496,12 +502,13 @@ def _export_batch_items(directory: Path, items: Iterable[BatchItem], config: AES
     tables = {"summary": summaries, "errors": errors, "config": _config_rows(config)}
     document = {"schema_version": SCHEMA_VERSION, "directory": directory, "file_count": len(summaries),
                 "error_count": error_count, "failed_count": len(errors), "analysis_config": config, "samples": summaries}
-    artifacts.extend(_write_report(root, "summary", formats, document, tables))
-    log = root / "errors.jsonl"
-    with atomic_output_path(log) as temporary, temporary.open("w", encoding="utf-8", newline="\n") as stream:
-        for error in errors:
-            stream.write(json.dumps(_plain(error), ensure_ascii=False, allow_nan=False) + "\n")
-    artifacts.append(log)
+    with _staged_report(root) as stage:
+        reports = _write_report(stage, "summary", formats, document, tables)
+        log = stage / "errors.jsonl"
+        with log.open("w", encoding="utf-8", newline="\n") as stream:
+            for error in errors:
+                stream.write(json.dumps(_plain(error), ensure_ascii=False, allow_nan=False) + "\n")
+        artifacts.extend(publish_output_group(stage, root, (*reports, log), protected))
     return BatchExportResult(root, len(summaries), error_count, len(errors), tuple(artifacts))
 
 

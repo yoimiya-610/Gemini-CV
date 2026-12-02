@@ -160,7 +160,8 @@ def test_batch_keeps_processing_and_writes_per_file_reports_and_error_log(tmp_pa
     assert "ELECTRODE_AREA_REQUIRED" in " ".join(errors[1]["warnings"])
 
 
-def test_streaming_export_continues_after_one_sample_report_fails(tmp_path, monkeypatch):
+@pytest.mark.parametrize("stage", ["figures", "publication"])
+def test_streaming_export_continues_after_one_sample_report_fails(tmp_path, monkeypatch, stage):
     import echem_screening.aesw.export as reports
 
     source, target = tmp_path / "source", tmp_path / "reports"
@@ -176,12 +177,22 @@ def test_streaming_export_continues_after_one_sample_report_fails(tmp_path, monk
             raise PermissionError("the figure destination is locked")
         return export(result, directory)
 
-    monkeypatch.setattr(reports, "export_esw_plots", with_first_error)
+    replace_file = os.replace
+
+    def lock_first_publication(origin, destination):
+        if destination == target / "samples" / "0001" / "report.json":
+            raise PermissionError("the report destination is locked")
+        return replace_file(origin, destination)
+
+    if stage == "figures":
+        monkeypatch.setattr(reports, "export_esw_plots", with_first_error)
+    else:
+        monkeypatch.setattr(os, "replace", lock_first_publication)
     written = run_esw_batch(source, AESWConfig(), target, "json")
     assert written.file_count == 2 and written.failed_count == 1 and written.error_count == 1
     first, second = _json(target / "summary.json")["samples"]
     assert first["error_code"] == "EXPORT_ERROR" and "report_directory" not in first
-    assert first["export_stage"] == "figures" and first["error_type"] == "PermissionError"
+    assert first["export_stage"] == stage and first["error_type"] == "PermissionError"
     assert sorted(path.name for path in (target / "samples").iterdir()) == ["0002"]
     assert _json(target / second["report_directory"] / "report.json")["status"] == "PASS"
     assert (target / second["figures"][0]).is_file()
@@ -205,6 +216,79 @@ def test_report_staging_keeps_old_files_if_a_writer_fails(tmp_path, monkeypatch)
         export_esw_result(result, target, ("json", "xlsx"))
     assert {path: path.read_bytes() for path in written} == previous
     assert not list(tmp_path.glob(".aesw-*"))
+
+
+def test_sample_publication_rolls_back_existing_and_new_files(tmp_path, monkeypatch):
+    source = write_synthetic_acquisition(tmp_path / "scan.csv", lsv())
+    target = tmp_path / "reports"
+    export_esw_result(analyze_esw_file(source), target, ("json", "xlsx"))
+    previous = {path: path.read_bytes() for path in target.rglob("*") if path.is_file()}
+    write_synthetic_acquisition(source, lsv(np.zeros_like))
+    replace_file = os.replace
+    attempts = []
+
+    def locked(origin, destination):
+        attempts.append(destination)
+        if destination == target / "report.xlsx":
+            raise PermissionError("report.xlsx is locked")
+        return replace_file(origin, destination)
+
+    monkeypatch.setattr(os, "replace", locked)
+    with pytest.raises(RuntimeError, match="report.xlsx is locked") as error:
+        export_esw_result(analyze_esw_file(source), target, ("json", "csv", "xlsx"))
+    assert error.value.stage == "publication"
+    assert target / "report.json" in attempts and target / "report.csv" in attempts
+    assert target / "figures" / "summary.png" in attempts
+    assert {path: path.read_bytes() for path in target.rglob("*") if path.is_file()} == previous
+    assert not (target / ".aesw-publication").exists()
+
+
+def test_publication_preserves_manual_recovery_files_if_rollback_is_locked(tmp_path, monkeypatch):
+    source = write_synthetic_acquisition(tmp_path / "scan.csv", lsv())
+    target = tmp_path / "reports"
+    config = AESWConfig(plotting=replace(AESWConfig().plotting, enabled=False))
+    export_esw_result(analyze_esw_file(source, config), target, ("json", "xlsx"))
+    original = (target / "report.json").read_bytes()
+    backup = target / ".aesw-publication"
+    write_synthetic_acquisition(source, lsv(np.zeros_like))
+    replace_file = os.replace
+
+    def locked(origin, destination):
+        if destination == target / "report.xlsx" or origin.is_relative_to(backup):
+            raise PermissionError("destination is locked")
+        return replace_file(origin, destination)
+
+    monkeypatch.setattr(os, "replace", locked)
+    with pytest.raises(RuntimeError, match="Recovery files are in") as error:
+        export_esw_result(analyze_esw_file(source, config), target, ("json", "xlsx"))
+    assert str(backup) in str(error.value)
+    assert (backup / "report.json").read_bytes() == original
+
+
+@pytest.mark.parametrize("locked_file", ["summary.xlsx", "errors.jsonl"])
+def test_batch_summary_publication_rolls_back_as_a_group(tmp_path, monkeypatch, locked_file):
+    source, target = tmp_path / "input", tmp_path / "reports"
+    source.mkdir()
+    write_synthetic_acquisition(source / "01-first.csv", lsv())
+    config = AESWConfig(plotting=replace(AESWConfig().plotting, enabled=False))
+    run_esw_batch(source, config, target)
+    previous = {path: path.read_bytes() for path in target.iterdir() if path.is_file()}
+    (source / "02-invalid.csv").write_text("time,potential,signal\n0,0.8,1\n1,0.9,2\n", encoding="utf-8")
+    replace_file = os.replace
+    attempted = []
+
+    def locked(origin, destination):
+        attempted.append(destination)
+        if destination == target / locked_file:
+            raise PermissionError(f"{locked_file} is locked")
+        return replace_file(origin, destination)
+
+    monkeypatch.setattr(os, "replace", locked)
+    with pytest.raises(PermissionError, match="is locked"):
+        run_esw_batch(source, config, target)
+    assert target / "summary.json" in attempted
+    assert {path: path.read_bytes() for path in target.iterdir() if path.is_file()} == previous
+    assert _json(target / "samples/0001/report.json")["status"] == "PASS"
 
 
 def test_batch_reruns_keep_existing_sample_reports(tmp_path):

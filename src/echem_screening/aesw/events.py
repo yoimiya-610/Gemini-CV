@@ -11,6 +11,7 @@ from .intervals import Interval, background_intervals, intersect, section, thres
 from .models import PeakFeatures, PotentialSpan, PreparedBranch, ReactionClass, ReactionEvent, Trend
 from .onset import effective_threshold
 from .peaks import detect_wall_overlaps, event_peaks, reaction_charge, resolved_peaks
+from .preprocess import _terminal_hold_samples
 
 
 def _span(branch: PreparedBranch, interval: Interval) -> PotentialSpan:
@@ -123,9 +124,11 @@ def classify_events(
     recovery_ends = np.array([hi for _, hi in at_background])
     above_recovery = threshold_intervals(x, y, recovery_level)
     terminal, terminal_recovery, anchor = _terminal_evidence(above, above_recovery, end, settings)
-    terminal_dropout = bool(anchor is not None and y[-1] < recovery_level)
-    if terminal_dropout:
-        anchor = None
+    # The potential grid retains the first arrival at a held voltage. Use the
+    # final measured current as additional evidence at a constant-potential tail.
+    hold_samples = _terminal_hold_samples(branch.raw, int(branch.advancing_indices[-1]))
+    hold_dropout = hold_samples > 0 and branch.sign * branch.raw_corrected[-1] < recovery_level
+    terminal_dropout = bool(anchor is not None and (y[-1] < recovery_level or hold_dropout))
     groups = _group_intervals(above, settings.max_bridged_dip_v)
     resolved = resolved_peaks(branch, settings, level)
     overlaps = () if anchor is None else detect_wall_overlaps(branch, settings, level, anchor)
@@ -153,7 +156,8 @@ def classify_events(
             ) + tuple(evidence.peak for evidence in attached)
             peak_features = tuple(sorted(peak_features, key=lambda peak: peak.grid_index))
         terminal_group = anchor is not None and index == len(groups) - 1
-        ends_during_dropout = terminal_dropout and index == len(groups) - 1
+        ends_during_dropout = terminal_group and terminal_dropout
+        persistent_tail = terminal_group and not terminal_dropout
         last_peak = peak_features[-1] if peak_features else None
         last_peak_x = float(x[last_peak.grid_index]) if last_peak is not None else None
         observation_end = end if terminal_group else next_start
@@ -176,18 +180,18 @@ def classify_events(
 
         censored = lo == 0.0 and y[0] > level
         wall_candidate = None
-        if ends_during_dropout:
-            classification = ReactionClass.AMBIGUOUS
-            reasons = ("the signal drops below the recovery level at the end of the scan",)
-        elif attached or (terminal_group and overlaps):
+        if attached or (terminal_group and overlaps):
             classification = ReactionClass.OVERLAPPED
             reasons = ("curvature, robust envelope and segmented fits support a local peak on terminal growth",)
             if adjusted_anchor is not None:
                 wall_candidate = branch.to_potential(adjusted_anchor)
+        elif ends_during_dropout:
+            classification = ReactionClass.AMBIGUOUS
+            reasons = ()
         elif recovery is not None:
             classification = ReactionClass.LOCAL_PEAK
             reasons = ("a resolved peak is followed by sustained return near background",)
-        elif terminal_group and not truncated_peak and (
+        elif persistent_tail and not truncated_peak and (
             last_peak_x is None or not _still_falling(x, y, end, last_peak_x, y[last_peak.grid_index], settings)
         ) and not censored:
             classification = ReactionClass.SUSTAINED_REACTION
@@ -202,9 +206,12 @@ def classify_events(
                 reasons += ("the signal is still decaying over the terminal observation interval",)
         if censored:
             reasons += ("the reaction is already above threshold at the scan start",)
+        if ends_during_dropout:
+            endpoint = "the constant-potential hold" if hold_dropout else "the scan"
+            reasons = (f"the current drops below the recovery level at the end of {endpoint}", *reasons)
 
-        event_end = end if terminal_group else hi
-        trend_start, trend_end = (max(lo, end - settings.trend_width_v), end) if terminal_group else (
+        event_end = end if persistent_tail else hi
+        trend_start, trend_end = (max(lo, end - settings.trend_width_v), end) if persistent_tail else (
             hi, min(next_start, hi + settings.trend_width_v)
         )
         trend, slope = _trend(x, y, trend_start, trend_end, level, settings, branch.sign)

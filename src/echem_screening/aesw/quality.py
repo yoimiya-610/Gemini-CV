@@ -32,6 +32,7 @@ def score_quality(
     config: AESWConfig,
     *,
     event: ReactionEvent | None = None,
+    first_boundary: bool = False,
     threshold: float | None = None,
     agreement: MethodAgreement | None = None,
     observation_fraction: float = 1.0,
@@ -66,7 +67,7 @@ def score_quality(
             classification = event.classification
             if classification is ReactionClass.OVERLAPPED:
                 values["classification"] = (0.20, "shoulder and envelope evidence indicate a peak overlapping sustained reaction")
-            elif classification is ReactionClass.AMBIGUOUS:
+            elif classification is ReactionClass.AMBIGUOUS and not (first_boundary and event.terminal_dropout):
                 values["classification"] = (0.20, "the reaction could not be classified reliably")
             elif event.starts_above_threshold:
                 values["classification"] = (0.20, "the reaction is present before its onset can be observed")

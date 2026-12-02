@@ -23,6 +23,13 @@ def current_derivative(branch: PreparedBranch) -> FloatArray:
     return np.gradient(branch.signed_signal, branch.progress_v, edge_order=2)
 
 
+def _terminal_hold_samples(branch: ScanBranch, last_advance: int) -> int:
+    tail = branch.potential_v[last_advance + 1:]
+    terminal = float(branch.potential_v[last_advance])
+    tolerance = 8 * np.finfo(float).eps * max(abs(terminal), 1.0)
+    return len(tail) if np.all(np.abs(tail - terminal) <= tolerance) else 0
+
+
 def _background_interval(
     x: FloatArray, y: FloatArray, branch: ScanBranch, config: AESWConfig
 ) -> tuple[float, float, bool, bool]:
@@ -111,7 +118,9 @@ def prepare_branch(branch: ScanBranch, metadata: ExperimentMetadata, config: AES
     if not np.all(np.isfinite(raw_signal)):
         raise BranchPreparationError("current normalization produced nonfinite samples")
     discarded_fraction = 1.0 - len(x) / len(raw_x)
-    if discarded_fraction > settings.max_discarded_fraction:
+    hold_samples = _terminal_hold_samples(branch, int(advancing[-1]))
+    scan_discarded_fraction = 1.0 - len(x) / (len(raw_x) - hold_samples)
+    if scan_discarded_fraction > settings.max_discarded_fraction:
         raise BranchPreparationError("too many repeated or backward potential samples in the scan branch")
     if discarded_fraction:
         warnings.append("NONADVANCING_POTENTIAL: repeated or backward samples were excluded from the potential grid and retained for time integration.")

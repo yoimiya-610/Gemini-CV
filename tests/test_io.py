@@ -3,6 +3,7 @@ from dataclasses import replace
 import numpy as np
 import pytest
 from openpyxl import Workbook
+from openpyxl.chart import LineChart, Reference
 
 from echem_screening.aesw import AESWConfig, analyze_esw_file, load_config
 from echem_screening.io import (
@@ -101,6 +102,30 @@ def test_workbook_uses_named_sheet_and_preserves_sparse_row_locations(tmp_path):
     with pytest.raises(DataReadError, match="worksheet.*absent") as failure:
         read_electrochem_file(path, InputConfig(sheet="absent"))
     assert failure.value.code == "INVALID_SHEET"
+
+
+def test_workbook_selection_ignores_chart_sheets_by_index_and_name(tmp_path):
+    path = tmp_path / "instrument.xlsx"
+    workbook = Workbook()
+    data = workbook.active
+    data.title = "Acquisition"
+    data.append(("time/s", "potential/V", "current/A"))
+    data.append((0, .8, 1e-5))
+    data.append((1, .9, 2e-5))
+    chart = LineChart()
+    chart.add_data(Reference(data, min_col=3, min_row=1, max_row=3), titles_from_data=True)
+    workbook.create_chartsheet("Preview", index=0).add_chart(chart)
+    workbook.save(path)
+    workbook.close()
+
+    for selection in (0, "Acquisition"):
+        loaded = read_electrochem_file(path, InputConfig(sheet=selection))
+        assert loaded.report.sheet == "Acquisition"
+        assert loaded.report.source_rows == (2, 3)
+        np.testing.assert_allclose(loaded.data.current_a, [1e-5, 2e-5])
+    with pytest.raises(DataReadError, match="Preview.*Acquisition") as error:
+        read_electrochem_file(path, InputConfig(sheet="Preview"))
+    assert error.value.code == "INVALID_SHEET"
 
 
 def test_configured_alias_resolves_ambiguous_mapping_and_preserves_signal_dimension(tmp_path):

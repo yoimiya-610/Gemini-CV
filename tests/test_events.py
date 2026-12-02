@@ -57,7 +57,8 @@ def test_multiple_local_peaks_separate_from_the_wall():
 
 
 @pytest.mark.parametrize("direction", list(ScanDirection))
-def test_monotonically_growing_peak_wall_overlap_requires_joint_evidence(direction):
+@pytest.mark.parametrize("hold_dropout", [False, True], ids=["sweep", "hold-dropout"])
+def test_monotonically_growing_peak_wall_overlap_requires_joint_evidence(direction, hold_dropout):
     wall_start = 0.69
     peak_center = 0.7967
     def overlapped(x):
@@ -65,10 +66,18 @@ def test_monotonically_growing_peak_wall_overlap_requires_joint_evidence(directi
 
     assert np.all(np.diff(overlapped(np.linspace(0.70, 1.30, 601))) > 0)
     data = lsv(overlapped, direction=direction)
+    if hold_dropout:
+        baseline = analyze_esw(data).cycles[0].branches[0]
+        background = baseline.prepared.background[-1] * data.metadata.electrode_area_cm2 / 1000
+        data = replace(data, time_s=np.r_[data.time_s, data.time_s[-1] + 1],
+                       potential_v=np.r_[data.potential_v, data.potential_v[-1]],
+                       current_a=np.r_[data.current_a, background])
     result = analyze_esw(data)
     branch = result.cycles[0].branches[0]
     (event,) = branch.events
     assert event.classification is ReactionClass.OVERLAPPED
+    assert event.terminal_dropout is hold_dropout
+    assert branch.first.status is Status.REVIEW
     assert branch.sustained.status is Status.REVIEW
     assert branch.sustained.potential_v is None
     assert branch.sustained.candidate_v is not None
@@ -116,6 +125,39 @@ def test_sustained_event_charge_includes_terminal_hold_time():
     branch = analyze_esw(held).cycles[0].branches[0]
     (event,) = branch.events
     assert event.charge - baseline.charge == pytest.approx(hold * branch.prepared.raw_corrected[-1])
+
+
+@pytest.mark.parametrize("direction", list(ScanDirection))
+@pytest.mark.parametrize("terminal_dropout", [False, True], ids=["stable-hold", "hold-dropout"])
+def test_terminal_hold_checks_measured_current_without_changing_the_sweep_boundary(direction, terminal_dropout):
+    data = lsv(direction=direction)
+    default = AESWConfig()
+    config = replace(default, quality=replace(default.quality, pass_score=.90))
+    baseline = analyze_esw(data, config).cycles[0].branches[0]
+    background = baseline.prepared.background[-1] * data.metadata.electrode_area_cm2 / 1000
+    terminal_current = background if terminal_dropout else data.current_a[-1]
+    hold_points = len(data.time_s) // 2
+    held = replace(
+        data, time_s=np.r_[data.time_s, data.time_s[-1] + np.linspace(.01, 1.0, hold_points)],
+        potential_v=np.r_[data.potential_v, np.full(hold_points, data.potential_v[-1])],
+        current_a=np.r_[data.current_a, np.linspace(data.current_a[-1], terminal_current, hold_points)],
+    )
+    branch = analyze_esw(held, config).cycles[0].branches[0]
+    event, = branch.events
+    assert branch.first.status is Status.PASS
+    assert branch.first.potential_v == pytest.approx(baseline.first.potential_v)
+    assert branch.first.confidence_score.score == pytest.approx(baseline.first.confidence_score.score)
+    assert event.terminal_dropout is terminal_dropout
+    if terminal_dropout:
+        assert event.classification is ReactionClass.AMBIGUOUS
+        assert branch.sustained.status is Status.REVIEW
+        assert branch.sustained.potential_v is branch.sustained.limit is None
+        assert branch.sustained.candidate_v == pytest.approx(baseline.sustained.potential_v)
+        assert "hold" in branch.sustained.reason
+    else:
+        assert branch.sustained.status is Status.PASS
+        assert branch.sustained.potential_v == pytest.approx(baseline.sustained.potential_v)
+        assert event.charge - baseline.events[0].charge == pytest.approx(branch.prepared.raw_corrected[-1])
 
 
 def test_backtracking_uses_envelope_to_relocate_a_peak_on_the_wall_foot():

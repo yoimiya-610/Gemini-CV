@@ -86,7 +86,7 @@ def _event_boundary(
         observation = min(0.75, span / target)
     else:
         observation = 1.0
-    quality = score_quality(branch, config, event=event, threshold=threshold, agreement=agreement,
+    quality = score_quality(branch, config, event=event, first_boundary=not sustained, threshold=threshold, agreement=agreement,
                             observation_fraction=observation)
     reason = None
     candidate = event.onset_v
@@ -99,11 +99,12 @@ def _event_boundary(
     event_end = branch.to_progress(event.span.end_v)
     if event.starts_above_threshold:
         reason, candidate = "the reaction was already above threshold at the scan start", None
+    elif sustained and event.terminal_dropout:
+        reason = event.reasons[0]
     elif event.classification is ReactionClass.OVERLAPPED:
         reason = "a local peak overlaps the terminal reaction wall"
     elif ambiguous:
-        reason = ("the scan ends below the recovery level after a sustained excursion" if event.terminal_dropout
-                  else "the event has insufficient evidence for a reliable reaction classification")
+        reason = "the event has insufficient evidence for a reliable reaction classification"
     elif not background.reliable:
         reason = "the background fit is uncertain"
     elif event_start <= stable_end and (background.auto_selected or event_end >= stable_start):
@@ -129,10 +130,9 @@ def _resolve_bounds(
     level = primary_method.effective_threshold
     assert level is not None
     first_event = events[0] if events else None
-    terminal_event = next((item for item in reversed(events)
-                           if item.classification in {ReactionClass.SUSTAINED_REACTION, ReactionClass.OVERLAPPED}), None)
-    if terminal_event is None:
-        terminal_event = next((item for item in reversed(events) if item.terminal_dropout), None)
+    terminal_event = next((item for item in reversed(events) if item.terminal_dropout or item.classification in {
+        ReactionClass.SUSTAINED_REACTION, ReactionClass.OVERLAPPED,
+    }), None)
     if terminal_event is None:
         terminal_event = next((item for item in events if item.classification is ReactionClass.AMBIGUOUS
                                or item.starts_above_threshold), None)
