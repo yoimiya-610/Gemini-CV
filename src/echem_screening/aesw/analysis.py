@@ -78,14 +78,15 @@ def _event_boundary(
 ) -> Boundary:
     primary = methods[Method.THRESHOLD]
     agreement = method_agreement(methods, config.quality.method_disagreement_v) if auxiliary else None
-    if event.classification is ReactionClass.AMBIGUOUS:
+    ambiguous = event.classification is ReactionClass.AMBIGUOUS and (sustained or not event.terminal_dropout)
+    if ambiguous:
         span = (float(branch.progress_v[-1]) - branch.to_progress(event.span.start_v) if sustained else
                 event.post_peak_observation_v or event.span.width_v)
         target = config.events.sustained_tail_width_v if sustained else config.events.min_recovery_width_v
         observation = min(0.75, span / target)
     else:
         observation = 1.0
-    quality = score_quality(branch, config, event=event, threshold=threshold, agreement=agreement,
+    quality = score_quality(branch, config, event=event, first_boundary=not sustained, threshold=threshold, agreement=agreement,
                             observation_fraction=observation)
     reason = None
     candidate = event.onset_v
@@ -98,9 +99,11 @@ def _event_boundary(
     event_end = branch.to_progress(event.span.end_v)
     if event.starts_above_threshold:
         reason, candidate = "the reaction was already above threshold at the scan start", None
+    elif sustained and event.terminal_dropout:
+        reason = event.reasons[0]
     elif event.classification is ReactionClass.OVERLAPPED:
         reason = "a local peak overlaps the terminal reaction wall"
-    elif event.classification is ReactionClass.AMBIGUOUS:
+    elif ambiguous:
         reason = "the event has insufficient evidence for a reliable reaction classification"
     elif not background.reliable:
         reason = "the background fit is uncertain"
@@ -117,7 +120,7 @@ def _event_boundary(
     if reason is not None:
         return Boundary(Status.REVIEW, candidate_v=candidate, reason=reason, event_index=event.index,
                         confidence_score=quality)
-    return Boundary(Status.PASS, primary.potential_v, candidate, event_index=event.index, confidence_score=quality)
+    return Boundary(Status.PASS, primary.potential_v, primary.potential_v, event_index=event.index, confidence_score=quality)
 
 
 def _resolve_bounds(
@@ -127,11 +130,12 @@ def _resolve_bounds(
     level = primary_method.effective_threshold
     assert level is not None
     first_event = events[0] if events else None
-    terminal_event = next((item for item in reversed(events)
-                           if item.classification in {ReactionClass.SUSTAINED_REACTION, ReactionClass.OVERLAPPED}), None)
+    terminal_event = next((item for item in reversed(events) if item.terminal_dropout or item.classification in {
+        ReactionClass.SUSTAINED_REACTION, ReactionClass.OVERLAPPED,
+    }), None)
     if terminal_event is None:
-        terminal_event = next((item for item in events
-                               if item.classification is ReactionClass.AMBIGUOUS or item.starts_above_threshold), None)
+        terminal_event = next((item for item in events if item.classification is ReactionClass.AMBIGUOUS
+                               or item.starts_above_threshold), None)
     first_methods = _event_methods(branch, first_event, events, config, absolute=primary_method.absolute_threshold,
                                    auxiliary=auxiliary)
     sustained_methods = first_methods if terminal_event is first_event else _event_methods(

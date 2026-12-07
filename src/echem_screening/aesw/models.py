@@ -204,6 +204,7 @@ class ReactionEvent:
     peak_shapes_overlap: bool
     reasons: tuple[str, ...]
     overlapping_event_indices: tuple[int, ...] = ()
+    terminal_dropout: bool = False
 
 
 @dataclass(frozen=True, slots=True)

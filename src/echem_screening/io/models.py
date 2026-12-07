@@ -4,6 +4,7 @@ from dataclasses import dataclass, fields
 from enum import StrEnum
 from math import isfinite
 from numbers import Real
+from unicodedata import normalize
 
 import numpy as np
 from numpy.typing import ArrayLike, NDArray
@@ -21,6 +22,10 @@ class IRCompensationStatus(StrEnum):
 
 class MetadataConflictError(ValueError):
     """Acquisition metadata and a supplied default disagree."""
+
+
+def _reference_key(label: str) -> str:
+    return " ".join(normalize("NFKC", label).casefold().split())
 
 
 @dataclass(frozen=True, slots=True)
@@ -62,10 +67,12 @@ class ExperimentMetadata:
             measured = getattr(self, field.name)
             default = getattr(defaults, field.name)
             if measured is not None and default is not None:
-                equal = (
-                    np.isclose(measured, default, rtol=1e-8, atol=0.0)
-                    if isinstance(measured, float) else measured == default
-                )
+                if field.name == "reference_electrode":
+                    equal = _reference_key(measured) == _reference_key(default)
+                elif isinstance(measured, float):
+                    equal = np.isclose(measured, default, rtol=1e-8, atol=0.0)
+                else:
+                    equal = measured == default
                 if not equal:
                     raise MetadataConflictError(f"data and configuration disagree on {field.name}")
             values[field.name] = measured if measured is not None else default
