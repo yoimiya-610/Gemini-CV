@@ -1,0 +1,186 @@
+# Default Fc/Fc⁺ analysis configuration.
+#
+# Thresholds are engineering starting values, not calibrated constants.
+# Revise them from measured evidence and record the change.
+# Potentials are volts on the reference scale reported by the instrument.
+# Currents are in the configured signal unit (mA/cm² by default).
+mode: current_density
+metadata:
+  scan_rate_v_s: null
+  electrode_area_cm2: null
+  reference_electrode: null
+  ocp_v: null
+  uncompensated_resistance_ohm: null
+  ir_compensation_status: null
+preprocess:
+  scan:
+    reversal_width_v: 0.012
+    reversal_confirm_samples: 2
+  smoothing_width_v: 0.02
+  smoothing_polyorder: 2
+  spacing_tolerance: 0.05
+  min_branch_points: 25
+  min_branch_span_v: 0.12
+  max_sampling_gap_v: 0.045
+  max_grid_points: 50001
+  max_discarded_fraction: 0.25
+peaks:
+  minimum_prominence_fraction: 0.045
+  minimum_noise_multiplier: 5.0
+  minimum_absolute_prominence: 0.005
+  minimum_width_v: 0.008
+  peak_top_fraction: 0.9
+  peak_fit_radius_v: 0.03
+  fit_window_factors:
+    - 0.75
+    - 1.25
+  maximum_position_sensitivity_v: 0.002
+  merge_tolerance_v: 0.015
+  overlap_width_fraction: 0.6
+  half_width_relative_tolerance: 0.35
+  detrended_window_v: 0.18
+  detrended_prominence_multiplier: 1.5
+baseline:
+  forward_window_v: 0.1
+  forward_minimum_width_v: 0.025
+  minimum_points: 9
+  huber_delta: 1.5
+  huber_max_iterations: 30
+  maximum_extrapolation_v: 0.16
+  cottrell_minimum_width_v: 0.06
+  cottrell_stop_offset_v: 0.12
+  cottrell_target_offset_v: 0.17
+  cottrell_time_origin_bounds_s:
+    - -120.0
+    - 120.0
+  cottrell_time_origin_grid_points: 241
+  cottrell_origin_prior_s: 20.0
+  cottrell_origin_prior_weight: 0.02
+  cottrell_minimum_r_squared: 0.9
+  exponential_time_bounds_s:
+    - 0.2
+    - 200.0
+  exponential_grid_points: 241
+  model_sensitivity_v: 0.005
+  linear_fallback_offset_v: 0.17
+  minimum_noise_floor: 1.0e-12
+blank:
+  density_tolerance: 0.05
+  potential_window_tolerance_v: 0.01
+  scan_rate_tolerance: 0.05
+  temperature_tolerance_k: 2.0
+  dilution_tolerance: 0.01
+  minimum_common_width_v: 0.1
+  minimum_points: 15
+  maximum_reference_shift_v: 0.03
+  maximum_reference_uncertainty_v: 0.005
+  background_shift_fraction: 0.25
+  artifact_match_v: 0.12
+  artifact_balance_fraction: 0.3
+  artifact_excursion_fraction: 0.12
+  other_peak_relative_prominence: 0.45
+  matched_peak_relative_prominence: 0.5
+pairing:
+  maximum_separation_v: 0.4
+  extended_separation_v: 0.65
+  warning_low_v: 0.045
+  warning_high_v: 0.25
+  preferred_low_v: 0.055
+  preferred_high_v: 0.12
+  preferred_ratio_low: 0.85
+  preferred_ratio_high: 1.15
+  instability_ratio: 0.7
+  maximum_ratio: 1.5
+  midpoint_stability_target_v: 0.005
+  match_tolerance_v: 0.025
+  theoretical_unit_v: 0.025693
+  deviation_sigma_v: 0.04
+  ratio_sigma: 0.25
+  half_width_tolerance: 0.35
+concentration:
+  minimum_levels: 3
+  minimum_nonzero_levels: 2
+  minimum_span_mm: 0.5
+  minimum_r_squared: 0.9
+  maximum_residual_fraction: 0.15
+  peak_stability_v: 0.02
+  minimum_response_ma: 0.008
+  maximum_shape_change_fraction: 0.35
+  two_level_r_squared_cap: 0.4
+  pointwise_grid_points: 401
+  pointwise_minimum_prominence_fraction: 0.1
+scan_rate:
+  minimum_scan_rates: 3
+  minimum_span_ratio: 4.0
+  diffusion_target: 0.5
+  surface_target: 1.0
+  exponent_tolerance: 0.2
+  minimum_r_squared: 0.9
+  bootstrapped: false
+reference:
+  lithium_labels:
+    - Li/Li+
+    - Li+/Li
+    - Li/Li⁺
+  calibration_uncertainty_required: true
+scoring:
+  weights:
+    concentration: 0.35
+    blank: 0.25
+    pairing: 0.15
+    signal_quality: 0.1
+    repeatability: 0.1
+    scan_rate: 0.05
+  level_caps:
+    - 0.55
+    - 0.7
+    - 0.88
+    - 1.0
+  pass_threshold: 0.75
+  provisional_threshold: 0.45
+  ambiguity_margin: 0.08
+  gap_full_score: 0.15
+  gap_minimum_score: 0.03
+  gap_floor_factor: 0.5
+  overlap_penalty: 0.5
+  quality_penalty: 0.5
+  spike_drift_factor: 0.7
+  reference_drift_factor: 0.7
+input:
+  columns:
+    time: null
+    potential: null
+    current: null
+    cycle: null
+    scan_rate: null
+    electrode_area: null
+    reference_electrode: null
+    ocp: null
+    uncompensated_resistance: null
+    ir_compensation_status: null
+  units:
+    time: null
+    potential: null
+    current: null
+    cycle: null
+    scan_rate: null
+    electrode_area: null
+    ocp: null
+    uncompensated_resistance: null
+  delimiter: null
+  encoding: null
+  decimal: "."
+  skip_rows: 0
+  sheet: 0
+  missing_policy: error
+  max_missing_fraction: 0.05
+plotting:
+  enabled: false
+  formats:
+    - png
+  dpi: 180
+cycle_index: null
+prefer_second_cycle: true
+default_temperature_k: 298.15
+default_fc_concentration_mm: 1.0
+additional_fc_concentration_mm: 0.5
