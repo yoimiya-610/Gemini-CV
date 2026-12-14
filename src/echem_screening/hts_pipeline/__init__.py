@@ -12,18 +12,24 @@ from .models import (
     LoadedAcquisition, MeasurementRole, MethodSummary, PipelineStatus,
     RoutingDecision, RoutingDestination, SideCalibration, UncertaintyStatus,
 )
+from .export import ExportResult, export_batch
 from .pipeline import ModuleConfigs, run_hts_formulation
+from .review import (
+    ReviewDecision, ReviewDecisionFile, ReviewEntry, ReviewStatus,
+    apply_review_decisions, load_review_decisions, write_review_queue,
+)
 from .routing import route
 
 __all__ = [
     "AggregatedAction", "BundleLoadError", "BundleLoadResult", "CalibratedPeak",
     "CalibratedWindow", "CalibrationMode", "CalibrationState", "ComparabilityReport",
-    "ConvertedPotential", "FcCalibration", "FormulationBundle", "GateFinding",
+    "ConvertedPotential", "ExportResult", "FcCalibration", "FormulationBundle", "GateFinding",
     "GateSeverity", "HtsConfig", "HtsFormulationResult", "LoadedAcquisition",
     "Manifest", "ManifestEntry", "ManifestError", "MeasurementRole", "MethodSummary",
-    "ModuleConfigs", "PipelineStatus", "RoutingDecision", "RoutingDestination",
-    "SideCalibration", "UncertaintyStatus", "calibration_from_result", "check_bundle",
-    "collect_actions", "compare_pair", "contamination", "convert_potential",
-    "load_bundles", "load_hts_config", "load_manifest", "pair_acquisitions", "route",
-    "run_hts_formulation",
+    "ModuleConfigs", "PipelineStatus", "ReviewDecision", "ReviewDecisionFile",
+    "ReviewEntry", "ReviewStatus", "RoutingDecision", "RoutingDestination",
+    "SideCalibration", "UncertaintyStatus", "apply_review_decisions", "calibration_from_result",
+    "check_bundle", "collect_actions", "compare_pair", "contamination", "convert_potential",
+    "export_batch", "load_bundles", "load_hts_config", "load_manifest", "load_review_decisions",
+    "pair_acquisitions", "route", "run_hts_formulation", "write_review_queue",
 ]

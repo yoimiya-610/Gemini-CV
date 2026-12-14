@@ -15,6 +15,7 @@ dependencies = [
 [project.scripts]
 aesw = "echem_screening.aesw.cli:main"
 fcstd = "echem_screening.fc.cli:main"
+hts = "echem_screening.hts_pipeline.cli:main"
 
 [build-system]
 requires = ["hatchling>=1.26"]
