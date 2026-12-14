@@ -12,6 +12,7 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
 
+import json
 from .models import HtsFormulationResult, PipelineStatus
 
 
@@ -131,3 +132,33 @@ def _export_xlsx(rows: list[dict], path: Path) -> ExportResult:
     workbook.save(path)
     workbook.close()
     return ExportResult(path, "xlsx", len(rows))
+
+
+def export_modeling_ready(
+    results: tuple[HtsFormulationResult, ...],
+    path: Path,
+    fmt: str = "csv",
+) -> ExportResult:
+    """Export only READY_FOR_MODELING and human-reviewed-approved results.
+
+    This subset is safe for downstream ML/BO pipelines: every row has a formal
+    calibrated window and a passed quality gate.
+    """
+    eligible = tuple(
+        result for result in results
+        if result.pipeline_status is PipelineStatus.READY_FOR_MODELING
+        or (result.is_human_reviewed and result.diagnostics.get("review", {}).get("decision") == "APPROVE_AS_IS")
+    )
+    return export_batch(eligible, path, fmt)
+
+
+def export_recommended_actions(
+    results: tuple[HtsFormulationResult, ...],
+    path: Path,
+) -> Path:
+    """Write all aggregated next-experiment suggestions to JSON."""
+    payload = [action.as_dict() for result in results for action in result.actions]
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+    return path
