@@ -173,6 +173,26 @@ plotting:
 
 ![两个模拟 CV 循环的 AESW 组合诊断总览](examples/results/batch/samples/0001/figures/summary.png)
 
+## HTS 高通量筛选流水线
+
+HTS 流水线将 AESW 与 Fc/Fc⁺ 内标模块联调为批量筛选流程：按清单分组 → 结构门控 → 双模块分析 → 电位标定 → 五级状态路由 → 导出与人工复核闭环。完整细节见 [docs/hts.md](docs/hts.md)。
+
+![HTS 双模块筛选流水线](docs/hts_pipeline_flow.png)
+
+```bash
+# 批量分析 + 导出 + 生成复核队列
+uv run hts run-batch batch/manifest.json \
+    --export results/summary.csv \
+    --review-queue results/queue.json
+
+# 回灌人工决策
+uv run hts apply-review batch/manifest.json \
+    --decisions results/decisions.json \
+    --export results/summary_reviewed.csv
+```
+
+清单支持 CSV/JSON/YAML 三格式，详见 [docs/hts.md](docs/hts.md) 的 Schema 与数据字典。示例配置：`configs/hts.example.yaml`。
+
 ## 项目结构与验证
 
 ```text
@@ -182,6 +202,8 @@ src/echem_screening/
   preprocess/            共享扫描分支和数值预处理
   plotting/style.py      共享科研绘图样式
   aesw/                  AESW 数值算法、绘图、批量 API 与 CLI
+  fc/                    Fc/Fc⁺ 内标归属与中点提取
+  hts_pipeline/          HTS 双模块联调流水线
 tests/                   数值、文件、批处理和图件测试
 docs/                    API 文档
 examples/                模拟数据、生成脚本与示例结果

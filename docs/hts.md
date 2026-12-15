@@ -24,22 +24,7 @@ Gemini-CV HTS 流水线将 AESW 表观稳定窗口分析与 Fc/Fc⁺ 内标电�
 
 ## 数据流与模块结构
 
-```
-批次清单（CSV / JSON / YAML）
-   ↓ manifest.py 解析，路径校验，角色校验
-FormulationBundle（按 formulation_id 分组）
-   ↓
-  AESW 分析 ─────── AESWResult（边界、质量分、状态）
-  Fc 分析 ───────── FcResult（E_mid、证据等级、置信度）
-   ↓ gates.py 可比性门控
-  标定（calibration.py）─── CalibratedWindow（Fc 标尺电位）
-   ↓ routing.py 状态路由
-  HtsFormulationResult（pipeline_status + 完整记录）
-   ↓
-  review.py ──── review_queue/      （人工复核队列）
-  export.py ──── summary.csv/json/parquet/xlsx
-  figures.py ─── batch_overview/    （3 类总览图）
-```
+![HTS 流水线流程图](hts_pipeline_flow.png)
 
 **模块一览**
 
