@@ -177,7 +177,24 @@ plotting:
 
 HTS 流水线将 AESW 与 Fc/Fc⁺ 内标模块联调为批量筛选流程：按清单分组 → 结构门控 → 双模块分析 → 电位标定 → 五级状态路由 → 导出与人工复核闭环。完整细节见 [docs/hts.md](docs/hts.md)。
 
-![HTS 双模块筛选流水线](docs/hts_pipeline_flow.png)
+```mermaid
+flowchart TD
+    Manifest["批次清单<br/>CSV / JSON / YAML"] --> Bundle["FormulationBundle<br/>formulation_id + calibration_group_id"]
+    Bundle --> Gates{"Phase 1 · 门控检查"}
+    Gates -->|阻断| Error["DATA_ERROR → 错误日志"]
+    Gates -->|通过/警告| Modules{"Phase 2 · 双模块分析"}
+    Modules --> AESW["AESW 模块<br/>analyze_esw()<br/>StabilityWindow<br/>PASS/REVIEW/FAIL/OUT_OF_RANGE"]
+    Modules --> FC["Fc 模块<br/>analyze_fc_peaks()<br/>e_half_v / e_li_vs_fc_v<br/>evidence_level 0–3"]
+    AESW --> Calib["Phase 3 · 电位标定<br/>E_vs_Fc = E − E_mid 或 E − E_Fc_vs_Li<br/>σ_cal = √(σ_AESW² + σ_Fc²)"]
+    FC --> Calib
+    Calib --> Route{"Phase 4 · 五级路由"}
+    Route -->|READY_FOR_MODELING| Model["正式库 / ML·BO"]
+    Route -->|PROVISIONAL| Prov["暂定观察池"]
+    Route -->|NEEDS_HUMAN_REVIEW| Review["人工复核队列"]
+    Route -->|NEEDS_RETEST| Retest["补测清单"]
+    Route -->|DATA_ERROR| ErrLog["错误日志"]
+    Review --> Export["export_batch → CSV/JSON/Parquet/XLSX<br/>export_modeling_ready → ML/BO<br/>review_queue → decisions → apply_review_decisions"]
+```
 
 ```bash
 # 批量分析 + 导出 + 生成复核队列
