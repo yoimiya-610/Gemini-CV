@@ -18,7 +18,7 @@ from ..aesw.models import AESWResult, Boundary, Method, MethodResult, ReactionCl
 from ..fc.analysis import analyze_fc_peaks
 from ..fc.config import FcConfig
 from ..fc.manifest import FcDataset, FcTrace
-from ..fc.models import FcMetadata, FcResult, FcStatus
+from ..fc.models import FcMetadata, FcResult, FcStatus, ReferenceCalibration
 from ..io import read_electrochem_file
 from .actions import collect_actions
 from .calibration import (
@@ -62,6 +62,7 @@ def _analyze_fc(bundle: FormulationBundle, config: FcConfig) -> FcResult | None:
     if not fc_acquisitions:
         return None
     traces = []
+    reference_calibration = None
     for acquisition in fc_acquisitions:
         entry = acquisition.entry
         metadata = FcMetadata(
@@ -75,10 +76,21 @@ def _analyze_fc(bundle: FormulationBundle, config: FcConfig) -> FcResult | None:
             data=acquisition.data,
             fc=metadata,
         ))
+        # Build reference calibration from the first Fc entry that declares it.
+        # All Fc entries in a formulation should agree; conflicts are caught by
+        # the comparability gate, not silently resolved here.
+        if reference_calibration is None and entry.reference_calibration_potential_vs_li_v is not None:
+            reference_calibration = ReferenceCalibration(
+                reference_electrode=entry.reference_electrode,
+                potential_vs_li_v=entry.reference_calibration_potential_vs_li_v,
+                uncertainty_v=entry.reference_calibration_uncertainty_v or 0.0,
+                basis=entry.reference_calibration_basis,
+            )
     dataset = FcDataset(
         formulation_id=bundle.formulation_id,
         traces=tuple(traces),
         sample_id=bundle.acquisitions[0].entry.sample_id if bundle.acquisitions else None,
+        reference_calibration=reference_calibration,
     )
     try:
         return analyze_fc_peaks(dataset, config)

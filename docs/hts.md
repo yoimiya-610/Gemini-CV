@@ -95,6 +95,9 @@ uv run hts apply-review batch/manifest.json \
 | `electrode_area_cm2` | 否 | 覆盖文件内声明（冲突时报错）|
 | `scan_rate_v_s` | 否 | 覆盖文件内声明（冲突时报错）|
 | `aesw_boundary_sigma_v` | 否 | 来自重复实验的 AESW 边界不确定度（V）|
+| `reference_calibration_potential_vs_li_v` | 否 | Fc 参比相对 Li/Li⁺ 的实测电位（V）；仅 `fc_spiked`/`fc_blank` 行有效 |
+| `reference_calibration_uncertainty_v` | 否 | 参比标定不确定度（V）；缺省为 0 |
+| `reference_calibration_basis` | 否 | 标定依据说明（如 "measured vs Li foil in EC/DMC"）|
 
 **`measurement_role` 合法值**
 
@@ -134,7 +137,10 @@ uv run hts apply-review batch/manifest.json \
       "temperature_c": 25.0,
       "measurement_timestamp": "2026-01-15T10:30:00",
       "fc_concentration_mm": 1.0,
-      "calibration_group_id": "G1"
+      "calibration_group_id": "G1",
+      "reference_calibration_potential_vs_li_v": 3.42,
+      "reference_calibration_uncertainty_v": 0.005,
+      "reference_calibration_basis": "measured vs Li foil in EC/DMC"
     }
   ]
 }
@@ -188,6 +194,8 @@ calibration:
 | 相同参比 | 相同 | `E_vs_Fc = E − E_mid` |
 | Li/Li⁺ | 任意（Fc 有 `e_li_vs_fc_v`）| `E_vs_Fc = E − E_Fc_vs_Li` |
 | 其他 | 不同 | 拒绝，记录原因，`calibration_state = unavailable` |
+
+**参比标定（`reference_calibration_*`）**：当 AESW 与 Fc 使用不同参比且均非 Li/Li⁺ 时，须在 `fc_spiked` 或 `fc_blank` 行声明 `reference_calibration_potential_vs_li_v`（V）与 `reference_calibration_uncertainty_v`（V）。Fc 模块据此计算 `e_li_vs_fc_v`，HTS 流水线再用它完成换算。缺失时标定结果为 `unavailable`，不会假设偏移值。
 
 **字段写入规则**：
 
@@ -355,7 +363,8 @@ updated = apply_review_decisions(results, "results/decisions.json")
 
 - **模拟数据不替代真实实验**：所有单元测试和示例均使用 `tests/fc_simulator.py` 生成的合成 CV 曲线。阈值（置信度、温度、QRE 漂移时间等）均为工程起始值，须以实测批次数据重新标定。
 - **σ_AESW 通道**：AESW 模块本身不输出边界不确定度，须通过清单的 `aesw_boundary_sigma_v` 字段手动提供重复实验数据；缺失时标定不确定度为 `partial`。
-- **不同参比无自动换算**：若 AESW 与 Fc 使用了不同且均非 Li/Li⁺ 的参比电极，流水线不会假设任何偏移值，标定结果置 `unavailable`；须通过 `ReferenceCalibration` 提供实测标定数据后由 Fc 模块发布 `e_li_vs_fc_v`。
+- **不同参比无自动换算**：若 AESW 与 Fc 使用了不同且均非 Li/Li⁺ 的参比电极，流水线不会假设任何偏移值，标定结果置 `unavailable`；须在清单中声明 `reference_calibration_potential_vs_li_v` 等字段，由 Fc 模块发布 `e_li_vs_fc_v` 后方可完成换算。
+- **证据等级上限**：Fc 证据等级 2（浓度梯度）和 3（浓度+扫速）要求至少两个非零浓度的 `fc_spiked` 条目和至少两个不同 `scan_rate_v_s` 的条目。单浓度单扫速的配方最高只能到等级 1（含空白），置信度上限受限。
 - **Parquet 导出**：需要可选依赖 `pyarrow`，安装命令：`uv add pyarrow`。
 - **Windows 控制台**：在中文编码（GBK/CP936）的 Windows 终端中运行时，请在脚本开头设置 `sys.stdout.reconfigure(encoding="utf-8")`，或将终端切换到 UTF-8 代码页（`chcp 65001`）。
 - **人工决策的再标定**：`SELECT_FC_CANDIDATE` 目前记录 `selected_pair_id` 并保留在审计轨迹中；以指定峰对重新计算标定值需要在 `apply_review_decisions` 中扩展换算逻辑（阶段三 roadmap 项）。

@@ -12,7 +12,6 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
 
-import json
 from .models import HtsFormulationResult, PipelineStatus
 
 

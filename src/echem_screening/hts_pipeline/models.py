@@ -112,6 +112,9 @@ class ManifestEntry:
     electrode_area_cm2: float | None = None
     scan_rate_v_s: float | None = None
     aesw_boundary_sigma_v: float | None = None
+    reference_calibration_potential_vs_li_v: float | None = None
+    reference_calibration_uncertainty_v: float | None = None
+    reference_calibration_basis: str | None = None
     source_row: int | None = None
 
     def __post_init__(self) -> None:
@@ -127,7 +130,8 @@ class ManifestEntry:
         if not isinstance(self.measurement_timestamp, datetime):
             raise TypeError("measurement_timestamp must be a datetime")
         for name in ("temperature_c", "fc_concentration_mm", "electrode_area_cm2", "scan_rate_v_s",
-                     "aesw_boundary_sigma_v"):
+                     "aesw_boundary_sigma_v", "reference_calibration_potential_vs_li_v",
+                     "reference_calibration_uncertainty_v"):
             value = getattr(self, name)
             if value is None:
                 continue
@@ -142,6 +146,13 @@ class ManifestEntry:
             raise ValueError("fc_concentration_mm must be nonnegative")
         if self.aesw_boundary_sigma_v is not None and self.aesw_boundary_sigma_v < 0:
             raise ValueError("aesw_boundary_sigma_v must be nonnegative")
+        if self.reference_calibration_uncertainty_v is not None and self.reference_calibration_uncertainty_v < 0:
+            raise ValueError("reference_calibration_uncertainty_v must be nonnegative")
+        basis = self.reference_calibration_basis
+        if basis is not None:
+            if not isinstance(basis, str) or not basis.strip():
+                raise ValueError("reference_calibration_basis must be a nonempty string when present")
+            object.__setattr__(self, "reference_calibration_basis", basis.strip())
         group = self.calibration_group_id
         if group is not None:
             if not isinstance(group, str) or not group.strip():
@@ -161,6 +172,9 @@ class Manifest:
     path: Path
     entries: tuple[ManifestEntry, ...]
     batch_id: str | None = None
+    reference_calibration_potential_vs_li_v: float | None = None
+    reference_calibration_uncertainty_v: float | None = None
+    reference_calibration_basis: str | None = None
 
 
 class ManifestError(ValueError):

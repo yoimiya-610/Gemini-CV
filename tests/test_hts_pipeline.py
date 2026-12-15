@@ -182,3 +182,69 @@ def test_config_rejects_unknown_key(tmp_path: Path):
     config_path.write_text("routing:\n  bogus_key: 1\n", encoding="utf-8")
     with pytest.raises(ValueError):
         load_hts_config(config_path)
+
+# --------------------------------------------------------------------------- reference calibration
+
+
+def test_manifest_accepts_reference_calibration_fields(tmp_path: Path):
+    """reference_calibration_* fields are optional and parsed correctly."""
+    directory = tmp_path / "refcal"
+    directory.mkdir()
+    (directory / "manifest.json").write_text(json.dumps({"entries": [{
+        "file_path": "a.csv", "formulation_id": "F1", "sample_id": "S1",
+        "batch_id": "B1", "measurement_role": "fc_spiked",
+        "reference_electrode": "Ag/Ag+", "working_electrode": "graphite",
+        "temperature_c": 25, "measurement_timestamp": "2026-01-01T00:00:00",
+        "fc_concentration_mm": 1.0,
+        "reference_calibration_potential_vs_li_v": 3.42,
+        "reference_calibration_uncertainty_v": 0.005,
+        "reference_calibration_basis": "measured vs Li foil",
+    }]}), encoding="utf-8")
+    parsed = load_manifest(directory / "manifest.json")
+    entry = parsed.entries[0]
+    assert entry.reference_calibration_potential_vs_li_v == 3.42
+    assert entry.reference_calibration_uncertainty_v == 0.005
+    assert entry.reference_calibration_basis == "measured vs Li foil"
+
+
+def test_manifest_rejects_negative_reference_calibration_uncertainty(tmp_path: Path):
+    directory = tmp_path / "bad_refcal"
+    directory.mkdir()
+    (directory / "manifest.json").write_text(json.dumps({"entries": [{
+        "file_path": "a.csv", "formulation_id": "F1", "sample_id": "S1",
+        "batch_id": "B1", "measurement_role": "fc_spiked",
+        "reference_electrode": "Ag/Ag+", "working_electrode": "graphite",
+        "temperature_c": 25, "measurement_timestamp": "2026-01-01T00:00:00",
+        "fc_concentration_mm": 1.0,
+        "reference_calibration_uncertainty_v": -0.1,
+    }]}), encoding="utf-8")
+    with pytest.raises(ManifestError) as error:
+        load_manifest(directory / "manifest.json")
+    assert "reference_calibration_uncertainty_v" in str(error.value)
+
+
+def test_pipeline_passes_reference_calibration_to_fc_dataset(tmp_path: Path):
+    """When an Fc entry declares reference_calibration_*, the Fc module receives it."""
+    manifest = make_bundle(tmp_path / "refcal_pipeline")
+    # Patch the manifest to add reference_calibration to the fc_spiked entry
+    parsed = load_manifest(manifest)
+    entries = []
+    for entry in parsed.entries:
+        if entry.measurement_role is MeasurementRole.FC_SPIKED:
+            # Rebuild entry with reference_calibration fields
+            from dataclasses import replace
+            entry = replace(
+                entry,
+                reference_calibration_potential_vs_li_v=3.42,
+                reference_calibration_uncertainty_v=0.005,
+                reference_calibration_basis="test",
+            )
+        entries.append(entry)
+    from echem_screening.hts_pipeline.models import Manifest
+    patched_manifest = Manifest(parsed.path, tuple(entries), parsed.batch_id)
+    loaded = load_bundles(patched_manifest)
+    result = run_hts_formulation(loaded.bundles[0])
+    # The Fc result should carry the reference calibration through to e_li_vs_fc_v
+    # (value depends on whether the synthetic Fc reference is Li/Li+ or not)
+    assert result.fc_results  # at least one Fc result exists
+

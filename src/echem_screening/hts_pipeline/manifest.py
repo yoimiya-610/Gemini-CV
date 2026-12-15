@@ -30,6 +30,8 @@ REQUIRED = (
 OPTIONAL = (
     "fc_concentration_mm", "calibration_group_id", "electrode_area_cm2", "scan_rate_v_s",
     "aesw_boundary_sigma_v",
+    "reference_calibration_potential_vs_li_v", "reference_calibration_uncertainty_v",
+    "reference_calibration_basis",
 )
 COLUMNS = frozenset(REQUIRED) | frozenset(OPTIONAL)
 
@@ -60,13 +62,14 @@ def load_manifest(path: str | Path) -> Manifest:
     except OSError as error:
         raise ManifestError("HTS_MANIFEST_UNREADABLE", f"cannot read {location}: {error}") from error
 
+    top_level: dict = {}
     try:
         if suffix == ".csv":
             rows = _csv_rows(text, location)
         elif suffix == ".json":
-            rows = _document_rows(json.loads(text), location)
+            rows, top_level = _document_rows(json.loads(text), location)
         else:
-            rows = _document_rows(yaml.load(text, Loader=_UniqueKeyLoader), location)
+            rows, top_level = _document_rows(yaml.load(text, Loader=_UniqueKeyLoader), location)
     except json.JSONDecodeError as error:
         raise ManifestError("HTS_MANIFEST_INVALID", f"{location} is not valid JSON: {error}") from error
     except yaml.YAMLError as error:
@@ -77,7 +80,24 @@ def load_manifest(path: str | Path) -> Manifest:
         _entry(row, position, directory, location) for position, row in enumerate(rows, start=1)
     )
     batches = {item.batch_id for item in entries}
-    return Manifest(location.resolve(), entries, batches.pop() if len(batches) == 1 else None)
+
+    # Extract optional top-level reference calibration (shared across all formulations).
+    ref_cal_pot = top_level.get("reference_calibration_potential_vs_li_v")
+    ref_cal_unc = top_level.get("reference_calibration_uncertainty_v")
+    ref_cal_basis = top_level.get("reference_calibration_basis")
+    if ref_cal_pot is not None:
+        ref_cal_pot = _number(ref_cal_pot, "reference_calibration_potential_vs_li_v", str(location))
+    if ref_cal_unc is not None:
+        ref_cal_unc = _number(ref_cal_unc, "reference_calibration_uncertainty_v", str(location))
+    if ref_cal_basis is not None and not isinstance(ref_cal_basis, str):
+        raise ManifestError("HTS_MANIFEST_INVALID", f"{location}.reference_calibration_basis must be a string")
+
+    return Manifest(
+        location.resolve(), entries, batches.pop() if len(batches) == 1 else None,
+        reference_calibration_potential_vs_li_v=ref_cal_pot,
+        reference_calibration_uncertainty_v=ref_cal_unc,
+        reference_calibration_basis=ref_cal_basis,
+    )
 
 
 def _csv_rows(text: str, location: Path) -> list[dict]:
@@ -99,7 +119,8 @@ def _csv_rows(text: str, location: Path) -> list[dict]:
     return rows
 
 
-def _document_rows(document: Any, location: Path) -> list[dict]:
+def _document_rows(document: Any, location: Path) -> tuple[list[dict], dict]:
+    top_level = document if isinstance(document, dict) else {}
     if isinstance(document, dict) and "entries" in document:
         document = document["entries"]
     if not isinstance(document, list) or not document:
@@ -115,7 +136,7 @@ def _document_rows(document: Any, location: Path) -> list[dict]:
                 f"unknown key(s) in entry {position}: {', '.join(sorted(map(str, unknown)))}",
             )
         rows.append(dict(item))
-    return rows
+    return rows, top_level
 
 
 def _required(row: dict, name: str, where: str) -> Any:
@@ -181,7 +202,8 @@ def _entry(row: dict, position: int, directory: Path, location: Path) -> Manifes
     _check_concentration(role, concentration, where)
 
     optional = {}
-    for name in ("electrode_area_cm2", "scan_rate_v_s", "aesw_boundary_sigma_v"):
+    for name in ("electrode_area_cm2", "scan_rate_v_s", "aesw_boundary_sigma_v",
+                 "reference_calibration_potential_vs_li_v", "reference_calibration_uncertainty_v"):
         value = row.get(name)
         if value not in (None, ""):
             optional[name] = _number(value, name, where)
@@ -190,6 +212,11 @@ def _entry(row: dict, position: int, directory: Path, location: Path) -> Manifes
         if not isinstance(group, str) or not str(group).strip():
             raise ManifestError("HTS_MANIFEST_INVALID", f"{where}.calibration_group_id must be a nonempty string")
         optional["calibration_group_id"] = str(group).strip()
+    basis = row.get("reference_calibration_basis")
+    if basis not in (None, ""):
+        if not isinstance(basis, str) or not basis.strip():
+            raise ManifestError("HTS_MANIFEST_INVALID", f"{where}.reference_calibration_basis must be a nonempty string")
+        optional["reference_calibration_basis"] = basis.strip()
 
     resolved_path = _resolve(str(row["file_path"]).strip(), directory, where)
     try:

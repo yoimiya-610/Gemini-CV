@@ -1,0 +1,27 @@
+# HTS pipeline example configuration.
+# All thresholds are engineering defaults; calibrate them on real batches.
+
+routing:
+  aesw_confidence_min: 75        # AESW minimum confidence (0-100)
+  fc_confidence_min: 75          # Fc minimum confidence (0-100)
+  method_disagreement_v: 0.100   # AESW onset-method disagreement tolerance (V)
+  out_of_range_needs_retest: true
+  copy_provisional_to_review: true
+  copy_retest_to_review: true
+
+comparability:
+  temperature_tolerance_c: 2.0   # Temperature tolerance (°C)
+  qre_drift_hours: 24.0          # Max hours between QRE-referenced acquisitions
+  qre_labels: ["QRE", "Ag wire", "Pt wire", "Li metal"]
+  block_on_working_electrode_mismatch: true
+
+calibration:
+  allow_provisional_as_formal: false
+  minimum_window_v: 0.0
+
+export:
+  formats: [parquet, csv, xlsx, json]
+  missing_parquet: error
+  modeling_ready_includes_provisional: false
+
+pipeline_version: "0.1.0"
